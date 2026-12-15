@@ -2,6 +2,11 @@ module
 
 public import EllipticNeighborhoods.Geometry.Atlas
 
+/-!
+Harmonic coordinates identify formal sections with the kernel of a differential operator.
+The chart conditions fix the normal marking and the logarithmic volume form.
+-/
+
 @[expose] public section
 noncomputable section
 
@@ -14,37 +19,42 @@ variable {d : Data}
 
 open Series
 
+/-- The operator `F ↦ D F + (L A) ∇F` whose kernel models formal holomorphic sections. -/
 def kernelOp (d : Data) (A F : Series) : Series :=
   D d F + euler A * nabla d F
 
-/-- W ⊆ E の全逆像。各リフトで滑らかな切断を正則枠 v で読む。 -/
+/-- The full preimage of W under the quotient map ℂ → E. -/
 def lifts (d : Data) (W : Opens d.E) : Opens ℂ :=
   ⟨d.proj ⁻¹' (W : Set d.E), W.isOpen.preimage (show Continuous d.proj from continuous_quotient_mk')⟩
 
+/-- Series of functions on the full preimage of `W`, without a transformation law. -/
 abbrev Local (d : Data) (W : Opens d.E) := PowerSeries (lifts d W → ℂ)
 
+/-- The lifted coefficients of a smooth section in the holomorphic frame. -/
 def readSection {W : Opens d.E} (a : SmoothSeries d W) : Local d W :=
   PowerSeries.mk fun m z ↦ (a m).val ⟨d.proj z, z.property⟩ z rfl
 
-/-- 微分の際に限って開集合の外を零で延長する。 -/
+/-- The lifted coefficient functions, extended by zero off the open set for differentiation. -/
 def readLocal {W : Opens d.E} (F : Local d W) : Series := by
   classical
   exact PowerSeries.mk fun m z ↦ if h : z ∈ lifts d W then coeff m F ⟨z, h⟩ else 0
 
+/-- The series comes from a smooth section over `W` and is annihilated there by `kernelOp`. -/
 def InKernel (A : Global d) {W : Opens d.E} (F : Local d W) : Prop :=
   (∃ a : SmoothSeries d W, readSection a = F) ∧
   sameOn (lifts d W) (kernelOp d (readGlobal A) (readLocal F)) 0
 
+/-- A potential and a family of algebra maps to be tested against the harmonic conditions. -/
 structure Candidate (g : BoundaryGerm d) where
   A : Global d
   φ : ∀ W : Opens d.E, Formal g.S W →ₐ[ℂ] Local d W
 
-/-- 全開集合の全切断について、完備化した層の制限との可換性を要求する。 -/
+/-- The candidate maps `φ` commute with restriction to smaller open sets. -/
 def Compatible (g : BoundaryGerm d) (p : Candidate g) : Prop :=
   ∀ (U V : Opens d.E) (h : U ≤ V) (F : Formal g.S V),
     sameOn (lifts d U) (readLocal (p.φ U (restrict h F))) (readLocal (p.φ V F))
 
-/-- 核への全単射、両方向の濾過、境界での恒等性。余法束の条件は下の OnChart。 -/
+/-- A filtered isomorphism onto the kernel inducing the identity on the boundary. -/
 structure IsLocalIso (g : BoundaryGerm d) (p : Candidate g) (W : Opens d.E) : Prop where
   inj : Function.Injective (p.φ W)
   image : Set.range (p.φ W) = {F | InKernel p.A F}
@@ -54,15 +64,15 @@ structure IsLocalIso (g : BoundaryGerm d) (p : Candidate g) (W : Opens d.E) : Pr
     cut g.S (d.proj z) 1 (F.val ⟨d.proj z, z.property⟩) = Ideal.Quotient.mk _ a →
       coeff 0 (p.φ W F) z = TauCeti.holomorphicStructureSheaf.eval 𝓘(ℂ, Plane) g.S.M (g.S.ι (d.proj z)) a
 
-/-- F はチャート上の正則関数 f の完備化。 -/
+/-- On the given patch, `F` is the completion of the germ represented by `f` in local coordinates. -/
 def Represents {S : Surface d} (i : Patch S) {W : Opens d.E}
     (h : Set.MapsTo d.proj (i.U : Set ℂ) (W : Set d.E)) (f : Plane → ℂ) (F : Formal S W) : Prop :=
   ∀ z (hz : z ∈ i.U), ∃ a : Stalk S (d.proj z),
     underlying S (d.proj z) a = ((f ∘ i.e : S.M → ℂ) : Germ (𝓝 (S.ι (d.proj z))) ℂ) ∧
     F.val ⟨d.proj z, h hz⟩ = AdicCompletion.of _ _ a
 
-/-- R dlog(vR) と dZ を (ω,dζ,λ) で表示し、外積の三成分を比較する。
-ω ∧ dζ + dA ∧ λ の成分は (1, LA, ∇A)。分母を払うため両辺に R を掛ける。 -/
+/-- The identity `u dlog(vR) ∧ dZ = ω ∧ dζ + dA ∧ λ` in the coframe `(ω, dζ, λ)`.
+Multiplying by `R` clears the denominator and gives components `R(1, LA, ∇A)` on the right. -/
 def PreservesForm (d : Data) (A Z R u : Series) (U : Set ℂ) : Prop :=
   let l := R + euler R
   let z := nabla d R - C (fun w ↦ TauCeti.thetaConnectionForm d.n d.τ w) * R
@@ -74,8 +84,8 @@ def PreservesForm (d : Data) (A Z R u : Series) (U : Set ℂ) : Prop :=
   sameOn U (u * (l * Zb - b * LZ)) (R * euler A) ∧
   sameOn U (u * (z * Zb - b * Zz)) (R * nabla d A)
 
-/-- z,t,ρ の像を実際の層射で取る。t の像 vR の一次係数が cᵢ であることと
-ρ dlog t ∧ dz の引き戻しを、各座標片で検査する。 -/
+/-- The images of the coordinates and the volume coefficient satisfy `PreservesForm`.
+The linear coefficient of the image of `t` must equal the conormal factor `cᵢ`. -/
 def OnChart (g : BoundaryGerm d) (Ω : Volume g.S) (p : Candidate g) (i : g.Chart) : Prop :=
   ∃ (W : Opens d.E) (h : Set.MapsTo d.proj (i.U : Set ℂ) (W : Set d.E)),
     (W : Set d.E) = d.proj '' (i.U : Set ℂ) ∧
@@ -86,7 +96,7 @@ def OnChart (g : BoundaryGerm d) (Ω : Volume g.S) (p : Candidate g) (i : g.Char
       (∀ z (hz : z ∈ i.U), coeff 1 F z = TauCeti.holomorphicGerms.eval z hz (g.c i)) ∧
       PreservesForm d (readGlobal p.A) (readLocal (p.φ W Z)) R (readLocal (p.φ W u)) i.U
 
-/-- 一意性はこの条件だけで判定する。壁の係数や補完解を参照しない。 -/
+/-- A potential `A` of positive order with `∇A = 0` and a marked kernel isomorphism preserving `Ω`. -/
 structure IsHarmonic (g : BoundaryGerm d) (Ω : Volume g.S) (p : Candidate g) : Prop where
   positive : coeff 0 (readGlobal p.A) = 0
   harmonic : nabla d (readGlobal p.A) = 0
@@ -94,6 +104,7 @@ structure IsHarmonic (g : BoundaryGerm d) (Ω : Volume g.S) (p : Candidate g) : 
   iso : ∀ W, IsLocalIso g p W
   form : ∀ i, OnChart g Ω p i
 
+/-- Pullback of a series by a lattice shift with the induced action on the normal fiber. -/
 def deckPull (d : Data) (l : ℤ × ℤ) (F : Series) : Series :=
   PowerSeries.mk fun m z ↦ d.factor l z ^ m * coeff m F (d.shift l z)
 
@@ -198,6 +209,7 @@ theorem existsUnique_readGlobal_iff (d : Data) (F : Series) :
     rfl
   exact ⟨A, ha, fun _ h ↦ readGlobal_injective (h.trans ha.symm)⟩
 
+/-- For the specified volume form there is exactly one harmonic pair. -/
 def HarmonicCoordinates (g : BoundaryGerm d) (Ω : Volume g.S) : Prop :=
   ∃! p : Candidate g, IsHarmonic g Ω p
 

@@ -4,6 +4,11 @@ public import EllipticNeighborhoods.Walls.Standard
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Sections
 
+/-!
+The lower half-plane equation completes the wall data. Its value at the conjugate period
+supplies the coefficients of the harmonic potential in the dual theta basis.
+-/
+
 @[expose] public section
 noncomputable section
 
@@ -14,14 +19,14 @@ open scoped Topology ContDiff ComplexConjugate Manifold
 
 variable {d : Data}
 
-/-! ## 5. 補完とテータ係数 -/
+/-! ## Completion and theta coefficients -/
 
-/-- Tau Ceti の基底の j 番目の Fourier 係数は 1。ここでは q^(j²/(2nm))。 -/
+/-- The basis section of `Nᵐ` with `j`-th Fourier coefficient `exp(2πiτ j²/(2nm))`. -/
 def sigma (d : Data) (m : ℕ) (j : Fin (d.n*m)) : TauCeti.thetaSections (d.n*m) d.τ 0 0 :=
   Complex.exp (kappa * d.τ * (j.val : ℂ)^2 / (2 * d.n * m)) •
     TauCeti.thetaSectionsBasis (Nat.zero_lt_of_lt j.isLt) d.hτ 0 0 j
 
-/-- テータ切断の積行列。積を Tau Ceti の基底に展開し、出力側の規格化を戻す。 -/
+/-- The coefficient of `σₖ` in the product of two normalized theta basis sections. -/
 def productCoeff (d : Data) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))
     (k : Fin (d.n*(a+b))) : ℂ :=
   let f := sigma d a i
@@ -32,7 +37,7 @@ def productCoeff (d : Data) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))
   let B := TauCeti.thetaSectionsBasis (Nat.zero_lt_of_lt k.isLt) d.hτ 0 0
   B.repr fg k / Complex.exp (kappa * d.τ * (k.val : ℂ)^2 / (2 * d.n * ((a : ℂ) + b)))
 
-/-- M*(u) は周期 conj u での切断の積行列を複素共役して得る。 -/
+/-- The quadratic term of the completion equation uses the conjugate product matrix at `conj u`. -/
 def anomaly (d : Data) (u : ℂ) (ξ : Walls d) (m : ℕ) (k : Fin (d.n*m)) : ℂ :=
   if hu : u.im < 0 then
     let e : Data := ⟨d.n, d.hn, conj u, by rw [Complex.conj_im]; exact neg_pos.mpr hu⟩
@@ -47,8 +52,8 @@ def anomaly (d : Data) (u : ℂ) (ξ : Walls d) (m : ℕ) (k : Fin (d.n*m)) : �
             conj (productCoeff e a.val b i j r) * ξ a.val i * ξ b j
   else 0
 
-/-- 下半平面の外では等号のために零延長する。anomaly の a=0 は空和。
-方程式は下半平面全体で、初期条件は Im u → −∞ のフィルターで課す。 -/
+/-- The equation `H′(u) = anomaly d u (H u)` for `Im u < 0`, with limit `h` as `Im u → −∞`.
+The solution is extended by zero to the closed upper half-plane. -/
 structure IsCompletion (h : Walls d) (H : ℂ → Walls d) : Prop where
   outside : ∀ u, 0 ≤ u.im → H u = 0
   equation : ∀ m k u, u.im < 0 →
@@ -56,24 +61,26 @@ structure IsCompletion (h : Walls d) (H : ℂ → Walls d) : Prop where
   initial : ∀ m k, Tendsto (fun u ↦ H u m k)
     (comap (fun u : ℂ ↦ u.im) atBot) (𝓝 (h m k))
 
-/-- w^m = frame d m z * v^m。 -/
+/-- Conversion to the unitary fiber coordinate `w` via `w^m = frame d m z * v^m`. -/
 def frame (d : Data) (m : ℕ) (z : ℂ) : ℂ :=
   Complex.exp (kappa / 2 * d.n * m * d.τ * (d.s z : ℂ)^2)
 
+/-- The dual theta function in the unitary frame, normalized for the torus mean. -/
 def eta (d : Data) (m : ℕ) (j : Fin (d.n*m)) (z : ℂ) : ℂ :=
   (Real.sqrt (2 * d.n * m * d.τ.im) : ℂ) *
     conj (frame d m z * (sigma d m j).val z)
 
-/-- 正則枠 v での公式。w からの変換を明示する。 -/
+/-- The potential of `ξ` as a sum of dual theta functions converted to the holomorphic frame. -/
 def thetaPotential (ξ : Walls d) : Series :=
   PowerSeries.mk fun m z ↦ -kappa⁻¹ * frame d m z *
     ∑ j : Fin (d.n*m), ξ m j * eta d m j z
 
+/-- The unique completion of `h` gives `A` via `thetaPotential` at the conjugate period. -/
 def HasFormula (A : Series) (h : Walls d) : Prop :=
   ∃ H : ℂ → Walls d, IsCompletion h H ∧
     (∀ H', IsCompletion h H' → H' = H) ∧ A = thetaPotential (H (conj d.τ))
 
-/-- M*(u) の級数の p 番目の項。もう一つの添字は k-p。 -/
+/-- The summand of `M*(u)` with indices `p` and `k − p`. -/
 def starTerm (d : Data) (u : ℂ) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))
     (k p : ℤ) : ℂ :=
   if p % (↑(d.n*a) : ℤ) = i.val ∧ (k-p) % (↑(d.n*b) : ℤ) = j.val then
@@ -81,14 +88,14 @@ def starTerm (d : Data) (u : ℂ) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b)
       (2 * d.n * a * b * ((a : ℂ) + b)))
   else 0
 
-/-- A1 で証明する積行列の計算式。 -/
+/-- The series expansion of the conjugate theta multiplication matrix. -/
 def ProductFormula (d : Data) : Prop :=
   ∀ (u : ℂ) (hu : u.im < 0) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))
       (k : Fin (d.n*(a+b))),
     let e : Data := ⟨d.n, d.hn, conj u, by rw [Complex.conj_im]; exact neg_pos.mpr hu⟩
     HasSum (starTerm d u a b i j k.val) (conj (productCoeff e a b i j k))
 
-/-- 加法的被覆上の Tate テータ基底の各項。 -/
+/-- A single term of the Tate theta basis expansion on the additive cover. -/
 def thetaTerm (d : Data) (m : ℕ) (j : Fin (d.n*m)) (z : ℂ) (p : ℤ) : ℂ :=
   if p % (↑(d.n*m) : ℤ) = j.val then
     Complex.exp (kappa * (d.τ * (p : ℂ)^2 / (2 * d.n * m) + p * z))

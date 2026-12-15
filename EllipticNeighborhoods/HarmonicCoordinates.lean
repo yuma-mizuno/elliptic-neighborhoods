@@ -3,12 +3,16 @@ module
 public import EllipticNeighborhoods.Geometry.Comparison
 public import EllipticNeighborhoods.Completion.Equation
 
-/-! Harmonic coordinates and the completion formula. -/
+/-!
+The harmonic coordinate theorem combines geometric comparison with existence and rigidity.
+Its formula recovers the potential from the wall coefficients at any cut.
+-/
+
 @[expose] public section
 
 namespace EllipticNeighborhoods
 
-/-- 被覆、正規化、調和座標の存在と一意性、標準形、補完と明示公式をすべて証明する。 -/
+/-- Chart coverage, unique normalized form and harmonic pair, and the formula for the potential. -/
 def CoordinateExistenceUniqueness : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d),
     (∀ z : ℂ, ∃ i : g.Chart, z ∈ i.U) ∧
@@ -16,11 +20,13 @@ def CoordinateExistenceUniqueness : Prop :=
     ∃ p : Candidate g, IsHarmonic g Ω p ∧ (∀ r, IsHarmonic g Ω r → r = p) ∧
     ∃ h : Walls d, NormalWalls g Ω h ∧ HasFormula (readGlobal p.A) h
 
+/-- Agreement of the germ, finite jet and cylinder descriptions and invariance under shrinking. -/
 def NeighborhoodComparison : Prop :=
   (∀ (d : Data) (S : Surface d), GermComparison S ∧ CompletionLimit S) ∧
   (∀ (d : Data) (g : BoundaryGerm d) Ω, Normalized g Ω → CoverComparison g Ω) ∧
   ∀ (d : Data) (r g : BoundaryGerm d) (j : Shrinking r g), ShrinkInvariant r g j
 
+/-- The geometric comparisons together with existence, uniqueness and the theta formula. -/
 def HarmonicCoordinatesTheorem : Prop := NeighborhoodComparison ∧ CoordinateExistenceUniqueness
 
 /-- Geometric existence, including the normalization of the log volume. -/
@@ -31,6 +37,7 @@ def HarmonicRealization : Prop :=
     ∃ (h : Walls d) (p : Candidate g),
       NormalWalls g Ω h ∧ IsHarmonic g Ω p ∧ HasFormula (readGlobal p.A) h
 
+/-- For a fixed normalized form, any two harmonic pairs coincide. -/
 def HarmonicRigidity : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d) (Ω : Volume g.S), Normalized g Ω →
     ∀ p r : Candidate g, IsHarmonic g Ω p → IsHarmonic g Ω r → p = r

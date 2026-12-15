@@ -3,6 +3,11 @@ module
 public import Mathlib.Topology.Covering.Basic
 public import EllipticNeighborhoods.Walls.Standard
 
+/-!
+Local charts encode the marked germ and its formal sections. The comparison conditions
+relate these data to neighborhoods, finite jets and the deck action on a cylinder cover.
+-/
+
 @[expose] public section
 noncomputable section
 
@@ -15,10 +20,10 @@ variable {d : Data}
 
 open Series
 
-/-! ## 6. 局所表示と近傍上の幾何学的データの比較 -/
+/-! ## Comparing local descriptions with geometric data on a neighborhood -/
 
-/-- 近傍そのものを覆う座標で K(E) の自明化を与える。各 V i は座標像内。
-全重なりで一致し、境界以外に極も零点もない。 -/
+/-- A trivialization of the log canonical bundle on a neighborhood covered by chart domains.
+The forms agree on all overlaps and have neither zeros nor poles off the curve. -/
 def OnNeighborhood (S : Surface d) (ρ : Volume S) : Prop :=
   ∃ V : Patch S → Opens Plane,
     (∀ i, axis i.U ⊆ V i ∧ (V i : Set Plane) ⊆ i.e.target ∧
@@ -30,10 +35,11 @@ def OnNeighborhood (S : Surface d) (ρ : Volume S) : Prop :=
       p.2 * rep (ρ j).val (change i j p) * jac (change i j) p =
         (change i j p).2 * rep (ρ i).val p
 
+/-- Linear identifications of the normal fibers with `ℂ` for each choice of lift. -/
 abbrev Marking (S : Surface d) :=
   ∀ (x : d.E) (z : ℂ), d.proj z = x → S.Normal x ≃ₗ[ℂ] ℂ
 
-/-- 逆座標の法方向ベクトルを標識で読んだ関数が正則。 -/
+/-- The marking is lattice-equivariant and holomorphic in every local normal frame. -/
 def HolMark (S : Surface d) (b : Marking S) : Prop :=
   (∀ x z l hz hw v, b x (d.shift l z) hw v = d.factor l z * b x z hz v) ∧
   ∀ i : Patch S, ∃ f : ℂ → ℂ, DifferentiableOn ℂ f i.U ∧ ∀ z ∈ i.U,
@@ -42,17 +48,18 @@ def HolMark (S : Surface d) (b : Marking S) : Prop :=
         (h ▸ mfderiv 𝓘(ℂ, Plane) 𝓘(ℂ, Plane) i.e.symm (z, 0) (0, 1) :
           TangentSpace 𝓘(ℂ, Plane) (S.ι (d.proj z))))
 
-/-- 全曲面を量化。座標や BoundaryGerm の証人を入力にしない。 -/
+/-- Charts cover E, and the local marking and volume conditions characterize boundary germs. -/
 def GermComparison (S : Surface d) : Prop :=
   (∀ z : ℂ, ∃ i : Patch S, z ∈ i.U) ∧
   (∀ ρ, Glues S ρ ↔ OnNeighborhood S ρ) ∧
   ∀ b : Marking S, (HolMark S b ∧ ∃ ρ, OnNeighborhood S ρ) ↔
     ∃ g : BoundaryGerm d, ∃ e : g.S = S, e ▸ g.mark = b
 
+/-- The holomorphic stalk modulo the `m`-th power of the boundary ideal. -/
 abbrev JetAt (S : Surface d) (x : d.E) (m : ℕ) :=
   Stalk S x ⧸ (boundaryIdeal S x ^ m)
 
-/-- i⁻¹(𝒪/𝓘^m) の切断。商層なので各点の近傍で曲面の構造層から持ち上がる。 -/
+/-- A section of ι⁻¹(𝒪/𝓘^m) locally represented by holomorphic sections on the surface. -/
 def QuotientSection (S : Surface d) (W : Opens d.E) (m : ℕ)
     (a : ∀ x : W, JetAt S x m) : Prop :=
   let OX := (TauCeti.holomorphicStructureSheaf 𝓘(ℂ, Plane) S.M).presheaf
@@ -60,7 +67,7 @@ def QuotientSection (S : Surface d) (W : Opens d.E) (m : ℕ)
     ∀ (y : W) (hy : S.ι y ∈ U),
       a y = Ideal.Quotient.mk _ (CategoryTheory.ConcreteCategory.hom (OX.germ U _ hy) f)
 
-/-- 全開集合上で有限段の自然な射影が逆極限を与える。 -/
+/-- On each open set the completed sections are the inverse limit of the finite jet sections. -/
 def CompletionLimit (S : Surface d) : Prop :=
   ∀ W : Opens d.E,
     (∀ (F : Formal S W) m, QuotientSection S W m fun x ↦ cut S x m (F.val x)) ∧
@@ -72,7 +79,7 @@ def CompletionLimit (S : Surface d) : Prop :=
         Ideal.Quotient.factor (Ideal.pow_le_pow_right (I := boundaryIdeal S x) h) (a n x) = a m x) →
       ∃! F : Formal S W, ∀ m (x : W), cut S x m (F.val x) = a m x
 
-/-- 実際の連結被覆。複素構造は局所同相 π から引き戻す。境界は ℂ/ℤ。 -/
+/-- A connected cover of a neighborhood of E with lifted boundary ℂ/ℤ and deck shift by τ. -/
 structure CylinderCover (S : Surface d) where
   V : Opens S.M
   Y : Type
@@ -91,7 +98,7 @@ structure CylinderCover (S : Surface d) where
 
 attribute [instance] CylinderCover.top CylinderCover.connected
 
-/-- 被覆上の Γ(lim 𝒪/𝓘^m)。局所同相によって茎を下の曲面の茎で読む。 -/
+/-- A formal section on the cover given by compatible jets in the stalks downstairs. -/
 def CoverSection {S : Surface d} (Cyl : CylinderCover S)
     (F : ∀ z, Tower S (d.proj z)) : Prop :=
   (∀ z w, Cyl.lift z = Cyl.lift w → HEq (F z) (F w)) ∧
@@ -99,16 +106,17 @@ def CoverSection {S : Surface d} (Cyl : CylinderCover S)
     underlying S _ a = (f : Germ (𝓝 (S.ι (d.proj w))) ℂ) ∧
       cut S _ m (F w) = Ideal.Quotient.mk _ a
 
-/-- Taylor 切断を実際に I^m を法として比較する。 -/
+/-- The truncations of the chart series L agree with F modulo every power of the boundary ideal. -/
 def Reads {S : Surface d} (i : Patch S) (F : ∀ z, Tower S (d.proj z)) (L : Series) : Prop :=
   ∀ z ∈ i.U, ∀ m, ∃ a : Stalk S (d.proj z),
     underlying S _ a =
       ((fun y ↦ ∑ k ∈ Finset.range m, coeff k L (i.e y).1 * (i.e y).2 ^ k) :
         Germ (𝓝 (S.ι (d.proj z))) ℂ) ∧ cut S _ m (F z) = Ideal.Quotient.mk _ a
 
+/-- The cylinder coordinate `x = exp(2πiz)` as a series constant in the normal variable. -/
 def expBase : Series := C (fun z ↦ Complex.exp (kappa * z))
 
-/-- x,v は被覆上の大域切断。deck による引き戻しを、各座標で壁積と比較する。 -/
+/-- Global formal coordinates `x` and `v` on the cover realize the deck action at each order. -/
 def GlobalStandard (g : BoundaryGerm d) (Ω : Volume g.S) (Cyl : CylinderCover g.S)
     (h : Walls d) (μ : ℝ) (B : g.Chart → ChartMap) : Prop :=
   Adapted g Ω B ∧ ∃ x v : ∀ z, Tower g.S (d.proj z),
@@ -121,16 +129,18 @@ def GlobalStandard (g : BoundaryGerm d) (Ω : Volume g.S) (Cyl : CylinderCover g
           agreesThrough M z (alongTransition (change i j) ((B j).act F))
             ((B i).act (standardStep h ss F))
 
+/-- Both coordinate series agree coefficientwise on the domain of every patch. -/
 def SameCharts (g : BoundaryGerm d) (B B' : g.Chart → ChartMap) : Prop :=
   ∀ i, sameOn i.U (B i).Z (B' i).Z ∧ sameOn i.U (B i).R (B' i).R
 
+/-- A cover exists. On each cover the two descriptions agree, with unique charts for fixed `h, μ`. -/
 def CoverComparison (g : BoundaryGerm d) (Ω : Volume g.S) : Prop :=
   Nonempty (CylinderCover g.S) ∧
   ∀ (Cyl : CylinderCover g.S) (μ : ℝ) (h : Walls d),
     (∀ B, LocalStandard g Ω h μ B ↔ GlobalStandard g Ω Cyl h μ B) ∧
     ∀ B B', GlobalStandard g Ω Cyl h μ B → GlobalStandard g Ω Cyl h μ B' → SameCharts g B B'
 
-/-- 境界と標識を保つ開埋め込み。 -/
+/-- An analytic open embedding preserving the curve and its normal marking. -/
 structure Shrinking (r g : BoundaryGerm d) where
   j : r.S.M → g.S.M
   embedding : Topology.IsOpenEmbedding j
@@ -141,6 +151,7 @@ structure Shrinking (r g : BoundaryGerm d) where
       (fixes x ▸ mfderiv 𝓘(ℂ, Plane) 𝓘(ℂ, Plane) j (r.S.ι x) v :
         TangentSpace 𝓘(ℂ, Plane) (g.S.ι x)))
 
+/-- Restriction identifies the completions, standard presentations and harmonic pairs. -/
 def ShrinkInvariant (r g : BoundaryGerm d) (j : Shrinking r g) : Prop :=
   ∃ R : ∀ W, Formal g.S W ≃ₐ[ℂ] Formal r.S W,
     (∀ U V (i : U ≤ V) F, R U (restrict i F) = restrict i (R V F)) ∧
