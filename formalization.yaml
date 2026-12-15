@@ -37,4 +37,4 @@ automation:
       tool_setup: "Yuma Mizuno supplied the mathematics. AI agents wrote the Lean statements and proofs. Codex (GPT-6) prepared the submission files."
 
 review:
-  status: "not reported"
+  status: agent-reviewed
