@@ -30,7 +30,7 @@
 
 mathlib の `TopCat.PrelocalPredicate.sheafify` と `TopCat.subsheafToTypes` が両方の層の局所性と貼り合わせを担う。`Mathlib.RingTheory.AdicCompletion.Algebra` の `AdicCompletion`、`evalₐ`、`of` を各点で使用する。`completeLaw` の局所可表性が切断を選び出す。
 
-### 幾何の比較と定理 4.4
+### 幾何の比較と射影の比較
 
 |使う箇所|固定版から直接使うもの|このリポジトリでの役割|
 |---|---|---|
@@ -74,7 +74,7 @@ mathlib の `TopCat.PrelocalPredicate.sheafify` と `TopCat.subsheafToTypes` が
 
 具体的にはチャートの開集合 $U\subset\mathbb C$ に対して $S_U=U\times\{0\}\subset\mathbb C^2$ と置く。`Volume S` は各片で `TauCeti.holomorphicGerms S_U` の単元を取る。`isUnit_iff` は局所係数が零にならないこととの比較に使う。`change` は曲面の座標変換そのもの。`ofFun_eq_iff` により等号は $S_U$ の近傍での一致になる。`holomorphicGerms.comp` と `dvd_iff_eval_eq_zero` はこの版では一変数用なので二変数の遷移合成や法変数での除法にはそのまま適用できない。
 
-この代数は固定した周囲空間の正則関数を扱う。原稿の `def:germ` では周囲の曲面そのもの、因子の埋め込み、法束の同一視も変動する。`BoundaryGerm` が担うこの幾何的データと区別する。完備化の比較では各有限次数の局所同型を層として貼ってから逆極限を取る。
+この代数は固定した周囲空間の正則関数を扱う。楕円曲線の近傍の芽 では周囲の曲面そのもの、因子の埋め込み、法束の同一視も変動する。`BoundaryGerm` が担うこの幾何的データと区別する。完備化の比較では各有限次数の局所同型を層として貼ってから逆極限を取る。
 
 ## 3. mathlib で補う部分
 

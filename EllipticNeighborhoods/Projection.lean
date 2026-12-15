@@ -16,7 +16,7 @@ variable {d : Data}
 
 open Series
 
-/-! ## 7. 原稿 §3 の有理型関数の芽と最高次係数 -/
+/-! ## 7. 有理型関数の芽と最高次係数 -/
 
 /-- E の開近傍から E を除いたところでの関数の芽。 -/
 abbrev Off (S : Surface d) :=
@@ -128,7 +128,7 @@ abbrev Projection (S : Surface d) := ∀ m, Am S m →ₗ[ℂ] Sections d
 def Coherent {S : Surface d} (P : Projection S) : Prop :=
   ∀ m n (a : Am S m) (b : Am S n), a.val = b.val → P m a = P n b
 
-/-! ## 9. 補完の h 微分、基底変換と定理 4.4 -/
+/-! ## 9. 補完の h 微分、基底変換と射影の比較 -/
 
 /-- 下半平面の全 u に対し、J を全方向の複素微分で、B の正次数を
 Jᵀ (Bσ)₊ = σ₊ で定める。第 1 行は補完前の h を使う。 -/
@@ -149,9 +149,9 @@ def ProjectionResult (g : BoundaryGerm d) (Ω : Volume g.S) (p : Candidate g)
     ∀ m, (∀ k, 1 ≤ k → k ≤ m → LeadingOnto g k) →
       Function.Injective (P m) ∧ Set.range (P m) = Height d m
 
-/-- 4.3 を含む最終目標。補完を全初期値で求め、同じ h, Ω, Φ を両射影で使う。 -/
-def Theorem44 : Prop :=
-  Theorem43 ∧ ∀ d : Data, ∃ H : Walls d → ℂ → Walls d,
+/-- 調和座標の定理を含む。補完を全初期値で求め、同じ h, Ω, Φ を両射影で使う。 -/
+def ProjectionComparisonTheorem : Prop :=
+  HarmonicCoordinatesTheorem ∧ ∀ d : Data, ∃ H : Walls d → ℂ → Walls d,
     (∀ h, IsCompletion h (H h) ∧ ∀ F, IsCompletion h F → F = H h) ∧
     (∀ h (u : ℂ), u.im < 0 → ∃! B, ChangeOfBasis h H u B) ∧
     ∀ g : BoundaryGerm d, ∃ Ω p h B,
@@ -169,7 +169,7 @@ theorem ProjectionResult.injective {g : BoundaryGerm d} {Ω : Volume g.S}
   exact ⟨P, fun m a ↦ (proj m a).2, fun m a b hab ↦ Subtype.ext (inj m m a b hab)⟩
 
 /-- In particular, the same B compares both projections for all pole bounds. -/
-theorem Theorem44.projections (result : Theorem44) {g : BoundaryGerm d}
+theorem ProjectionComparisonTheorem.projections (result : ProjectionComparisonTheorem) {g : BoundaryGerm d}
     {Ω : Volume g.S} (hn : Normalized g Ω) {p : Candidate g} (hp : IsHarmonic g Ω p)
     {h : Walls d} {μ : ℝ} (hw : Presents g Ω h μ) :
     ∃ (H : Walls d → ℂ → Walls d) (B : Sections d ≃ₗ[ℂ] Sections d),

@@ -3,39 +3,39 @@ module
 public import EllipticNeighborhoods.Geometry.Comparison
 public import EllipticNeighborhoods.Completion.Equation
 
-/-! Theorem 4.3, label thm:harmonic-coords. -/
+/-! Harmonic coordinates and the completion formula. -/
 @[expose] public section
 
 namespace EllipticNeighborhoods
 
 /-- 被覆、正規化、調和座標の存在と一意性、標準形、補完と明示公式をすべて証明する。 -/
-def Coordinates43 : Prop :=
+def CoordinateExistenceUniqueness : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d),
     (∀ z : ℂ, ∃ i : g.Chart, z ∈ i.U) ∧
     ∃ Ω : Volume g.S, Normalized g Ω ∧ (∀ Ω', Normalized g Ω' → Ω' = Ω) ∧
     ∃ p : Candidate g, IsHarmonic g Ω p ∧ (∀ r, IsHarmonic g Ω r → r = p) ∧
     ∃ h : Walls d, NormalWalls g Ω h ∧ HasFormula (readGlobal p.A) h
 
-def Geometry43 : Prop :=
+def NeighborhoodComparison : Prop :=
   (∀ (d : Data) (S : Surface d), GermComparison S ∧ CompletionLimit S) ∧
   (∀ (d : Data) (g : BoundaryGerm d) Ω, Normalized g Ω → CoverComparison g Ω) ∧
   ∀ (d : Data) (r g : BoundaryGerm d) (j : Shrinking r g), ShrinkInvariant r g j
 
-def Theorem43 : Prop := Geometry43 ∧ Coordinates43
+def HarmonicCoordinatesTheorem : Prop := NeighborhoodComparison ∧ CoordinateExistenceUniqueness
 
 /-- Geometric existence, including the normalization of the log volume. -/
-def Realization43 : Prop :=
+def HarmonicRealization : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d),
     (∀ z : ℂ, ∃ i : g.Chart, z ∈ i.U) ∧
     ∃ Ω : Volume g.S, Normalized g Ω ∧ (∀ Ω', Normalized g Ω' → Ω' = Ω) ∧
     ∃ (h : Walls d) (p : Candidate g),
       NormalWalls g Ω h ∧ IsHarmonic g Ω p ∧ HasFormula (readGlobal p.A) h
 
-def Rigidity43 : Prop :=
+def HarmonicRigidity : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d) (Ω : Volume g.S), Normalized g Ω →
     ∀ p r : Candidate g, IsHarmonic g Ω p → IsHarmonic g Ω r → p = r
 
-theorem coordinates43_iff : Coordinates43 ↔ Realization43 ∧ Rigidity43 := by
+theorem coordinateExistenceUniqueness_iff : CoordinateExistenceUniqueness ↔ HarmonicRealization ∧ HarmonicRigidity := by
   constructor
   · intro result
     constructor
@@ -50,10 +50,10 @@ theorem coordinates43_iff : Coordinates43 ↔ Realization43 ∧ Rigidity43 := by
     obtain ⟨cover, Ω, norm, u, h, p, hn, hp, hf⟩ := realize d g
     exact ⟨cover, Ω, norm, u, p, hp, fun r hr ↦ rigid d g Ω norm r p hr hp, h, hn, hf⟩
 
-theorem theorem43_iff : Theorem43 ↔ Geometry43 ∧ Realization43 ∧ Rigidity43 :=
-  and_congr_right fun _ ↦ coordinates43_iff
+theorem harmonicCoordinatesTheorem_iff : HarmonicCoordinatesTheorem ↔ NeighborhoodComparison ∧ HarmonicRealization ∧ HarmonicRigidity :=
+  and_congr_right fun _ ↦ coordinateExistenceUniqueness_iff
 
-theorem Theorem43.coordinates (result : Theorem43) {d : Data} (g : BoundaryGerm d)
+theorem HarmonicCoordinatesTheorem.coordinates (result : HarmonicCoordinatesTheorem) {d : Data} (g : BoundaryGerm d)
     {Ω : Volume g.S} (hn : Normalized g Ω) : HarmonicCoordinates g Ω := by
   obtain ⟨_, Ω', _, u, p, hp, unique, _⟩ := result.2 d g
   obtain rfl := u Ω hn
@@ -61,7 +61,7 @@ theorem Theorem43.coordinates (result : Theorem43) {d : Data} (g : BoundaryGerm 
 
 /-- Recover the formula for any independently chosen harmonic pair, standard
 presentation at any cut, and solution of the lower half-plane problem. -/
-theorem Theorem43.formula (result : Theorem43) {d : Data} {g : BoundaryGerm d}
+theorem HarmonicCoordinatesTheorem.formula (result : HarmonicCoordinatesTheorem) {d : Data} {g : BoundaryGerm d}
     {Ω : Volume g.S} (hn : Normalized g Ω) {p : Candidate g} (hp : IsHarmonic g Ω p)
     {h : Walls d} {μ : ℝ} (hw : Presents g Ω h μ) {H : ℂ → Walls d} (hH : IsCompletion h H) :
     readGlobal p.A = thetaPotential (H (starRingEnd ℂ d.τ)) := by

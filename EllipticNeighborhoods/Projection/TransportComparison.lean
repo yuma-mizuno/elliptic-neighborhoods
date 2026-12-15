@@ -2,7 +2,7 @@ module
 
 public import EllipticNeighborhoods.Projection.HarmonicLinear
 public import EllipticNeighborhoods.Projection.StandardLinear
-public import EllipticNeighborhoods.Theorem43
+public import EllipticNeighborhoods.HarmonicCoordinatesTheorem
 
 /-! Compatibility of the standard and harmonic expansions under transport. -/
 @[expose] public section

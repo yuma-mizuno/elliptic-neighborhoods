@@ -1,8 +1,8 @@
-# 定理 4.3 の幾何学的比較と定理 4.4 の証明順
+# 近傍の幾何と二つの射影の比較
 
 [全体の作業順](ROADMAP.md) · [幾何](GEOMETRY.md) · [輸送](TRANSPORT.md) · [独立仕様](../Challenge.lean)
 
-証明側の型は [Comparison](../EllipticNeighborhoods/Geometry/Comparison.lean)、[HarmonicCoordinates](../EllipticNeighborhoods/HarmonicCoordinates.lean)、[Projection](../EllipticNeighborhoods/Projection.lean) で確認する。以下は数学的な手順で、補題名には当初案を含む。最終宣言は [harmonicProjection_full](../EllipticNeighborhoods/Theorem44.lean) と、出題側の [Challenge.harmonicProjection_full](../Solution.lean#L430)。
+証明側の型は [Comparison](../EllipticNeighborhoods/Geometry/Comparison.lean)、[HarmonicCoordinates](../EllipticNeighborhoods/HarmonicCoordinates.lean)、[Projection](../EllipticNeighborhoods/Projection.lean) で確認する。以下は数学的な手順で、補題名には当初案を含む。最終宣言は [harmonicProjection_full](../EllipticNeighborhoods/ProjectionComparisonTheorem.lean) と、出題側の [Challenge.harmonicProjection_full](../Solution.lean#L430)。
 
 ## C1–C4　局所表示を使うための証明
 
@@ -35,7 +35,7 @@
 
 ## P0–P6　標準射影と調和射影
 
-$\kappa=2\pi i$、$T=\tau-u$。Lean の `p : Candidate g` は調和対、`q` が原稿の標準射影 $p$、`P` が調和射影。`Sections d` は定数とテータ係数の有限台直和。正次数の高さ 0 スロットは `Fin 0` 上の関数なので成分を持たない。`pair` は正次数だけを評価する。
+$\kappa=2\pi i$、$T=\tau-u$。Lean の `p : Candidate g` は調和対、`q` が標準射影 $p$、`P` が調和射影。`Sections d` は定数とテータ係数の有限台直和。正次数の高さ 0 スロットは `Fin 0` 上の関数なので成分を持たない。`pair` は正次数だけを評価する。
 
 ### P0　実際の極と形式展開（G1a、G1b）
 
@@ -45,7 +45,7 @@ $\kappa=2\pi i$、$T=\tau-u$。Lean の `p : Candidate g` は調和対、`q` が
 
 `standard_expansion_unique` を任意の $\mu$ で示す。$F=v^mf$ の正則係数を $\mathbb C^\times$ 上で求め、$x=0$ で零延長する。標準座標の逆代入と整数周期による降下を使う。分子 $u=t^mf$ に対して $B^*F=R^m u$。有限段で逆代入し、次数ごとの一意性で貼る。
 
-`standard_linear` は $F$ の第 $m$ 係数の定数項を $\mu=0$ で、第 $m-k$ 係数の $x^j$ 係数を $\mu=j/k$ で取る。後者に $q^{-j^2/(2nk)}$ を掛ける。`TauCeti.circleLaurentCoeff` の半径は 1。原稿 第3節 の $W_{\mu+n,\mu}$ と不変性から $j+nk$ でも同じ値になると示す。上限を上げると $F$ が $v$ 倍されるので `Coherent`。最高成分は最高次係数と一致する。
+`standard_linear` は $F$ の第 $m$ 係数の定数項を $\mu=0$ で、第 $m-k$ 係数の $x^j$ 係数を $\mu=j/k$ で取る。後者に $q^{-j^2/(2nk)}$ を掛ける。`TauCeti.circleLaurentCoeff` の半径は 1。$W_{\mu+n,\mu}$ と不変性から $j+nk$ でも同じ値になると示す。上限を上げると $F$ が $v$ 倍されるので `Coherent`。最高成分は最高次係数と一致する。
 
 ### P2　調和射影（P0、G4、A1）
 
@@ -64,7 +64,7 @@ $$
 
 ### P4　正次数の変分（P1–P3、H1、H3）
 
-1. `wall_variation_ct`。原稿 第3節 の `lem:wall-variation` を極位数 $m$ で切り詰める。左の部分積を $B_s$ として $K=\sum_s B_s H_s(\xi)$。同傾きが可換なことと定数項の不変性から $\operatorname{CT}(Kf)=\xi(p_+(f))$。$h$ に依存する共役で生じる余分な項は $Gf=f$ と定数項の不変性で相殺する。
+1. `wall_variation_ct`。壁積の変分公式を極位数 $m$ で切り詰める。左の部分積を $B_s$ として $K=\sum_s B_s H_s(\xi)$。同傾きが可換なことと定数項の不変性から $\operatorname{CT}(Kf)=\xi(p_+(f))$。$h$ に依存する共役で生じる余分な項は $Gf=f$ と定数項の不変性で相殺する。
 2. `transport_variation`。$u=\bar\tau$ で固定した $v'$ に関して輸送を変分し、$K=-\kappa\int_{s_0-1}^{s_0}T_u(s_0,s)(\partial_\xi A')\,ds$。各有限段の輸送を有限の反復積分に直して微分する。輸送が定数項を保つことから被積分関数の定数項を $\operatorname{CT}((\partial_\xi A')F_s)$ に戻す。
 3. `residue_substitution`。$v'$ を固定した微分で生じる分母 $1+LA/T$ は法変数の対数微分のヤコビアンで相殺される。単項式 $v'^j$ の $j=0$ と $j\ne0$ を分けて形式留数の置換を証明する。$r$ 積分を Laurent 定数項に、$s$ 積分を一周期の平均にする。
 4. P2 の係数積分から $\xi(p_+(f))=-\kappa\Pi_0((\partial_\xi A)\Phi^*f)=(J\xi)(P_+(f))$。ここで $P$ の定義に $B$ を使うと循環する。
@@ -82,4 +82,4 @@ P3 の重みの恒等式と P4 を代入し、$P_0(f)=p_0(f)+\mathcal E(h)(p_+(f
 
 [Result.lean](../EllipticNeighborhoods/Projection/Result.lean) の `harmonicProjection_injective` は調和射影の最高成分から極位数を下げ、最後に $\mathcal A_0=\mathbb C$ を使う。異なる上限は最大値に移し、`harmonicProjection_raise` で戻す。`harmonicProjection_range` では `LeadingOnto` によって目標の最高成分を持ち上げ、差に対して低い高さへ帰納する。$m=0$ は仮定なしで定数。
 
-`harmonicProjection_full : Theorem44` の第 1 成分は Z。第 2 成分には P3 の $H$、全下半平面の $B$ の一意性、Z の同じ $\Omega,p,h$ を使う。`Theorem43.formula` に $H(h,-)$ を適用し、P1–P6 で `ProjectionResult` を閉じる。`ProjectionResult.injective` と `Theorem44.projections` は条件付きの取り出し用。最終検査では両定理の証明に未供給の引数がないことを確認する。
+`harmonicProjection_full : ProjectionComparisonTheorem` の第 1 成分は Z。第 2 成分には P3 の $H$、全下半平面の $B$ の一意性、Z の同じ $\Omega,p,h$ を使う。`HarmonicCoordinatesTheorem.formula` に $H(h,-)$ を適用し、P1–P6 で `ProjectionResult` を閉じる。`ProjectionResult.injective` と `ProjectionComparisonTheorem.projections` は条件付きの取り出し用。最終検査では両定理の証明に未供給の引数がないことを確認する。

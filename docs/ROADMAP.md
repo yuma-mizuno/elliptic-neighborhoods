@@ -1,8 +1,8 @@
-# 定理 4.3・4.4 の証明仕様と実装順
+# 調和座標と射影の比較
 
 [入口](../README.md) · [既存 API](LIBRARIES.md) · [幾何と形式代数](GEOMETRY.md) · [解析と輸送](TRANSPORT.md)
 
-## 1. 最終的に何を証明するか
+## 1. 二つの定理
 
 $n\ge1$、$\tau\in\mathbb C$、$y=\operatorname{Im}\tau>0$ とする。$E_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)$、$x=e^{2\pi i\zeta}$、$q^\alpha=\exp(2\pi i\tau\alpha)$。$N$ は $\zeta\mapsto\zeta+1$ で自明、$\zeta\mapsto\zeta+\tau$ でファイバー座標が $v\mapsto q^{-n/2}x^{-n}v$ と変換する線束。入力はこの $E_\tau$ を滑らかな因子として含む複素曲面の近傍、指定した法束同型、近傍での $K_{\mathcal U}(E)$ の自明性である。近傍の代表について証明し、縮小による移送を示せば芽に降りる。
 
@@ -11,44 +11,61 @@ $$
 \widehat{\mathcal O}=\varprojlim_{M\ge0}i^{-1}(\mathcal O_{\mathcal U}/\mathcal I^{M+1}),
 \qquad \mathcal S=\prod_{\ell\ge0}\mathcal C^\infty(N^{-\ell}).
 $$
-いずれも $E_\tau$ 上に置く。$F^m$ を $m$ 次未満が消える濾過とする。$\Omega$ は留数を $d\zeta$ に正規化した対数形式。第 3 節の形式を $2\pi i$ で割る。
+いずれも $E_\tau$ 上に置く。$F^m$ を $m$ 次未満が消える濾過とする。
 
-求めるのは大域切断 $A\in F^1\mathcal S(E_\tau)$ と、全開集合に自然な写像 $\phi:\widehat{\mathcal O}\to\mathcal S$ の組である。次の条件を `IsHarmonic` とする。
+### 補完と調和座標
+
+留数を $d\zeta$ に正規化した対数体積形式 $\Omega$ は一意に存在する。$\nabla$ はテータ計量の Chern 接続、$D=-(\tau-\bar\tau)\nabla_{\bar\zeta}$、$L$ は次数 $\ell$ の係数に $\ell$ を掛ける作用素とする。
+
+被覆上で $\zeta=r+s\tau$（$r,s\in\mathbb R$）と書き、$w=\exp(\pi i n\tau s^2)v$、$\omega=d\log w+2\pi i n s\,dr$、$\lambda=d\bar\zeta/(\tau-\bar\tau)$ と置く。大域切断 $A\in F^1\mathcal S(E_\tau)$ と、全開集合に自然な写像 $\phi:\widehat{\mathcal O}\to\mathcal S$ の組に次の条件を課す。
 
 1. $\nabla_\zeta A=0$。$K_A=D+(LA)\nabla_\zeta$ として、$\phi$ は完備濾過 $\mathbb C$ 代数の層の同型 $\widehat{\mathcal O}\simeq\ker K_A$ を与える。各開集合で単射、像が核と一致し、逆も濾過を保つ。
 2. $\operatorname{gr}^0$ で正則関数の自然な包含、$\operatorname{gr}^1$ で指定した余法束の包含になる。標的を核に取ればそれぞれ恒等。
 3. $\phi\Omega=\omega\wedge d\zeta+dA\wedge\lambda$。定義域を局所対数形式に延長し、**全成分**を比較する。
 
-この条件だけで組が一意に存在する。さらに標準形の列 $h$ から、下半平面の解 $\widetilde h$ を経て $\widehat h=\widetilde h(\bar\tau)$ を取ると、唯一の組の $A$ は
+この条件を満たす組 $(A,\phi)$ は一意に存在する。標準形の壁係数の列 $h$ は切断点に依存しない。$\operatorname{Im}u\to-\infty$ で $h$ に収束する[正則アノマリー方程式](../Challenge.lean#L455-L478)の下半平面上の一意解を $H(h,u)$ とし、$\widehat h=H(h,\bar\tau)$ と置く。[単位枠の座標 $w$ と双対テータ係数 $\eta_{m,j}$](../Challenge.lean#L480-L491) を用いると、
+
 $$
 [A]_{w^m}=-\frac1{2\pi i}\sum_{j\bmod nm}\widehat h_{m,j}\eta_{m,j}\quad(m>0)
 $$
-を満たす。したがって `∃! p, IsHarmonic g Ω p ∧ HasFormula (readGlobal p.A) h` だけでは一意性が弱い。任意の候補との比較を残す。
 
-**定理 4.4。** 同じ芽の有理型関数の空間 $\mathcal A$ 上で標準射影 $p$ と調和射影 $P$ を独立に構成する。全初期値での補完の微分を $J$ とするとき、$P=B_{\tau,\bar\tau}(h)p$ を示す。$P$ は常に単射。高さ $1$ から $m$ までの最高次係数の全射性から $P(\mathcal A_m)=S_{\le m}$ を示す。[比較の証明と射影の作業手順](PROJECTION.md) に各段の式と検査項目をまとめた。
+が成り立つ。
+
+### 標準射影と調和射影
+
+$E_\tau$ に沿う極の位数が $m$ 以下の有理型関数の芽の空間を $\mathcal A_m$ とし、$S_k=H^0(E_\tau,N^{\otimes k})$、$S_{\le m}=\bigoplus_{k=0}^m S_k$ と置く。[標準射影](../Challenge.lean#L703) $p$ と [調和射影](../Challenge.lean#L734) $P$ は $\mathcal A_m$ から $S_{\le m}$ への線形写像で、極の位数の上限を上げても両立する。
+
+補完の初期値に関する微分を次数 $m$ まで取って $J=d_h H(h,\bar\tau)$ とする。$s=(s_0,\ldots,s_m)$ の正次数部分を $s_+$ と書くと、$P=B\circ p$ であり、濾過を保つ線形同型 $B$ は
+
+$$
+(Bs)_+=(J^{\mathsf T})^{-1}s_+,\qquad
+(Bs)_0=s_0+\frac{\sum_{k=1}^m k\,h_k(s_k)}{2\pi i(\tau-\bar\tau)}
+$$
+
+で与えられる。$P$ は常に単射である。各 $1\le k\le m$ で[最高次係数の写像](../Challenge.lean#L674) $\mathcal A_k\to S_k$ が全射ならば、$P:\mathcal A_m\to S_{\le m}$ は同型である。[比較の証明](PROJECTION.md)を参照。
 
 ## 2. Lean の公開面
 
-ゴールの監査には [Challenge.lean](../Challenge.lean) だけを使う。証明本体の [HarmonicCoordinates.lean](../EllipticNeighborhoods/HarmonicCoordinates.lean) は別の名前空間で同じ形の命題を定義する。片方を import してもう片方を定義しない。
+二つの命題は [Challenge.lean](../Challenge.lean) だけで読める。末尾の二つの `sorry` は Palomar の比較用である。[Solution.lean](../Solution.lean) は定義部分だけを収めた [Statements.lean](../Statements.lean) を読み、別の名前空間で構成した証明をこの定義に移す。比較する宣言は [comparator.json](../comparator.json)、出典と証明範囲は [formalization.yaml](../formalization.yaml) に記載した。
 
 ```lean
-def Coordinates43 : Prop :=
+def CoordinateExistenceUniqueness : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d),
     (∀ z : ℂ, ∃ i : g.Chart, z ∈ i.U) ∧
     ∃ Ω : Volume g.S, Normalized g Ω ∧ (∀ Ω', Normalized g Ω' → Ω' = Ω) ∧
     ∃ p : Candidate g, IsHarmonic g Ω p ∧ (∀ r, IsHarmonic g Ω r → r = p) ∧
     ∃ h : Walls d, NormalWalls g Ω h ∧ HasFormula (readGlobal p.A) h
 
-def Geometry43 : Prop :=
+def NeighborhoodComparison : Prop :=
   (∀ (d : Data) (S : Surface d), GermComparison S ∧ CompletionLimit S) ∧
   (∀ (d : Data) (g : BoundaryGerm d) Ω, Normalized g Ω → CoverComparison g Ω) ∧
   ∀ (d : Data) (r g : BoundaryGerm d) (j : Shrinking r g), ShrinkInvariant r g j
 
-def Theorem43 : Prop := Geometry43 ∧ Coordinates43
+def HarmonicCoordinatesTheorem : Prop := NeighborhoodComparison ∧ CoordinateExistenceUniqueness
 
-/-- 4.3 を含む最終目標。補完を全初期値で求め、同じ h, Ω, Φ を両射影で使う。 -/
-def Theorem44 : Prop :=
-  Theorem43 ∧ ∀ d : Data, ∃ H : Walls d → ℂ → Walls d,
+/-- 調和座標の定理を含む。補完を全初期値で求め、同じ h, Ω, Φ を両射影で使う。 -/
+def ProjectionComparisonTheorem : Prop :=
+  HarmonicCoordinatesTheorem ∧ ∀ d : Data, ∃ H : Walls d → ℂ → Walls d,
     (∀ h, IsCompletion h (H h) ∧ ∀ F, IsCompletion h F → F = H h) ∧
     (∀ h (u : ℂ), u.im < 0 → ∃! B, ChangeOfBasis h H u B) ∧
     ∀ g : BoundaryGerm d, ∃ Ω p h B,
@@ -57,7 +74,7 @@ def Theorem44 : Prop :=
       ChangeOfBasis h H (conj d.τ) B ∧ ProjectionResult g Ω p h B
 ```
 
-[Theorem43.lean](../EllipticNeighborhoods/Theorem43.lean) の `harmonicCoordinates_full` は [theorem43_iff](../EllipticNeighborhoods/HarmonicCoordinates.lean) を用い、幾何的比較、構成、一意性を結合する。[Theorem44.lean](../EllipticNeighborhoods/Theorem44.lean) の `harmonicProjection_full` は比較等式を証明して [theorem44_of_comparison](../EllipticNeighborhoods/Projection/Assembly.lean) に渡す。[Solution.lean](../Solution.lean) が両方を独立な出題側に移す。いずれの最終定理にも未供給の引数はない。
+[HarmonicCoordinatesTheorem.lean](../EllipticNeighborhoods/HarmonicCoordinatesTheorem.lean) の `harmonicCoordinates_full` は [harmonicCoordinatesTheorem_iff](../EllipticNeighborhoods/HarmonicCoordinates.lean) を用い、幾何的比較、構成、一意性を結合する。[ProjectionComparisonTheorem.lean](../EllipticNeighborhoods/ProjectionComparisonTheorem.lean) の `harmonicProjection_full` は比較等式を証明して [projectionComparison_of_identity](../EllipticNeighborhoods/Projection/Assembly.lean) に渡す。[Solution.lean](../Solution.lean) が両方を独立な出題側に移す。いずれの最終定理にも未供給の引数はない。
 
 |証明側のファイル|既に固定した型と、別途示すこと|
 |---|---|
@@ -74,15 +91,15 @@ def Theorem44 : Prop :=
 
 公開定理の検査は [Checks/Axioms.lean](../Checks/Axioms.lean)、出題側への移送は [Solution.lean](../Solution.lean) に置く。下表には当初の実装案も含む。
 
-- F0–F2、G0–G1c、G5 の主要定理を証明した。とくに [rigidity43](../EllipticNeighborhoods/Geometry/Uniqueness.lean) は任意の二候補を比較する。法座標の一致は体積形式の第 1 成分の差から従う。
+- F0–F2、G0–G1c、G5 の主要定理を証明した。とくに [harmonicRigidity](../EllipticNeighborhoods/Geometry/Uniqueness.lean) は任意の二候補を比較する。法座標の一致は体積形式の第 1 成分の差から従う。
 - G2 では [BaseLift.lift_next](../EllipticNeighborhoods/Geometry/BaseLift.lean) が整数移動の貼り合わせを一段延長する。[formalAdapted](../EllipticNeighborhoods/Geometry/Adapted.lean) は底座標を先に選び、法座標の各係数を対数形式から決めて全次数で貼り合わせる。G3 の [split_degree_periodic](../EllipticNeighborhoods/Walls/PeriodicDifference.lean) は周期整関数から壁係数と補正を一意に取り出す。
 - A0–A3 では `productFormula`、`existsUnique_solution`、`fields_pde`、H0 では `flat` が得られた。H1 の [transport_unique](../EllipticNeighborhoods/Hamilton/Transport.lean) は正次数の Hamilton 関数に対する係数ごとの初期値問題を扱う。
-- [geometry43](../EllipticNeighborhoods/Geometry/ShrinkInvariant.lean) が C1–C4 をまとめる。G3 の [existsUnique_normalWalls](../EllipticNeighborhoods/Walls/NormalWalls.lean) は標準化の帰納と切断点移動を結合した。いずれも出題側に移送した。
+- [neighborhoodComparison](../EllipticNeighborhoods/Geometry/ShrinkInvariant.lean) が C1–C4 をまとめる。G3 の [existsUnique_normalWalls](../EllipticNeighborhoods/Walls/NormalWalls.lean) は標準化の帰納と切断点移動を結合した。いずれも出題側に移送した。
 - H1 の [period_intertwine](../EllipticNeighborhoods/Hamilton/Deck.lean) は実ガウス場で成立する。H2 は [transport_stability](../EllipticNeighborhoods/Hamilton/Stability.lean) と [vertical_limit_moving](../EllipticNeighborhoods/Hamilton/VerticalLimit.lean) を証明した。導関数を Cauchy の評価で抑え、各次数につき半径を 1 だけ広げる。[period_limit](../EllipticNeighborhoods/Hamilton/PeriodLimit.lean) は H3 の水平極限を入力とする。
 - G4 の [HarmonicChartData.isHarmonic](../EllipticNeighborhoods/Geometry/KernelDescent.lean) は局所座標の族から全開集合への降下を与える。P1、P2 では標準展開と調和展開の一意存在、P3 では補完の変分と基底変換の一意存在を証明した。
-- H3 では [gaussian_conjugacy](../EllipticNeighborhoods/Hamilton/HorizontalLimit.lean) の仮定を [horizontalApproximation](../EllipticNeighborhoods/Hamilton/GaussianLimit.lean) が与える。G4 の形式と核は [StrictCalculus](../EllipticNeighborhoods/Hamilton/StrictCalculus.lean) で証明し、[harmonicCoordinates_full](../EllipticNeighborhoods/Theorem43.lean) と出題側の同名定理を証明した。
+- H3 では [gaussian_conjugacy](../EllipticNeighborhoods/Hamilton/HorizontalLimit.lean) の仮定を [horizontalApproximation](../EllipticNeighborhoods/Hamilton/GaussianLimit.lean) が与える。G4 の形式と核は [StrictCalculus](../EllipticNeighborhoods/Hamilton/StrictCalculus.lean) で証明し、[harmonicCoordinates_full](../EllipticNeighborhoods/HarmonicCoordinatesTheorem.lean) と出題側の同名定理を証明した。
 - P1、P2 の射影は線形で極位数の上限に依存しない。P4 は [differentiated_conjugacy](../EllipticNeighborhoods/Projection/PeriodVariation.lean) と [transverseCT_variation_integral](../EllipticNeighborhoods/Projection/PeriodPairing.lean) を用いる。[strictTransport_canonicalExpansion](../EllipticNeighborhoods/Projection/TransportComparison.lean) により、留数の計算に使う級数を同じ有理型関数の調和展開に同定する。
-- P4 の正次数では [strict_variation_residue](../EllipticNeighborhoods/Projection/StrictResidue.lean) がヤコビアンを相殺する。P5 の定数項では [period_scalar_pairing_at](../EllipticNeighborhoods/Projection/StrictPole.lean) の補正項が残る。[projection_comparison](../EllipticNeighborhoods/Theorem44.lean) がこの二式と重みの恒等式から比較等式を導き、P6 の [projectionResult_of_comparison](../EllipticNeighborhoods/Projection/Result.lean) に必要な仮定を満たす。
+- P4 の正次数では [strict_variation_residue](../EllipticNeighborhoods/Projection/StrictResidue.lean) がヤコビアンを相殺する。P5 の定数項では [period_scalar_pairing_at](../EllipticNeighborhoods/Projection/StrictPole.lean) の補正項が残る。[projection_comparison](../EllipticNeighborhoods/ProjectionComparisonTheorem.lean) がこの二式と重みの恒等式から比較等式を導き、P6 の [projectionResult_of_comparison](../EllipticNeighborhoods/Projection/Result.lean) に必要な仮定を満たす。
 
 |検証したいこと|参照する文書|
 |---|---|
@@ -115,9 +132,9 @@ def Theorem44 : Prop :=
 |H3|`Hamilton.WallLimit`、`Hamilton.Monodromy`|H2、Walls.Standard|`prime_error_L1`、`single_center_limit`、`ordered_limit`、`monodromy_intertwine`。同中心に高さ 1,2 を置き、別中心二つの順序も検査|
 |G4|`Geometry.Descent`、`Geometry.Kernel`|H3、G1b、G0、Walls.Standard|`chart_equivariant`、`pull_form`、`kernel_equiv`、`harmonicOfNormalForm`。局所正則関数への作用まで証明|
 |G5|`Geometry.Uniqueness`|G0、G1b|`leading_base_global`、`leading_ratio_global`、`harmonic_unique`。明示公式も輸送も使わず二解を比較|
-|C|`Geometry.Comparison` の各命題|G1a–c、G3–5、Geometry.Limit|`GermComparison`、`CompletionLimit`、`CoverComparison`、`ShrinkInvariant` を合わせて `Geometry43` を閉じる。詳細は [C1–C4](PROJECTION.md)|
-|Z|`Theorem43`|C、HarmonicCoordinates、G1c、G3、G4、G5、A2|`harmonicCoordinates_full : Theorem43`。実引数、依存公理、独立ビルドを検査|
-|P0–P6|`Projection` の各命題|G1–4、A1–3、H1–3、Z|[射影の実装順](PROJECTION.md) に沿って `harmonicProjection_full : Theorem44` を閉じる|
+|C|`Geometry.Comparison` の各命題|G1a–c、G3–5、Geometry.Limit|`GermComparison`、`CompletionLimit`、`CoverComparison`、`ShrinkInvariant` を合わせて `NeighborhoodComparison` を閉じる。詳細は [C1–C4](PROJECTION.md)|
+|Z|`HarmonicCoordinatesTheorem`|C、HarmonicCoordinates、G1c、G3、G4、G5、A2|`harmonicCoordinates_full : HarmonicCoordinatesTheorem`。実引数、依存公理、独立ビルドを検査|
+|P0–P6|`Projection` の各命題|G1–4、A1–3、H1–3、Z|[射影の実装順](PROJECTION.md) に沿って `harmonicProjection_full : ProjectionComparisonTheorem` を閉じる|
 
 **循環を防ぐ境界。** F1 は局所級数の代入計算だけを扱う。G1b で初めて任意の層射を代入として記述する。G5 は正規化済みの形式に対する一意性なので G1c の存在証明を待たなくてよい。H3 は `Walls.Standard` の定義を使って任意の列について共役を示す。G4 の補題は `NormalWalls` を受け取り、Z で G3 がそれを供給する。
 
@@ -154,7 +171,7 @@ end EllipticNeighborhoods
 
 ### Z で組み合わせる七つの結果
 
-[HarmonicCoordinates.lean](../EllipticNeighborhoods/HarmonicCoordinates.lean) は命題と分解定理を公開している。結合先は [Theorem43.lean](../EllipticNeighborhoods/Theorem43.lean) と [Theorem44.lean](../EllipticNeighborhoods/Theorem44.lean) で、両者を [EllipticNeighborhoods.lean](../EllipticNeighborhoods.lean) が再公開する。
+[HarmonicCoordinates.lean](../EllipticNeighborhoods/HarmonicCoordinates.lean) は命題と分解定理を公開している。結合先は [HarmonicCoordinatesTheorem.lean](../EllipticNeighborhoods/HarmonicCoordinatesTheorem.lean) と [ProjectionComparisonTheorem.lean](../EllipticNeighborhoods/ProjectionComparisonTheorem.lean) で、両者を [EllipticNeighborhoods.lean](../EllipticNeighborhoods.lean) が再公開する。
 
 以下は現行の型で検査した**接続例**。各引数がどの工程から来るかを固定する。引数を残したまま最終定理としない。
 
@@ -174,7 +191,7 @@ import EllipticNeighborhoods.HarmonicCoordinates
 namespace EllipticNeighborhoods
 
 example
-    (geometry : Geometry43)
+    (geometry : NeighborhoodComparison)
     (cover : ∀ (d : Data) (g : BoundaryGerm d) (z : ℂ), ∃ i : g.Chart, z ∈ i.U)
     (norm : ∀ (d : Data) (g : BoundaryGerm d), ∃! Ω, Normalized g Ω)
     (walls : ∀ (d : Data) (g : BoundaryGerm d) (Ω : Volume g.S),
@@ -184,8 +201,8 @@ example
       (h : Walls d) (H : ℂ → Walls d), Normalized g Ω → NormalWalls g Ω h →
       IsCompletion h H → ∃ p, IsHarmonic g Ω p ∧
         readGlobal p.A = thetaPotential (H (starRingEnd ℂ d.τ)))
-    (rigid : Rigidity43) : Theorem43 := by
-  refine theorem43_iff.mpr ⟨geometry, ?_, rigid⟩
+    (rigid : HarmonicRigidity) : HarmonicCoordinatesTheorem := by
+  refine harmonicCoordinatesTheorem_iff.mpr ⟨geometry, ?_, rigid⟩
   intro d g
   obtain ⟨Ω, hΩ, uΩ⟩ := norm d g
   obtain ⟨h, hw⟩ := walls d g Ω hΩ
@@ -196,25 +213,26 @@ example
 end EllipticNeighborhoods
 ```
 
-`example` の証明を `theorem harmonicCoordinates_full : Theorem43 := by` の中へ移し、七つの引数を上表の定理の適用に置き換える。`#check harmonicCoordinates_full` の型が余分な前提を持たないことを確認する。`completionLimit` は任意の開集合で逆極限の切断を与える。圏論の `IsLimit` として束ねる作業と、`toKernelIso` による層射への変換は別補題。近傍の縮小は `Geometry43` の一部。
+`example` の証明を `theorem harmonicCoordinates_full : HarmonicCoordinatesTheorem := by` の中へ移し、七つの引数を上表の定理の適用に置き換える。`#check harmonicCoordinates_full` の型が余分な前提を持たないことを確認する。`completionLimit` は任意の開集合で逆極限の切断を与える。圏論の `IsLimit` として束ねる作業と、`toKernelIso` による層射への変換は別補題。近傍の縮小は `NeighborhoodComparison` の一部。
 
 ## 4. 二つの定理と証明
 
 |定理|証明本体|独立に定義した命題の証明|
 |---|---|---|
-|定理 4.3 調和座標|[EllipticNeighborhoods.harmonicCoordinates_full](../EllipticNeighborhoods/Theorem43.lean)|[Challenge.harmonicCoordinates_full](../Solution.lean#L282)|
-|定理 4.4 射影の比較|[EllipticNeighborhoods.harmonicProjection_full](../EllipticNeighborhoods/Theorem44.lean)|[Challenge.harmonicProjection_full](../Solution.lean#L430)|
+|調和座標|[EllipticNeighborhoods.harmonicCoordinates_full](../EllipticNeighborhoods/HarmonicCoordinatesTheorem.lean)|[Challenge.harmonicCoordinates_full](../Solution.lean#L282)|
+|射影の比較|[EllipticNeighborhoods.harmonicProjection_full](../EllipticNeighborhoods/ProjectionComparisonTheorem.lean)|[Challenge.harmonicProjection_full](../Solution.lean#L430)|
 
 ## 5. ビルドと検査
 
-Git と Elan を用意し、リポジトリのルートで次を実行する。Lean のバージョンは [lean-toolchain](../lean-toolchain)、依存パッケージのリビジョンは [lake-manifest.json](../lake-manifest.json) で固定している。
+Git、Elan、Python 3 を用意し、リポジトリのルートで次を実行する。Lean のバージョンは [lean-toolchain](../lean-toolchain)、依存パッケージのリビジョンは [lake-manifest.json](../lake-manifest.json) で固定している。
 
 ```sh
+python Checks/Statements.py
 lake build
 lake env lean -DwarningAsError=true Checks/Roadmap.lean
 lake env lean -DwarningAsError=true Checks/Axioms.lean
 ```
 
-[Roadmap.lean](../Checks/Roadmap.lean) は両定理の型、次数のずれ、座標の代入、壁の符号と作用順を検査する。[Axioms.lean](../Checks/Axioms.lean) は各定理が依存する公理を表示する。出力に現れる公理が `propext`、`Classical.choice`、`Quot.sound` に限られることを確認する。
+[Statements.py](../Checks/Statements.py) は Python 3 で定義部分の一致と二つの宣言の対応を確認する。[Roadmap.lean](../Checks/Roadmap.lean) は両定理の型、次数のずれ、座標の代入、壁の符号と作用順を検査する。[Axioms.lean](../Checks/Axioms.lean) は各定理が依存する公理を表示する。出力に現れる公理が `propext`、`Classical.choice`、`Quot.sound` に限られることを確認する。
 
 [ZeroWalls.lean](../EllipticNeighborhoods/Geometry/ZeroWalls.lean) では $h=0$ のとき $A=0$ となり、$\phi$ が通常の正則展開を与えることを証明している。`zeroWalls_independent` は切断点と適合座標を変えた解を比較する。

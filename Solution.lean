@@ -1,8 +1,8 @@
 module
 
-public import Challenge
-public import EllipticNeighborhoods.Theorem43
-public import EllipticNeighborhoods.Theorem44
+public import Statements
+public import EllipticNeighborhoods.HarmonicCoordinatesTheorem
+public import EllipticNeighborhoods.ProjectionComparisonTheorem
 public import EllipticNeighborhoods.Walls.NormalWalls
 public import EllipticNeighborhoods.Geometry.ShrinkInvariant
 public import EllipticNeighborhoods.Geometry.Cylinder
@@ -273,14 +273,14 @@ theorem shrinkInvariant (j : Shrinking r g) : ShrinkInvariant r g j := by
   exact ⟨fun h μ ↦ presents_iff.trans ((pr h μ).trans presents_iff.symm),
     fun _ _ hp hp' ↦ eq _ _ (harmonic_iff.mp hp) (harmonic_iff.mp hp')⟩
 
-theorem geometry43 : Geometry43 :=
+theorem neighborhoodComparison : NeighborhoodComparison :=
   ⟨fun _ S ↦ ⟨germComparison S,completionLimit S⟩,fun _ _ _ ↦ coverComparison,
     fun _ _ _ ↦ shrinkInvariant⟩
 
 set_option maxHeartbeats 1500000 in
-/-- Theorem 4.3 for the independent statement of the challenge. -/
-theorem harmonicCoordinates_full : Theorem43 := by
-  refine ⟨geometry43,fun d g ↦ ?_⟩
+/-- The harmonic coordinates theorem for the independent statement of the challenge. -/
+theorem harmonicCoordinates_full : HarmonicCoordinatesTheorem := by
+  refine ⟨neighborhoodComparison,fun d g ↦ ?_⟩
   obtain ⟨_,Ω,hn,_,p,hp,_,h,hw,hf⟩ := EllipticNeighborhoods.harmonicCoordinates_full.2 d.model g.model
   let Ω' := (volumeEquiv g.S).symm Ω
   let p' := (candidateEquiv g).symm p
@@ -408,8 +408,8 @@ private theorem projectionResult_of_model {p : Candidate g} {B : Sections d ≃�
     rw [he]
     exact hsurj
 
-/-- Transfer Theorem 4.4 from the proof model to the independent challenge statement. -/
-theorem harmonicProjection_of_model (proof : EllipticNeighborhoods.Theorem44) : Theorem44 := by
+/-- Transfer the projection comparison theorem from the proof model to the independent challenge statement. -/
+theorem harmonicProjection_of_model (proof : EllipticNeighborhoods.ProjectionComparisonTheorem) : ProjectionComparisonTheorem := by
   refine ⟨harmonicCoordinates_full, fun d ↦ ?_⟩
   obtain ⟨H, hH, hB, hall⟩ := proof.2 d.model
   refine ⟨H, fun h ↦ ⟨isCompletion_iff.mpr (hH h).1,
@@ -426,8 +426,8 @@ theorem harmonicProjection_of_model (proof : EllipticNeighborhoods.Theorem44) : 
   · exact hpot
   · rwa [eΩ, ep]
 
-/-- Theorem 4.4 with the independent challenge definitions. -/
-theorem harmonicProjection_full : Theorem44 :=
+/-- The projection comparison theorem with the independent challenge definitions. -/
+theorem harmonicProjection_full : ProjectionComparisonTheorem :=
   harmonicProjection_of_model EllipticNeighborhoods.harmonicProjection_full
 
 end Challenge

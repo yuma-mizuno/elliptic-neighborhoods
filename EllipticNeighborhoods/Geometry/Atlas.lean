@@ -102,7 +102,7 @@ def Glues (S : Surface d) (ρ : Volume S) : Prop :=
     ∀ᶠ p in 𝓝 (z, (0 : ℂ)), p.2 * rep (ρ j).val (change i j p) * jac (change i j) p =
       (change i j p).2 * rep (ρ i).val p
 
-/-- §3 の次数 n の楕円境界芽の代表。mark は法空間そのものの同型。
+/-- 次数 n の楕円境界芽の代表。mark は法空間そのものの同型。
 cᵢ は dtᵢ = cᵢ dv という余法束の枠変換。各 cᵢ の正則性は mark の正則性を表す。
 K(E) の自明性だけを課し、留数 1 の形式の存在・一意性は結論に残す。 -/
 structure BoundaryGerm (d : Data) where
@@ -136,7 +136,7 @@ def smoothLaw (d : Data) (m : ℕ) :
           f ⟨d.proj z, h z.property⟩ z rfl
   res i _ hf := ⟨fun x ↦ hf.1 ⟨x.val, i.le x.property⟩, fun V h ↦ hf.2 V (fun _ hz ↦ i.le (h hz))⟩
 
-/-- 原稿の 𝒞^∞(N⁻ᵐ)。制限は関数の制限、貼り合わせは mathlib の局所述語の層。 -/
+/-- 𝒞^∞(N⁻ᵐ)。制限は関数の制限、貼り合わせは mathlib の局所述語の層。 -/
 def coeffSheaf (d : Data) (m : ℕ) : TopCat.Sheaf (Type) (TopCat.of d.E) :=
   TopCat.subsheafToTypes (smoothLaw d m).sheafify
 

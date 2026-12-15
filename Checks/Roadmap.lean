@@ -1,10 +1,12 @@
+module
+
 import EllipticNeighborhoods
 import Solution
 
 /-! Small checks of the order conventions, wall orientation and final signatures. -/
 
-example : Challenge.Theorem43 := Challenge.harmonicCoordinates_full
-example : Challenge.Theorem44 := Challenge.harmonicProjection_full
+example : Challenge.HarmonicCoordinatesTheorem := Challenge.harmonicCoordinates_full
+example : Challenge.ProjectionComparisonTheorem := Challenge.harmonicProjection_full
 
 open EllipticNeighborhoods PowerSeries
 

@@ -48,7 +48,7 @@ public import EllipticNeighborhoods.Projection.HarmonicAnalytic
 public import EllipticNeighborhoods.Hamilton.Realization
 public import EllipticNeighborhoods.Projection.StandardLinear
 public import EllipticNeighborhoods.Projection.WallResidue
-public import EllipticNeighborhoods.Theorem43
+public import EllipticNeighborhoods.HarmonicCoordinatesTheorem
 public import EllipticNeighborhoods.Projection.Result
 public import EllipticNeighborhoods.Projection.WallChange
 public import EllipticNeighborhoods.Projection.TransportVariation
@@ -57,6 +57,6 @@ public import EllipticNeighborhoods.Projection.PeriodPairing
 public import EllipticNeighborhoods.Projection.HarmonicMean
 public import EllipticNeighborhoods.Projection.TransportComparison
 public import EllipticNeighborhoods.Projection.StrictResidue
-public import EllipticNeighborhoods.Theorem44
+public import EllipticNeighborhoods.ProjectionComparisonTheorem
 public import EllipticNeighborhoods.Geometry.ZeroWalls
 public import EllipticNeighborhoods.Hamilton.FirstWall

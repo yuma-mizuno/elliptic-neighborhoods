@@ -3,7 +3,7 @@ module
 public import EllipticNeighborhoods.Hamilton.Realization
 public import EllipticNeighborhoods.Hamilton.StrictCalculus
 
-/-! Theorem 4.3. All choices of normalized form, harmonic pair and initial
+/-! The harmonic coordinates theorem. All choices of normalized form, harmonic pair and initial
 wall data are made here, after proving the analytic and geometric comparisons. -/
 
 @[expose] public section
@@ -28,11 +28,11 @@ def transportedData {d : Data} {h : Walls d} {H : ℂ → Walls d} (hH : IsCompl
     apply preservesForm_strictRead_transport d hH b _ _ (vertical_normal_bracket hH hs _)
     exact (verticalLimit_order _ _ _ normal_order 0 (by decide)).trans coeff_zero_X
 
-theorem realization43 : Realization43 :=
+theorem harmonicRealization : HarmonicRealization :=
   realization_of_standardData fun {_} h {_} hs {_} ha ↦ ⟨transportedData (completion_spec h) hs ha⟩
 
 /-- Harmonic coordinates with their completed theta formula, on the full sheaf. -/
-theorem harmonicCoordinates_full : Theorem43 :=
-  theorem43_iff.mpr ⟨geometry43,realization43,rigidity43⟩
+theorem harmonicCoordinates_full : HarmonicCoordinatesTheorem :=
+  harmonicCoordinatesTheorem_iff.mpr ⟨neighborhoodComparison,harmonicRealization,harmonicRigidity⟩
 
 end EllipticNeighborhoods

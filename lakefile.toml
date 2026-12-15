@@ -1,5 +1,5 @@
 name = "EllipticNeighborhoods"
-defaultTargets = ["EllipticNeighborhoods", "Solution"]
+defaultTargets = ["EllipticNeighborhoods", "Solution", "Challenge"]
 
 [[require]]
 name = "TauCeti"
@@ -8,6 +8,9 @@ rev = "8707c96d4b211322e01282a8edd0f438f55ca9ae"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "Statements"
 leanOptions = { warningAsError = true }
 
 [[lean_lib]]

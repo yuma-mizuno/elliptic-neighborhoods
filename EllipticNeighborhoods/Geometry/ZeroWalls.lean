@@ -1,6 +1,6 @@
 module
 
-public import EllipticNeighborhoods.Theorem43
+public import EllipticNeighborhoods.HarmonicCoordinatesTheorem
 public import EllipticNeighborhoods.Hamilton.ZeroTransport
 
 /-! The harmonic coordinates of a zero-wall germ are its ordinary holomorphic coordinates. -/

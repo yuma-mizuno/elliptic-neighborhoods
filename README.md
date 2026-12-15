@@ -1,31 +1,38 @@
 # Harmonic Coordinates and Projections on Formal Neighborhoods of Elliptic Curves
 
-Let $E = \mathbb C/(\mathbb Z+\tau\mathbb Z)$ with $\operatorname{Im}\tau>0$ be a smooth divisor in a complex surface $X$. Fix an identification of its normal bundle $N$ with the degree-$n$ theta line bundle of zero characteristic, where $n>0$. Assume that $K_X(E)$ is trivial near $E$.
+Let $E=\mathbb C/(\mathbb Z+\tau\mathbb Z)$ with $\operatorname{Im}\tau>0$ be a smooth divisor in a complex surface $X$. Identify the normal bundle $N$ with the degree-$n$ theta line bundle of zero characteristic, where $n>0$. Assume that $K_X(E)$ is trivial near $E$.
 
-## Theorem 4.3. Harmonic coordinates
+## Completion and harmonic coordinates
 
-There is a unique germ of a logarithmic volume form with residue $dz$ along $E$. For this form, the formal neighborhood of $E$ admits a unique [harmonic coordinate system](Challenge.lean#L346) $(A,\phi)$. The potential $A$ has positive order. The map $\phi$ identifies the completed structure sheaf with the [kernel](Challenge.lean#L271-L291) of the differential operator determined by $A$, preserving the filtration, the marking and the logarithmic form.
+There is a unique germ of a logarithmic volume form with residue $dz$ along $E$. For this form, the formal neighborhood of $E$ admits a unique [harmonic coordinate system](Challenge.lean#L345-L351) $(A,\phi)$. The potential $A$ has positive order and
 
-The wall coefficients $h$ of the standard form are independent of the cut. The potential $A$ is the [theta series](Challenge.lean#L489) of $H(h,\bar\tau)$, where $H(h,u)$ is the unique solution of the [holomorphic anomaly equation](Challenge.lean#L473) with limit $h$ as $\operatorname{Im}u\to-\infty$.
+$$
+\nabla_z A=0,\qquad
+\phi\colon\widehat{\mathcal O}_{X,E}
+\xrightarrow{\sim}\ker\bigl(D+(LA)\nabla_z\bigr)
+\subseteq\prod_{\ell\ge0}\mathcal C^\infty(N^{-\ell}).
+$$
+
+Here $\nabla$ is the Chern connection of the theta metric, $D=-(\tau-\bar\tau)\nabla_{\bar z}$, and $L$ multiplies each coefficient by its degree. The isomorphism respects the filtration and the marking and satisfies the [logarithmic form identity](Challenge.lean#L319-L343).
+
+The wall coefficients $h$ of the standard form are independent of the cut. Let $H(h,u)$ be the unique solution of the [holomorphic anomaly equation](Challenge.lean#L455-L478) with limit $h$ as $\operatorname{Im}u\to-\infty$. In the [unitary frame](Challenge.lean#L480-L491) with fiber coordinate $w$ and dual theta coefficients $\eta_{m,j}$,
+
+$$
+A=-\frac{1}{2\pi i}\sum_{m\ge1}w^m\sum_{j=0}^{nm-1}H(h,\bar\tau)_{m,j}\,\eta_{m,j}.
+$$
 
 [Statement](Challenge.lean#L771-L784) · [Lean proof](Solution.lean#L282)
 
-## Theorem 4.4. Comparison of projections
+## Standard and harmonic projections
 
-Let $\mathcal A_m$ be the space of meromorphic function germs with poles of order at most $m$ along $E$, and put $S_{\le m}=\bigoplus_{k=0}^m H^0(E,N^{\otimes k})$. The [standard projection](Challenge.lean#L703) $p$ and the [harmonic projection](Challenge.lean#L733) $P$ from $\mathcal A_m$ to $S_{\le m}$ satisfy
+Let $\mathcal A_m$ be the space of meromorphic function germs with poles of order at most $m$ along $E$, and put $S_{\le m}=\bigoplus_{k=0}^m H^0(E,N^{\otimes k})$. The [standard projection](Challenge.lean#L703) $p$ extracts Laurent coefficients in standard coordinates. The [harmonic projection](Challenge.lean#L734) $P$ projects the polar coefficients orthogonally onto holomorphic sections and takes the mean in degree zero.
 
-$$
-P = B \circ p, \qquad B_{++} = (J^{\mathsf T})^{-1},
-\qquad J = d_h H(h,\bar\tau).
-$$
-
-The [change of basis](Challenge.lean#L750-L758) $B$ preserves the filtration by degree. Here $B_{++}$ denotes its positive-degree block and $J$ is the derivative with respect to the initial data through degree $m$. For $s=(s_0,\ldots,s_m)$, the constant term is
+For every $m$, the maps $p,P\colon\mathcal A_m\to S_{\le m}$ satisfy $P=B\circ p$ for the same filtration-preserving [change of basis](Challenge.lean#L750-L758) $B$. For $s=(s_0,\ldots,s_m)$, write $s_+$ for its positive-degree part and set $J=d_h H(h,\bar\tau)$ through degree $m$. Then
 
 $$
-(Bs)_0=s_0+\frac{\sum_{k=1}^m k\,h_k(s_k)}{2\pi i(\tau-\bar\tau)},
+(Bs)_+=(J^{\mathsf T})^{-1}s_+,\qquad
+(Bs)_0=s_0+\frac{\sum_{k=1}^m k\,h_k(s_k)}{2\pi i(\tau-\bar\tau)}.
 $$
-
-where $h_k$ acts on the theta coefficients of $s_k$.
 
 The map $P$ is injective. It is an isomorphism onto $S_{\le m}$ if the [leading coefficient map](Challenge.lean#L674) $\mathcal A_k\to H^0(E,N^{\otimes k})$ is surjective for every $1\le k\le m$.
 

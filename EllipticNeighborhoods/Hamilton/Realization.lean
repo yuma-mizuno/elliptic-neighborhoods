@@ -102,7 +102,7 @@ def standardDataOfTransport (hH : IsCompletion h H) (hs : Irrational b)
 theorem realization_of_standardData
     (construct : ∀ {d : Data} (h : Walls d) {b : ℝ}, Irrational b →
       ∀ {A : Global d}, readGlobal A = thetaPotential (completion h (conj d.τ)) →
-        Nonempty (HarmonicStandardData A h (-b*d.n))) : Realization43 := by
+        Nonempty (HarmonicStandardData A h (-b*d.n))) : HarmonicRealization := by
   intro d g
   obtain ⟨Ω,hΩ,u⟩ := existsUnique_normalized g
   refine ⟨patch_cover g.S,Ω,hΩ,u,?_⟩

@@ -16,12 +16,12 @@ variable {d : Data}
 
 /-! ## 5. 補完とテータ係数 -/
 
-/-- Tau Ceti の基底の j 番目の Fourier 係数は 1。原稿では q^(j²/(2nm))。 -/
+/-- Tau Ceti の基底の j 番目の Fourier 係数は 1。ここでは q^(j²/(2nm))。 -/
 def sigma (d : Data) (m : ℕ) (j : Fin (d.n*m)) : TauCeti.thetaSections (d.n*m) d.τ 0 0 :=
   Complex.exp (kappa * d.τ * (j.val : ℂ)^2 / (2 * d.n * m)) •
     TauCeti.thetaSectionsBasis (Nat.zero_lt_of_lt j.isLt) d.hτ 0 0 j
 
-/-- §2 の積行列。積を Tau Ceti の基底に展開し、出力側の規格化を戻す。 -/
+/-- テータ切断の積行列。積を Tau Ceti の基底に展開し、出力側の規格化を戻す。 -/
 def productCoeff (d : Data) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))
     (k : Fin (d.n*(a+b))) : ℂ :=
   let f := sigma d a i

@@ -1,0 +1,40 @@
+version: "v0.4"
+project:
+  name: Harmonic Coordinates and Projections on Formal Neighborhoods of Elliptic Curves
+  description: >-
+    Let E be an elliptic curve in a complex surface X with normal bundle identified
+    with a positive-degree theta line bundle and K_X(E) trivial near E. We prove
+    existence and uniqueness of harmonic coordinates and compare the standard
+    and harmonic projections by differentiating the solution of a holomorphic
+    anomaly equation with respect to its initial data.
+  authors: [Yuma Mizuno]
+  responsible_maintainers: [Yuma Mizuno]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CV, math.AG]
+  msc2020: ["32K07", "32L05"]
+
+sources:
+  - title: "Harmonic Coordinates and Comparison of Projections"
+    authors: [Yuma Mizuno]
+    location: "docs/ROADMAP.md, §1"
+    relationship: formalizes
+related_formalizations: []
+
+status:
+  scope: >-
+    The coordinates are formal in the normal variable. The harmonic projection
+    is injective. Surjectivity through degree m assumes leading coefficient
+    lifts in degrees 1 through m.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "Yuma Mizuno supplied the mathematics. AI agents wrote the Lean statements and proofs. Codex (GPT-6) prepared the submission files."
+
+review:
+  status: "not reported"

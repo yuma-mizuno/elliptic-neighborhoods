@@ -1,3 +1,5 @@
+module
+
 import EllipticNeighborhoods
 import Solution
 
@@ -22,17 +24,17 @@ open EllipticNeighborhoods
 #print axioms readGlobal_injective
 #print axioms existsUnique_readGlobal_iff
 #print axioms frame_metric
-#print axioms Theorem43
-#print axioms theorem43_iff
-#print axioms Theorem43.coordinates
-#print axioms Theorem43.formula
+#print axioms HarmonicCoordinatesTheorem
+#print axioms harmonicCoordinatesTheorem_iff
+#print axioms HarmonicCoordinatesTheorem.coordinates
+#print axioms HarmonicCoordinatesTheorem.formula
 #print axioms factor_cut
 #print axioms liftAt_iff_quotientSection
 #print axioms completionLimit
-#print axioms Geometry43
-#print axioms Theorem44
+#print axioms NeighborhoodComparison
+#print axioms ProjectionComparisonTheorem
 #print axioms ProjectionResult.injective
-#print axioms Theorem44.projections
+#print axioms ProjectionComparisonTheorem.projections
 #print axioms EqBelow.euler
 #print axioms coeff_mul_congr
 #print axioms EqBelow.mul
@@ -118,7 +120,7 @@ open EllipticNeighborhoods
 #print axioms Rigidity.leading_base_global
 #print axioms Rigidity.fiber_step
 #print axioms harmonic_unique
-#print axioms rigidity43
+#print axioms harmonicRigidity
 #print axioms Challenge.harmonic_unique
 #print axioms leading_image
 #print axioms cylinder_exists
@@ -178,10 +180,10 @@ open EllipticNeighborhoods
 #print axioms existsUnique_normalWalls
 #print axioms Shrinking.equiv
 #print axioms shrinkInvariant
-#print axioms geometry43
+#print axioms neighborhoodComparison
 #print axioms Challenge.existsUnique_normalWalls
 #print axioms Challenge.shrinkInvariant
-#print axioms Challenge.geometry43
+#print axioms Challenge.neighborhoodComparison
 #print axioms StandardExpansion.unique
 #print axioms HarmonicExpansion.unique
 #print axioms exists_harmonicExpansion_of_analytic
@@ -220,7 +222,7 @@ open EllipticNeighborhoods
 #print axioms kernel_strictRead_transport
 #print axioms preservesForm_strictRead_transport
 #print axioms transportedData
-#print axioms realization43
+#print axioms harmonicRealization
 #print axioms harmonicCoordinates_full
 #print axioms Challenge.harmonicCoordinates_full
 #print axioms harmonicProjection_spec

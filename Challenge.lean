@@ -18,9 +18,9 @@ public import TauCeti.Geometry.Manifold.Sheaf.Smooth.Basic
 public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Sections
 
 /-!
-# 定理 4.3・4.4　調和座標、標準射影と調和射影
+# 調和座標、標準射影と調和射影
 
-末尾の Theorem44 が閉じた目標。入力は §2 の周期・次数と §3 定義 def:germ のみ。
+二つの定理の入力は周期・次数と、法束の同一視を備えた楕円曲線の近傍の芽である。
 局所座標は曲面の最大解析アトラスからすべて取る。t は局所方程式、
 v は指定した法束 N の正則枠でのファイバー座標。両者の一次係数は区別する。
 -/
@@ -110,7 +110,7 @@ def Glues (S : Surface d) (ρ : Volume S) : Prop :=
     ∀ᶠ p in 𝓝 (z, (0 : ℂ)), p.2 * rep (ρ j).val (change i j p) * jac (change i j) p =
       (change i j p).2 * rep (ρ i).val p
 
-/-- §3 の次数 n の楕円境界芽の代表。mark は法空間そのものの同型。
+/-- 次数 n の楕円境界芽の代表。mark は法空間そのものの同型。
 cᵢ は dtᵢ = cᵢ dv という余法束の枠変換。各 cᵢ の正則性は mark の正則性を表す。
 K(E) の自明性だけを課し、留数 1 の形式の存在・一意性は結論に残す。 -/
 structure BoundaryGerm (d : Data) where
@@ -144,7 +144,7 @@ def smoothLaw (d : Data) (m : ℕ) :
           f ⟨d.proj z, h z.property⟩ z rfl
   res i _ hf := ⟨fun x ↦ hf.1 ⟨x.val, i.le x.property⟩, fun V h ↦ hf.2 V (fun _ hz ↦ i.le (h hz))⟩
 
-/-- 原稿の 𝒞^∞(N⁻ᵐ)。制限は関数の制限、貼り合わせは mathlib の局所述語の層。 -/
+/-- 𝒞^∞(N⁻ᵐ)。制限は関数の制限、貼り合わせは mathlib の局所述語の層。 -/
 def coeffSheaf (d : Data) (m : ℕ) : TopCat.Sheaf (Type) (TopCat.of d.E) :=
   TopCat.subsheafToTypes (smoothLaw d m).sheafify
 
@@ -437,12 +437,12 @@ def NormalWalls (g : BoundaryGerm d) (Ω : Volume g.S) (h : Walls d) : Prop :=
 
 /-! ## 5. 補完とテータ係数 -/
 
-/-- Tau Ceti の基底の j 番目の Fourier 係数は 1。原稿では q^(j²/(2nm))。 -/
+/-- Tau Ceti の基底の j 番目の Fourier 係数は 1。ここでは q^(j²/(2nm))。 -/
 def sigma (d : Data) (m : ℕ) (j : Fin (d.n*m)) : TauCeti.thetaSections (d.n*m) d.τ 0 0 :=
   Complex.exp (kappa * d.τ * (j.val : ℂ)^2 / (2 * d.n * m)) •
     TauCeti.thetaSectionsBasis (Nat.zero_lt_of_lt j.isLt) d.hτ 0 0 j
 
-/-- §2 の積行列。積を Tau Ceti の基底に展開し、出力側の規格化を戻す。 -/
+/-- テータ切断の積行列。積を Tau Ceti の基底に展開し、出力側の規格化を戻す。 -/
 def productCoeff (d : Data) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))
     (k : Fin (d.n*(a+b))) : ℂ :=
   let f := sigma d a i
@@ -494,7 +494,7 @@ def HasFormula (A : Series) (h : Walls d) : Prop :=
   ∃ H : ℂ → Walls d, IsCompletion h H ∧
     (∀ H', IsCompletion h H' → H' = H) ∧ A = thetaPotential (H (conj d.τ))
 
-/-! ## 6. 局所表示と原稿の幾何学的対象の比較。すべて結論側に置く。 -/
+/-! ## 6. 局所表示と近傍上の幾何学的データの比較 -/
 
 /-- 近傍そのものを覆う座標で K(E) の自明化を与える。各 V i は座標像内。
 全重なりで一致し、境界以外に極も零点もない。 -/
@@ -633,7 +633,7 @@ def ShrinkInvariant (r g : BoundaryGerm d) (j : Shrinking r g) : Prop :=
       ∀ p p', IsHarmonic g Ω p → IsHarmonic r Ω' p' →
         p.A = p'.A ∧ ∀ W F, p.φ W F = p'.φ W (R W F)
 
-/-! ## 7. 原稿 §3 の有理型関数の芽と最高次係数 -/
+/-! ## 7. 有理型関数の芽と最高次係数 -/
 
 /-- E の開近傍から E を除いたところでの関数の芽。 -/
 abbrev Off (S : Surface d) :=
@@ -745,7 +745,7 @@ abbrev Projection (S : Surface d) := ∀ m, Am S m →ₗ[ℂ] Sections d
 def Coherent {S : Surface d} (P : Projection S) : Prop :=
   ∀ m n (a : Am S m) (b : Am S n), a.val = b.val → P m a = P n b
 
-/-! ## 9. 補完の h 微分、基底変換と定理 4.4 -/
+/-! ## 9. 補完の h 微分、基底変換と射影の比較 -/
 
 /-- 下半平面の全 u に対し、J を全方向の複素微分で、B の正次数を
 Jᵀ (Bσ)₊ = σ₊ で定める。第 1 行は補完前の h を使う。 -/
@@ -766,31 +766,45 @@ def ProjectionResult (g : BoundaryGerm d) (Ω : Volume g.S) (p : Candidate g)
     ∀ m, (∀ k, 1 ≤ k → k ≤ m → LeadingOnto g k) →
       Function.Injective (P m) ∧ Set.range (P m) = Height d m
 
-/-! ## 10. ゴール。4.4 は 4.3 の証人を共有する。 -/
+/-! ## 10. 調和座標の存在・一意性と射影の比較 -/
 
 /-- 被覆、正規化、調和座標の存在と一意性、標準形、補完と明示公式をすべて証明する。 -/
-def Coordinates43 : Prop :=
+def CoordinateExistenceUniqueness : Prop :=
   ∀ (d : Data) (g : BoundaryGerm d),
     (∀ z : ℂ, ∃ i : g.Chart, z ∈ i.U) ∧
     ∃ Ω : Volume g.S, Normalized g Ω ∧ (∀ Ω', Normalized g Ω' → Ω' = Ω) ∧
     ∃ p : Candidate g, IsHarmonic g Ω p ∧ (∀ r, IsHarmonic g Ω r → r = p) ∧
     ∃ h : Walls d, NormalWalls g Ω h ∧ HasFormula (readGlobal p.A) h
 
-def Geometry43 : Prop :=
+def NeighborhoodComparison : Prop :=
   (∀ (d : Data) (S : Surface d), GermComparison S ∧ CompletionLimit S) ∧
   (∀ (d : Data) (g : BoundaryGerm d) Ω, Normalized g Ω → CoverComparison g Ω) ∧
   ∀ (d : Data) (r g : BoundaryGerm d) (j : Shrinking r g), ShrinkInvariant r g j
 
-def Theorem43 : Prop := Geometry43 ∧ Coordinates43
+def HarmonicCoordinatesTheorem : Prop := NeighborhoodComparison ∧ CoordinateExistenceUniqueness
 
-/-- 4.3 を含む最終目標。補完を全初期値で求め、同じ h, Ω, Φ を両射影で使う。 -/
-def Theorem44 : Prop :=
-  Theorem43 ∧ ∀ d : Data, ∃ H : Walls d → ℂ → Walls d,
+/-- 調和座標の定理を含む。補完を全初期値で求め、同じ h, Ω, Φ を両射影で使う。 -/
+def ProjectionComparisonTheorem : Prop :=
+  HarmonicCoordinatesTheorem ∧ ∀ d : Data, ∃ H : Walls d → ℂ → Walls d,
     (∀ h, IsCompletion h (H h) ∧ ∀ F, IsCompletion h F → F = H h) ∧
     (∀ h (u : ℂ), u.im < 0 → ∃! B, ChangeOfBasis h H u B) ∧
     ∀ g : BoundaryGerm d, ∃ Ω p h B,
       Normalized g Ω ∧ IsHarmonic g Ω p ∧ NormalWalls g Ω h ∧
       readGlobal p.A = thetaPotential (H h (conj d.τ)) ∧
       ChangeOfBasis h H (conj d.τ) B ∧ ProjectionResult g Ω p h B
+
+/-! ## Palomar statements -/
+
+/-- Completion and harmonic coordinates. A marked elliptic neighborhood admits
+a unique normalized logarithmic volume form and a unique harmonic pair. The
+potential is obtained by completing its cut-independent wall coefficients. -/
+theorem harmonicCoordinates_full : HarmonicCoordinatesTheorem := by
+  sorry
+
+/-- Standard and harmonic projections. The derivative of completion and the
+weighted wall coefficients determine their change of basis. Injectivity is
+unconditional. Surjectivity through each degree requires leading-term lifts. -/
+theorem harmonicProjection_full : ProjectionComparisonTheorem := by
+  sorry
 
 end Challenge

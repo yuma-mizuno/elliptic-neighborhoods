@@ -89,7 +89,7 @@ theorem shrinkInvariant (j : Shrinking r g) : ShrinkInvariant r g j := by
     refine ⟨rfl,fun W F ↦ ?_⟩
     exact congrArg (p.φ W) ((j.equiv W).symm_apply_apply F).symm
 
-theorem geometry43 : Geometry43 :=
+theorem neighborhoodComparison : NeighborhoodComparison :=
   ⟨fun _ S ↦ ⟨germComparison S,completionLimit S⟩,fun _ _ _ ↦ coverComparison,
     fun _ _ _ ↦ shrinkInvariant⟩
 

@@ -37,7 +37,7 @@ $$
 \frac{p^2}{2na}+\frac{r^2}{2nb}=\frac{k^2}{2nm}+D_0,\qquad
 na(s+p/(na))^2+nb(s+r/(nb))^2=nm(s+k/(nm))^2+2D_0 .
 $$
-従って $C_{a,p} C_{b,r}=\sqrt{2nab/m}\sqrt Y\,e^{-\kappa uD_0}C_{m,k}$。分母の非零性を先に与えて `field_simp` と `ring` で二式を証明する。絶対収束後、$(p,r)\leftrightarrow(k,p)$ で和を移し、$k\bmod nm$ で分ける。これが原稿の正則延長に相当し、複素多変数の一致定理を経由しない。
+従って $C_{a,p} C_{b,r}=\sqrt{2nab/m}\sqrt Y\,e^{-\kappa uD_0}C_{m,k}$。分母の非零性を先に与えて `field_simp` と `ring` で二式を証明する。絶対収束後、$(p,r)\leftrightarrow(k,p)$ で和を移し、$k\bmod nm$ で分ける。これが正則延長に相当し、複素多変数の一致定理を経由しない。
 
 **`mode_at_conj`。** $x=e^{\kappa(r+s\tau)}$ に戻して、各項で平方完成する。
 $$
@@ -138,6 +138,6 @@ $R$ は記号から省いた。最初は具体的な有限上界で作業して�
 
 ### 最初の検算
 
-単一モード $B_s=h q^{-p^2/(2d)}x^{-p}v^m\rho_d$ に対して、相対次数 $m$ の補正は $x$ で $m x\int B_s ds$、$v$ で $p v\int B_s ds$。[FirstWall.lean](../EllipticNeighborhoods/Hamilton/FirstWall.lean) の `firstWall_x`、`firstWall_v` は有限幅の質量因子を明示し、中心を含む区間で両者が壁の指数写像の先頭補正に収束することを示す。$p$ の符号、$v$ の次数のずれ、原稿の $\kappa$ の規約をここで確定できる。
+単一モード $B_s=h q^{-p^2/(2d)}x^{-p}v^m\rho_d$ に対して、相対次数 $m$ の補正は $x$ で $m x\int B_s ds$、$v$ で $p v\int B_s ds$。[FirstWall.lean](../EllipticNeighborhoods/Hamilton/FirstWall.lean) の `firstWall_x`、`firstWall_v` は有限幅の質量因子を明示し、中心を含む区間で両者が壁の指数写像の先頭補正に収束することを示す。$p$ の符号、$v$ の次数のずれ、$\kappa$ の規約をここで確定できる。
 
 [Checks/Roadmap.lean](../Checks/Roadmap.lean) では $n=1$、$0<\mu<1/2$、$M=2$ の傾きの列を求め、傾き $1$ と $1/2$ の単項式の交換子を高さ $3$ で検算する。

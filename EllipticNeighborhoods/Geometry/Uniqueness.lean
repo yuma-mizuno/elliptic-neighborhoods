@@ -201,6 +201,6 @@ theorem harmonic_unique (hΩ : Normalized g Ω) (hp : IsHarmonic g Ω p)
   Rigidity.unique hp hq (fun i ↦ pull_ext hp i i.baseRep i.fiberRep)
     (fun i ↦ pull_ext hq i i.baseRep i.fiberRep) hΩ
 
-theorem rigidity43 : Rigidity43 := fun _ _ _ hΩ _ _ ↦ harmonic_unique hΩ
+theorem harmonicRigidity : HarmonicRigidity := fun _ _ _ hΩ _ _ ↦ harmonic_unique hΩ
 
 end EllipticNeighborhoods

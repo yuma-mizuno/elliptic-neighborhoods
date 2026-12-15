@@ -6,7 +6,7 @@ public import EllipticNeighborhoods.Projection.PeriodPairing
 public import EllipticNeighborhoods.Projection.StrictPole
 public import EllipticNeighborhoods.Projection.TransportComparison
 
-/-! Theorem 4.4. Compute the variations and the scalar term of the standard
+/-! The projection comparison theorem. Compute the variations and the scalar term of the standard
 projection on the same translated fundamental rectangle. -/
 
 @[expose] public section
@@ -102,7 +102,7 @@ theorem projection_comparison {B : Sections d ≃ₗ[ℂ] Sections d}
 
 /-- The two projections, their comparison, injectivity, and the conditional
 description of the image in each height. -/
-theorem harmonicProjection_full : Theorem44 :=
-  theorem44_of_comparison fun hΩ hp hh ha hB ↦ projection_comparison hΩ hp hh ha hB
+theorem harmonicProjection_full : ProjectionComparisonTheorem :=
+  projectionComparison_of_identity fun hΩ hp hh ha hB ↦ projection_comparison hΩ hp hh ha hB
 
 end EllipticNeighborhoods
