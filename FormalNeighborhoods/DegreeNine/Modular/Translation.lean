@@ -1,21 +1,18 @@
 module
 
+public import FormalNeighborhoods.DegreeNine.Theta.Kernel
 import FormalNeighborhoods.Analysis.QParam
-public import FormalNeighborhoods.DegreeNine.Completion.Basic
-public import FormalNeighborhoods.DegreeNine.Fourier.Defs
 import FormalNeighborhoods.DegreeNine.Theta.Unary
-import FormalNeighborhoods.Completion.Walls
 
 /-!
-# Translation of the reduced theta kernel and the Fourier untwisting
+# Translation of the reduced theta kernel
 -/
 
 @[expose] public section
 noncomputable section
 namespace DegreeNine
 
-open Filter
-open scoped Topology ComplexConjugate
+open scoped ComplexConjugate
 
 local notation "e" => Function.Periodic.qParam 1
 
@@ -91,37 +88,6 @@ theorem pair_translate (τ : ℂ) (hτ : 0 < τ.im) {a b : ℕ} (x : Vec a) (y :
     ring
   rw [← he]
   ac_rfl
-
-theorem g_translate_of_completion {m : ℕ} (h : IsCompletion completed)
-    (translate : ∀ τ u : ℂ, 0 < τ.im → u.im < 0 →
-      completed (τ+1) (u+1) m = T (completed τ u m)) (τ : ℂ) (hτ : 0 < τ.im) :
-    g (τ+1) m = T (g τ m) := by
-  funext k
-  have := FormalNeighborhoods.im_atBot_neBot
-  have hτ' : 0 < (τ + 1).im := by simpa using hτ
-  have hShift : Tendsto (fun u : ℂ ↦ u + 1) (comap Complex.im atBot) (comap Complex.im atBot) := by
-    apply tendsto_comap_iff.mpr
-    simpa [Function.comp_def] using (tendsto_comap : Tendsto Complex.im (comap Complex.im atBot) atBot)
-  have hL := (h.pointwise_limit hτ' m k).comp hShift
-  have hR := (h.pointwise_limit hτ m k).const_mul (e (phase m k.val : ℂ))
-  have he : (fun u ↦ completed (τ+1) (u+1) m k) =ᶠ[comap Complex.im atBot]
-      fun u ↦ e (phase m k.val : ℂ) * completed τ u m k := by
-    filter_upwards [tendsto_comap.eventually (eventually_lt_atBot (0 : ℝ))] with u hu
-    exact congrFun (translate τ u hτ hu) k
-  exact tendsto_nhds_unique (hL.congr' he) hR
-
-theorem periodic_untwist_of_g_translate {m : ℕ} (k : Fin m)
-    (translate : ∀ τ : ℂ, 0 < τ.im → g (τ+1) m = T (g τ m)) :
-    Function.Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1 := by
-  apply UpperHalfPlane.periodic_comp_ofComplex (h := 1)
-  intro τ
-  simp only [untwist, UpperHalfPlane.coe_vadd, Complex.ofReal_one, add_comm 1 (τ : ℂ)]
-  rw [translate τ τ.im_pos]
-  simp only [T, mul_add, mul_one, Function.Periodic.qParam_one_add, mul_assoc]
-  have he : e (-(phase m k.val : ℂ)) * e (phase m k.val : ℂ) = 1 := by
-    rw [← Function.Periodic.qParam_one_add, neg_add_cancel]
-    simp [Function.Periodic.qParam]
-  rw [← mul_assoc (e (-(phase m k.val : ℂ))), he, one_mul]
 
 /-- The shadow pairing intertwines translation, with the phase of the output component. -/
 theorem shadow_translate {a b : ℕ} (τ : ℂ) (hτ : 0 < τ.im)

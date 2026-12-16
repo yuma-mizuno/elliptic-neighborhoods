@@ -3,6 +3,7 @@ module
 public import FormalNeighborhoods.Polar.Wall.Difference
 public import FormalNeighborhoods.Polar.Deck.Difference
 public import FormalNeighborhoods.Polar.FiniteLift
+public import FormalNeighborhoods.Formal.Wall.Value
 
 /-!
 # Splitting a deck discrepancy into a wall and a correction
@@ -86,34 +87,16 @@ def periodFunctional (R : ℂ → ℂ) (hR : Continuous R) : Module.Dual ℂ (Th
     change (∫ x : ℝ in 0..1, R (x : ℂ) * (a * f.val x)) = a * _
     simp only [mul_left_comm _ a, intervalIntegral.integral_const_mul]
 
-/-- The Gaussian factor normalizing the Fourier mode of a theta section at a wall index. -/
-def wallGaussian (d : Data) (m : ℕ) (j : Fin (d.n*m)) : ℂ :=
-  Complex.exp (kappa * d.τ * (j.val : ℂ)^2 / (2 * d.n * m))
-
 theorem intervalIntegrable_theta_mul (R : ℂ → ℂ) (hR : Continuous R)
     (f : ThetaPiece d m) : IntervalIntegrable (fun x : ℝ ↦ R (x : ℂ) * f.val x)
       MeasureTheory.volume 0 1 :=
   ((hR.comp Complex.continuous_ofReal).mul
     ((TauCeti.mem_thetaSections_iff.mp f.property).1.continuous.comp Complex.continuous_ofReal)).intervalIntegrable 0 1
 
-theorem wallValue_single (hm : 0 < m) (r : Fin (d.n*m) → ℂ) (j : Fin (d.n*m)) :
-    wallValue (d := d) (Pi.single m r) m
-      (TauCeti.thetaSectionsBasis (Nat.mul_pos d.hn hm) d.hτ 0 0 j) = r j / wallGaussian d m j := by
-  classical
-  rw [wallValue, LinearMap.sum_apply, Finset.sum_eq_single j]
-  · simp [Module.Basis.coord_apply, wallGaussian]
-  · intro i _ hne
-    simp [Module.Basis.coord_apply, hne]
-  · simp
-
 private theorem exists_wallValue (hm : 0 < m) (ℓ : Module.Dual ℂ (ThetaPiece d m)) :
     ∃ r : Fin (d.n*m) → ℂ, wallValue (d := d) (Pi.single m r) m = ℓ := by
-  let B := TauCeti.thetaSectionsBasis (Nat.mul_pos d.hn hm) d.hτ 0 0
-  let r (j : Fin (d.n*m)) := ℓ (B j) * wallGaussian d m j
-  refine ⟨r, B.ext fun j ↦ ?_⟩
-  rw [wallValue_single hm]
-  dsimp only [r, wallGaussian]
-  rw [mul_div_cancel_right₀ _ (Complex.exp_ne_zero _)]
+  refine ⟨fun j ↦ ℓ (sigma d m j), ext_sigma hm _ _ fun j ↦ ?_⟩
+  rw [wallValue_sigma, Pi.single_eq_same]
 
 /-- Separate a periodic entire function into the wall modes at the cut and a deck coboundary. -/
 theorem wall_degree_split (hm : 0 < m) {ss : List ℚ} (hs : IsSlopeList d μ m ss)
@@ -147,9 +130,9 @@ theorem wall_degree_split (hm : 0 < m) {ss : List ℚ} (hs : IsSlopeList d μ m 
     linear_combination h' - h
   have hTest := (negativeDeck_solvable_iff d hm (eW'.sub eW) (pW'.sub pW)).mp
     ⟨K'-K, eK'.sub eK, pK'.sub pK, he⟩
-  have hrr : r' = r := by
-    funext j
-    let f := TauCeti.thetaSectionsBasis (Nat.mul_pos d.hn hm) d.hτ 0 0 j
+  have hValue : wallValue (d := d) (Pi.single m r') m = wallValue (Pi.single m r) m := by
+    apply LinearMap.ext
+    intro f
     have h := hTest f
     simp only [Pi.sub_apply, sub_mul] at h
     rw [intervalIntegral.integral_sub (intervalIntegrable_theta_mul W' eW'.continuous f)
@@ -157,9 +140,8 @@ theorem wall_degree_split (hm : 0 < m) {ss : List ℚ} (hs : IsSlopeList d μ m 
     have hu := sub_eq_zero.mp h
     change (∫ x : ℝ in 0..1, wallDegree (Pi.single m r') m ss x * f.val x) =
       (∫ x : ℝ in 0..1, wallDegree (Pi.single m r) m ss x * f.val x) at hu
-    rw [wallDegree_pairing _ hm hs, wallDegree_pairing _ hm hs,
-      wallValue_single hm r' j, wallValue_single hm r j] at hu
-    exact (div_left_inj₀ (Complex.exp_ne_zero _)).mp hu
+    rwa [wallDegree_pairing _ hm hs, wallDegree_pairing _ hm hs] at hu
+  have hrr : r' = r := by simpa only [Pi.single_eq_same] using wallValue_row_injective hValue
   refine Prod.ext hrr ?_
   have hZ := negative_theta_zero (d := d) (f := K' - K) hm (eK'.sub eK) (pK'.sub pK) (fun z ↦ by
     apply sub_eq_zero.mp

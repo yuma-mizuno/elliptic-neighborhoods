@@ -232,12 +232,7 @@ theorem first_wall_of_base_coboundary {d : Data} {h h' : Walls d} {μ μ' : ℝ}
       (intervalIntegrable_theta_mul _ (wallDegree_differentiable h' 1 ss').continuous f),
       wallDegree_pairing h Nat.zero_lt_one hs, wallDegree_pairing h' Nat.zero_lt_one hs'] at hi
     exact sub_eq_zero.mp hi
-  funext i
-  have hi := hp (TauCeti.thetaSectionsBasis (Nat.mul_pos d.hn Nat.one_pos) d.hτ 0 0 i)
-  have eVal (w : Walls d) :
-      wallValue w 1 = wallValue (Pi.single 1 (w 1)) 1 := by simp [wallValue]
-  rw [eVal h, eVal h', wallValue_single Nat.one_pos, wallValue_single Nat.one_pos] at hi
-  exact (div_left_inj₀ (show wallGaussian d 1 i ≠ 0 from Complex.exp_ne_zero _)).mp hi
+  exact wallValue_row_injective (LinearMap.ext hp)
 
 end FormalNeighborhoods
 

@@ -1,8 +1,7 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Reconstruction
-public import FormalNeighborhoods.Theta.Bracket.Basic
-import TauCeti.Analysis.Complex.Theta.Vanishing
+public import FormalNeighborhoods.DegreeNine.Basic
+public import FormalNeighborhoods.Basic
 
 /-!
 # Degree-nine wall coordinates and the general formal theory
@@ -153,83 +152,6 @@ theorem numerator_iff (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (a : ℕ) (U : Se
   · rintro ⟨he, hp, h⟩
     exact ⟨he, hp, fun M ↦ h M (slopes M) (slopes_spec τ hτ M)⟩
 
-private theorem D_C_const (c : ℂ) : D (C (fun _ ↦ c)) = 0 := by
-  apply PowerSeries.ext
-  intro j
-  funext z
-  simp only [D, coeff_mk, coeff_C]
-  split_ifs <;> simp
-
-private theorem flow_zero_C_const (H : Series) (c : ℂ) :
-    flow 0 H (C (fun _ ↦ c)) = C (fun _ ↦ c) := by
-  let U : Series := C (fun _ ↦ c)
-  let ad : Series → Series := fun P ↦ E H * D P - D H * (E P - 0 • P)
-  have hC : ad U = 0 := by simp [ad, U, D_C_const, E]
-  have hzero : ad 0 = 0 := by
-    have hCZ : (C (fun _ : ℂ ↦ (0 : ℂ)) : Series) = 0 := map_zero C
-    have hD : D 0 = 0 := by simpa only [hCZ] using D_C_const 0
-    simp [ad, E, hD]
-  have hpos (i : ℕ) : ad^[i+1] U = 0 := by
-    induction i with
-    | zero => simpa using hC
-    | succ i hi => rw [Function.iterate_succ_apply', hi, hzero]
-  apply PowerSeries.ext
-  intro j
-  change coeff j (PowerSeries.mk fun k ↦ ∑ i ∈ Finset.range (k+1),
-    coeff i (PowerSeries.exp ℚ) • coeff k (ad^[i] U)) = coeff j U
-  rw [coeff_mk, Finset.sum_eq_single 0]
-  · simp [coeff_exp]
-  · intro i _ hi
-    obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi
-    rw [hpos]
-    simp
-  · simp
-
-private theorem step_zero_C_const (τ : ℂ) (w : Walls) (M : ℕ) (c : ℂ) :
-    step τ w 0 M (C (fun _ ↦ c)) = C (fun _ ↦ c) := by
-  unfold step
-  have hdeck :
-      (PowerSeries.mk fun j z ↦ TauCeti.thetaFactor 9 τ 0 0 0 1 z ^ j *
-        (TauCeti.thetaFactor 9 τ 0 0 0 1 z)⁻¹ ^ 0 *
-        coeff j (C (fun _ ↦ c) : Series) (z + τ)) = C (fun _ ↦ c) := by
-    apply PowerSeries.ext
-    intro j
-    funext z
-    by_cases hj : j = 0
-    · subst j
-      simp [coeff_C]
-    · simp [coeff_C_of_ne_zero hj]
-  rw [hdeck]
-  generalize slopes M = ss
-  induction ss with
-  | nil => rfl
-  | cons s ss ih => rw [List.foldr_cons, ih, flow_zero_C_const]
-
-private theorem numerator_zero_const (τ : ℂ) (w : Walls) (c : ℂ) :
-    Numerator τ w 0 (C (fun _ ↦ c)) := by
-  constructor
-  · intro j
-    rw [coeff_C]
-    split_ifs <;> exact ⟨differentiable_const _, fun _ ↦ rfl⟩
-  · intro M
-    rw [InvariantThrough, step_zero_C_const]
-
-theorem lifts_iff_liftsAll (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) :
-    Lifts τ w ↔ FormalNeighborhoods.LiftsAll (d := data τ hτ) w slopeCut := by
-  constructor
-  · intro h a f
-    rcases Nat.eq_zero_or_pos a with rfl | ha
-    · have hmem : f.val ∈ TauCeti.thetaSections 0 τ 0 0 := f.property
-      obtain ⟨c, hc⟩ := (TauCeti.mem_thetaSections_zero_iff_const hτ.ne'
-        ⟨0, Int.cast_zero⟩ ⟨0, Int.cast_zero⟩).mp hmem
-      exact ⟨C (fun _ ↦ c), (numerator_iff τ hτ w 0 _).mp (numerator_zero_const τ w c),
-        by simpa [coeff_C] using hc.symm⟩
-    · obtain ⟨U, hU, hf⟩ := h a ha f
-      exact ⟨U, (numerator_iff τ hτ w a U).mp hU, hf⟩
-  · intro h a _ f
-    obtain ⟨U, hU, hf⟩ := h a f
-    exact ⟨U, (numerator_iff τ hτ w a U).mpr hU, hf⟩
-
 theorem isPolarRepresentative_iff (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (a : ℕ) (f : Sections τ a) (U : Series) :
     IsPolarRepresentative τ w a f U ↔
       FormalNeighborhoods.IsPolarClass (d := data τ hτ) w slopeCut a U ∧ coeff 0 U = f.val := by
@@ -259,24 +181,5 @@ theorem obstruction_eq (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (a b : ℕ) (U V
       FormalNeighborhoods.polarPair (d := data τ hτ) w a b (slopes (a+b)) U V := by
   simp [obstruction, FormalNeighborhoods.polarPair, FormalNeighborhoods.transverseCT,
     step_eq τ hτ, TauCeti.twistedFourierCoeff_eq_integral]
-
-/-- The degree-nine span of theta brackets is the general theta bracket subspace for the
-degree-nine normal line. -/
-theorem bracketSpan_eq (τ : ℂ) (hτ : 0 < τ.im) (m : ℕ) :
-    Submodule.span ℂ (bracketSet τ m) = FormalNeighborhoods.thetaBracketSpan (data τ hτ) m :=
-  rfl
-
-theorem bracketsSpan_of_quotient_finrank (τ : ℂ) (hτ : 0 < τ.im)
-    (hz : ∀ m, 2 ≤ m →
-      Module.finrank ℂ (FormalNeighborhoods.PoissonQuotient (data τ hτ) m) = 0) :
-    BracketsSpan τ := by
-  intro m hm
-  rw [bracketSpan_eq τ hτ]
-  have hdim : 0 < 9 * m := by omega
-  let : Module.Finite ℂ (Sections τ m) :=
-    Module.Finite.of_basis (TauCeti.thetaSectionsBasis hdim hτ 0 0)
-  have : Subsingleton (FormalNeighborhoods.PoissonQuotient (data τ hτ) m) :=
-    Module.finrank_zero_iff.mp (hz m hm)
-  exact Submodule.Quotient.subsingleton_iff.mp this
 
 end DegreeNine

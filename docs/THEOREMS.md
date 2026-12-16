@@ -11,8 +11,8 @@
 |---|---|
 | [`classification`](../Challenge/FormalNeighborhoods.lean#L293) | [標識付き同型類とテータ切断の双対の直積](../FormalNeighborhoods/Classification/Theorem.lean#L38) |
 | [`formal_lift_iff`](../Challenge/FormalNeighborhoods.lean#L328) | [有限段と形式的延長の必要十分条件](../FormalNeighborhoods/Polar/Leading.lean#L154) |
-| [`liftable_rigidity`](../Challenge/FormalNeighborhoods.lean#L346) | [法束の次数が 5 以上のときの剛性](../FormalNeighborhoods/Classification/Consequences.lean#L15) |
-| [`harmonic_completion`](../Challenge/FormalNeighborhoods.lean#L459) | [補完の一意存在と調和座標との一致](../FormalNeighborhoods/Classification/Consequences.lean#L37) |
+| [`liftable_rigidity`](../Challenge/FormalNeighborhoods.lean#L346) | [法束の次数が 5 以上のときの剛性](../FormalNeighborhoods/Theta/Bracket/Rigidity.lean#L61) |
+| [`harmonic_completion`](../Challenge/FormalNeighborhoods.lean#L459) | [補完の一意存在と調和座標との一致](../FormalNeighborhoods/Harmonic/Coordinates.lean#L131) |
 
 分類の証明は[境界を保つ同型の持ち上げ](../FormalNeighborhoods/Classification/Lift.lean)、
 [一次の法方向の比較](../FormalNeighborhoods/Classification/Transport.lean)、
@@ -28,24 +28,24 @@
 
 | 問題の宣言 | 証明ファイル |
 |---|---|
-| [`brackets_span`](../Challenge/MockModularity.lean#L312) | [Theta/BracketSpan.lean](../FormalNeighborhoods/DegreeNine/Theta/BracketSpan.lean#L26) |
-| [`lifts_iff`](../Challenge/MockModularity.lean#L319) | [LiftCriterion.lean](../FormalNeighborhoods/DegreeNine/LiftCriterion.lean#L148) |
-| [`plane_cubic`](../Challenge/MockModularity.lean#L360) | [Plane/Normalization.lean](../FormalNeighborhoods/DegreeNine/Plane/Normalization.lean#L105) |
-| [`unique_next`](../Challenge/MockModularity.lean#L364) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L23) |
-| [`unique_solution`](../Challenge/MockModularity.lean#L369) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L31) |
-| [`reconstruction`](../Challenge/MockModularity.lean#L388) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L37) |
-| [`compare_original`](../Challenge/MockModularity.lean#L394) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L44) |
+| [`brackets_span`](../Challenge/MockModularity.lean#L312) | [Theta/BracketSpan.lean](../FormalNeighborhoods/DegreeNine/Theta/BracketSpan.lean#L20) |
+| [`lifts_iff`](../Challenge/MockModularity.lean#L319) | [LiftCriterion.lean](../FormalNeighborhoods/DegreeNine/LiftCriterion.lean#L54) |
+| [`plane_cubic`](../Challenge/MockModularity.lean#L360) | [Plane/Normalization.lean](../FormalNeighborhoods/DegreeNine/Plane/Normalization.lean#L63) |
+| [`unique_next`](../Challenge/MockModularity.lean#L364) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L40) |
+| [`unique_solution`](../Challenge/MockModularity.lean#L369) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L48) |
+| [`reconstruction`](../Challenge/MockModularity.lean#L388) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L23) |
+| [`compare_original`](../Challenge/MockModularity.lean#L394) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L55) |
 
 ### 縮約、正則性とテータ核
 
 | 問題の宣言 | 証明ファイル |
 |---|---|
-| [`reduction`](../Challenge/MockModularity.lean#L410) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L52) |
-| [`holomorphic`](../Challenge/MockModularity.lean#L415) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L59) |
+| [`reduction`](../Challenge/MockModularity.lean#L410) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L68) |
+| [`holomorphic`](../Challenge/MockModularity.lean#L415) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L76) |
 | [`unary_theta`](../Challenge/MockModularity.lean#L448) | [Theta/Unary.lean](../FormalNeighborhoods/DegreeNine/Theta/Unary.lean#L30) |
 | [`shadow_common_level`](../Challenge/MockModularity.lean#L460) | [Theta/HalfIntegral.lean](../FormalNeighborhoods/DegreeNine/Theta/HalfIntegral.lean#L199) |
 | [`shadow_entry`](../Challenge/MockModularity.lean#L467) | [Theta/HalfIntegral.lean](../FormalNeighborhoods/DegreeNine/Theta/HalfIntegral.lean#L229) |
-| [`shadow_translate`](../Challenge/MockModularity.lean#L472) | [Modular/Translation.lean](../FormalNeighborhoods/DegreeNine/Modular/Translation.lean#L127) |
+| [`shadow_translate`](../Challenge/MockModularity.lean#L472) | [Modular/Translation.lean](../FormalNeighborhoods/DegreeNine/Modular/Translation.lean#L93) |
 | [`shadow_invert`](../Challenge/MockModularity.lean#L479) | [Shadow/Inversion.lean](../FormalNeighborhoods/DegreeNine/Shadow/Inversion.lean#L263) |
 
 ### 各成分の補完、変換則と深さ
@@ -64,14 +64,14 @@
 
 | 問題の宣言 | 証明ファイル |
 |---|---|
-| [`fourier_expansion`](../Challenge/MockModularity.lean#L582) | [Fourier/Rationality.lean](../FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean#L75) |
-| [`fourier_2_0`](../Challenge/MockModularity.lean#L601) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L43) |
-| [`fourier_2_1`](../Challenge/MockModularity.lean#L613) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L64) |
-| [`fourier_3_0`](../Challenge/MockModularity.lean#L625) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L85) |
-| [`fourier_3_1`](../Challenge/MockModularity.lean#L637) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L106) |
-| [`fourier_4_0`](../Challenge/MockModularity.lean#L649) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L127) |
-| [`fourier_4_1`](../Challenge/MockModularity.lean#L661) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L148) |
-| [`fourier_4_2`](../Challenge/MockModularity.lean#L673) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L169) |
-| [`fourier_5_0`](../Challenge/MockModularity.lean#L685) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L190) |
-| [`fourier_5_1`](../Challenge/MockModularity.lean#L697) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L211) |
-| [`fourier_5_2`](../Challenge/MockModularity.lean#L709) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L232) |
+| [`fourier_expansion`](../Challenge/MockModularity.lean#L582) | [Fourier/Rationality.lean](../FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean#L58) |
+| [`fourier_2_0`](../Challenge/MockModularity.lean#L601) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L72) |
+| [`fourier_2_1`](../Challenge/MockModularity.lean#L613) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L88) |
+| [`fourier_3_0`](../Challenge/MockModularity.lean#L625) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L104) |
+| [`fourier_3_1`](../Challenge/MockModularity.lean#L637) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L120) |
+| [`fourier_4_0`](../Challenge/MockModularity.lean#L649) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L136) |
+| [`fourier_4_1`](../Challenge/MockModularity.lean#L661) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L152) |
+| [`fourier_4_2`](../Challenge/MockModularity.lean#L673) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L168) |
+| [`fourier_5_0`](../Challenge/MockModularity.lean#L685) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L184) |
+| [`fourier_5_1`](../Challenge/MockModularity.lean#L697) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L200) |
+| [`fourier_5_2`](../Challenge/MockModularity.lean#L709) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L216) |

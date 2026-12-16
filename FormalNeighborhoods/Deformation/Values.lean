@@ -38,29 +38,8 @@ theorem values_weight {I : Type} {v : I → ℕ} (H : (I → ℂ) → Walls d)
   exact weight_sum (F := fun x j ↦ c j * H x (weight i) j) (fun j ↦ weight_scale (hH _ _) _)
 
 theorem values_cut {h k : Walls d} (hh : LiftsAll h μ) (hk : LiftsAll k μ)
-    (hm : m ≤ 6) (he : ∀ i, weight i ≤ m → values h i = values k i) :
-    ∀ n ≤ m, h n = k n := by
-  intro n hn
-  induction n using Nat.strong_induction_on with
-  | ind n ih =>
-    cases n with
-    | zero => funext i; exact (by have hi := i.isLt; simp at hi : False).elim
-    | succ n =>
-      let j : Fin 6 := ⟨n,by omega⟩
-      obtain ⟨ξ, hξ⟩ := first_wall_difference (Nat.succ_pos n) (fun a _ _ ↦ hh a)
-        (fun a _ _ ↦ hk a) (fun a ha ↦ ih a ha (ha.le.trans hn))
-      have hξ₀ : ξ = 0 := by
-        apply (wallQuotientBasis d (j.val+1) (Nat.succ_pos _)).ext
-        intro i
-        have hB := LinearMap.congr_fun hξ (quotientRepresentatives d ⟨j,i⟩)
-        have eq := he ⟨j,i⟩ hn
-        unfold values weight at eq
-        dsimp only [j] at eq
-        erw [LinearMap.comp_apply,quotientRepresentatives_mkQ d j i,wallValue_sub,LinearMap.sub_apply,
-          eq,sub_self] at hB
-        exact hB.symm
-      rw [hξ₀,LinearMap.zero_comp,wallValue_sub,sub_eq_zero] at hξ
-      exact wallValue_row_injective (Nat.succ_pos n) hξ
+    (he : ∀ i, weight i ≤ m → values h i = values k i) : ∀ n ≤ m, h n = k n :=
+  liftsThrough_wallValue_rows_eq (fun j _ _ ↦ hh j) (fun j _ _ ↦ hk j) he
 
 /-- Evaluating a weighted wall family on the quotient representatives gives a separating
 triangular parameter map. -/
@@ -69,8 +48,6 @@ theorem WallFamily.triangular (F : WallFamily d μ) :
   positive := weight_pos
   poly := values_weight F.wall (fun m j ↦ ⟨_,F.homogeneous m j,fun _ ↦ rfl⟩)
   sep m x y h i hi := by
-    have e := values_cut (F.lift x) (F.lift y) (min_le_right m 6)
-      (fun j hj ↦ h j (hj.trans (min_le_left _ _)))
-    exact F.separate _ _ _ e i (le_min hi (weight_bound i))
+    exact F.separate m x y (values_cut (F.lift x) (F.lift y) h) i hi
 
 end FormalNeighborhoods.Deformation

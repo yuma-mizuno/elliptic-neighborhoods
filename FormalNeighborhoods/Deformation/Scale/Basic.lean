@@ -22,10 +22,7 @@ theorem PoleReesPresentation.scale {D : ThetaCone d r k}
   let L := fun i ↦ dilate c (H.lifts i)
   have hl (i : Fin r) : PowerSeries.coeff 0 (L i) = D.x i ∧
       IsPoleNumerator (Walls.scale c h) μ (D.w i) (L i) := by
-    refine ⟨?_,dilate_pole c (H.lift_spec i).2⟩
-    funext z
-    unfold L
-    rw [dilate,PowerSeries.coeff_rescale,(H.lift_spec i).1,pow_zero,one_mul]
+    exact ⟨(coeff_zero_dilate c _).trans (H.lift_spec i).1, dilate_pole c (H.lift_spec i).2⟩
   let u := fun i ↦ c^weight i * t i
   have he (j : Fin k) : poleNumeratorEval L (weightedDeformationEquations weight D.R P u j) = 0 := by
     refine (dilate_equations c D P t H.lifts j).symm.trans ?_

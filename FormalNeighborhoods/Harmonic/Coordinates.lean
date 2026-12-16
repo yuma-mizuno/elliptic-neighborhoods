@@ -126,11 +126,22 @@ theorem existsUnique_harmonicCoordinates (h : Walls d) (μ : ℝ) :
   obtain ⟨s,_⟩ := exists_harmonicChart h μ
   exact ⟨⟨⟨s⟩, fun t ↦ t.unique s⟩⟩
 
-/-- The coefficient sequence of a harmonic chart is the completion evaluated at the conjugate
+/-- At any cut, harmonic charts exist and recover the same unique completion at the conjugate
 period. -/
+theorem harmonic_completion {d : Data} (h : Walls d) (μ : ℝ) :
+    ∃ H : ℂ → Walls d, (∀ K, IsCompletion h K ↔ K = H) ∧
+      Nonempty (HarmonicChart h μ) ∧ ∀ s : HarmonicChart h μ, s.c = H (conj d.τ) := by
+  obtain ⟨s, hs⟩ := exists_harmonicChart h μ
+  have hH := completion_spec h
+  refine ⟨completion h, ?_, ⟨s⟩, fun t ↦ ?_⟩
+  · intro K
+    exact ⟨fun hK ↦ hK.unique hH, fun e ↦ e.symm ▸ hH⟩
+  · rw [t.unique s, hs]
+
+/-- Every harmonic chart realizes the canonical solution at the conjugate period. -/
 theorem harmonicCoordinates_eq_completion {h : Walls d} {μ : ℝ} (s : HarmonicChart h μ) :
     s.c = completion h (conj d.τ) := by
-  obtain ⟨t,he⟩ := exists_harmonicChart h μ
-  rw [s.unique t,he]
+  obtain ⟨H, unique, _, charts⟩ := harmonic_completion h μ
+  rw [(unique _).mp (completion_spec h), charts s]
 
 end FormalNeighborhoods

@@ -1,8 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Completion.Basic
-public import FormalNeighborhoods.Basic
-import FormalNeighborhoods.Completion.Solution
+public import FormalNeighborhoods.Completion.Family
 
 /-!
 # Transfer from the general completion at level one
@@ -133,12 +132,13 @@ private def reducedWallFamily
     intro m k p hp
     exact analyticAt_const.mul ((hol m (reducedIndex k) p.1 hp).comp analyticAt_fst)
 
-theorem unique_completion_of_family_completion
-    (hol : ∀ m k, AnalyticOnNhd ℂ (fun τ ↦ g τ m k) ℍₒ)
-    (family : ∀ F : FormalNeighborhoods.WallFamily 1 0, ∃ H, F.IsHolomorphicCompletion H) :
+/-- The general family completion, restricted to the reduced degree-one data, gives the
+unique completion of the holomorphic reduced walls. -/
+theorem unique_completion_of_holomorphic
+    (hol : ∀ m k, AnalyticOnNhd ℂ (fun τ ↦ g τ m k) ℍₒ) :
     ∃! H, IsCompletion H := by
   let F := reducedWallFamily hol
-  obtain ⟨H, houtside, hfiber, hanalytic, hlimit⟩ := family F
+  obtain ⟨H, houtside, hfiber, hanalytic, hlimit⟩ := (FormalNeighborhoods.existsUnique_familyCompletion F).exists
   let p₀ (τ : ℂ) : FormalNeighborhoods.Parameters 0 := (τ, 0)
   let Q : Family := fun τ u ↦ toReduced (H (p₀ τ) u)
   refine unique_completion_of_exists ⟨Q, ?_, ?_, ?_, ?_⟩

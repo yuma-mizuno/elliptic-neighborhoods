@@ -53,6 +53,15 @@ weight 3(m−1)/2. The [antiholomorphic derivative](Challenge/MockModularity.lea
 is a sum of products of lower-height completions and conjugate unary
 theta series. The resulting differential depth is at most m−1.
 
+The [plane model](FormalNeighborhoods/DegreeNine/Plane/Unseeded.lean)
+uses the normalization step of the classification proof. The lifting
+criterion gives the reconstruction equations. For each of S and T, the
+[proof](FormalNeighborhoods/DegreeNine/Modular/FullTransform.lean)
+checks the first row and applies the
+[general result on changes of marking](FormalNeighborhoods/Naturality/Criterion.lean).
+It uses harmonic completion to pull back the coordinates and rigidity to
+identify the resulting wall sequence from its first row.
+
 The [Fourier series](FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean)
 of each gₘ,ₖ has rational coefficients and converges on the upper half-plane.
 For heights 2 through 5, we compute the leading exponent and the first seven
@@ -85,6 +94,7 @@ Run the following commands at the repository root.
 ```sh
 lake build Challenge Solution FormalNeighborhoods
 lake env lean Checks/Statements.lean
+lake env lean Checks/Dependencies.lean
 lake env lean Checks/Analysis.lean
 lake env lean Checks/DegreeNine.lean
 lake env lean Checks/SmallCases.lean
@@ -96,6 +106,10 @@ do not import them. [Checks/Statements.lean](Checks/Statements.lean) compares
 the definitions and theorem types in the compiled modules and checks that
 the 4 general theorems and 32 application theorems depend only on
 `propext`, `Classical.choice` and `Quot.sound`.
+
+[Checks/Dependencies.lean](Checks/Dependencies.lean) lists the general results
+used in the proofs of uniqueness and the S and T transformation laws. It follows
+references in the compiled proofs, including private lemmas.
 
 The Lean kernel checks the finite Fourier computations using exact rational
 arithmetic. The first build can take several minutes. To regenerate the

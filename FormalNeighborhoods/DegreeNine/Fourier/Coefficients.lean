@@ -38,6 +38,35 @@ open DegreeNine.Finite
 
 open FormalNeighborhoods (HasLaurentExpansion)
 
+/-- Interpret a certified row in the width-one coordinate used by the explicit components.
+The table gives the order after untwisting, so subtract the twist exponent to recover the
+leading cusp exponent of the original component. -/
+private theorem fourier_component_of_verified_row {m : ℕ} (hm : 2 ≤ m) (hM : m ≤ 5)
+    (k : Fin m) (hk : k.val ≤ m/2) (p : Fin (9*m)) (hp : p.val = 3*k.val)
+    (j : ℤ) (shift r : ℚ) (c : Fin 7 → ℚ)
+    (hShift : -phase m k.val = shift) (hOrder : (j : ℚ) - shift = r) (hc : c 0 ≠ 0)
+    (hCut : 1080*(j+6) - cuspPhaseShift m k.val (matrixRamification m) ≤ cutoff m)
+    (hCandidate : CandidateFirstSeven m k.val
+      (1080*j - cuspPhaseShift m k.val (matrixRamification m)) c) :
+    let F (τ : UpperHalfPlane) : ℂ :=
+      Complex.exp (2 * Real.pi * Complex.I * ((shift : ℂ) * (τ : ℂ))) * g τ m k
+    let A := TauCeti.UpperHalfPlane.laurentQExpansion 1 F
+    (∀ τ : UpperHalfPlane, g τ m k = walls τ m p) ∧
+    AnalyticOnNhd ℂ (fun τ ↦ g τ m k) {τ : ℂ | 0 < τ.im} ∧
+    HasLaurentExpansion 1 F ∧ A.order = j ∧ (A.order : ℚ) - shift = r ∧
+    ∀ i : Fin 7, A.coeff (j + (i.val : ℤ)) = (c i : ℂ) := by
+  have hPhase : phase m k.val + (j : ℚ) = r := by
+    rw [← hShift, sub_neg_eq_add, add_comm] at hOrder
+    exact hOrder
+  obtain ⟨ho, hr, hCoeff⟩ :=
+    coefficients_of_verified_table candidate_verified hm hM k hk j r c hPhase hc hCut hCandidate
+  rw [← untwist_eq_exp_mul k (shift : ℂ) (by exact_mod_cast hShift)]
+  have hr' : ((fourier k).order : ℚ) - shift = r := by
+    rwa [← hShift, sub_neg_eq_add, add_comm]
+  have hWall (τ : UpperHalfPlane) : g τ m k = walls τ m p :=
+    (g_eq_wall τ k).trans (congrArg (walls τ m) (Fin.ext hp.symm))
+  exact ⟨hWall, holomorphic m k, hasLaurentExpansion_untwist k, ho, hr', hCoeff⟩
+
 /-- At height 2 and reduced index 0, the leading cusp exponent is $0$. This gives the leading
 coefficient and the six that follow. -/
 theorem fourier_2_0 :
@@ -49,15 +78,10 @@ theorem fourier_2_0 :
     A.order = 0 ∧ (A.order : ℚ) - 0 = 0 ∧
     ∀ i : Fin 7, A.coeff (0 + (i.val : ℤ)) =
       ((![-1/4, 3/2, 3, 4, 9/2, 6, 6] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_zero (m := 2)]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 2)
-    (by decide) (by decide) 0 (by decide) 0 0 _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_20
-  refine ⟨fun τ ↦ g_eq_wall τ (0 : Fin 2), holomorphic 2 0,
-    hasLaurentExpansion_untwist (0 : Fin 2), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] using
+    fourier_component_of_verified_row (m := 2) (by decide) (by decide) 0 (by decide) 0 (by decide)
+      0 0 0 _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_20
 
 /-- At height 2 and reduced index 1, the leading cusp exponent is $3/4$. This gives the leading
 coefficient and the six that follow. -/
@@ -70,15 +94,10 @@ theorem fourier_2_1 :
     A.order = 1 ∧ (A.order : ℚ) - 1/4 = (3/4) ∧
     ∀ i : Fin 7, A.coeff (1 + (i.val : ℤ)) =
       ((![1, 3, 3, 6, 3, 9, 4] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_eq_exp_mul (1 : Fin 2) (1/4) (by norm_num [phase])]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 2)
-    (by decide) (by decide) 1 (by decide) 1 (3/4) _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_21
-  refine ⟨fun τ ↦ g_eq_wall τ (1 : Fin 2), holomorphic 2 1,
-    hasLaurentExpansion_untwist (1 : Fin 2), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+    fourier_component_of_verified_row (m := 2) (by decide) (by decide) 1 (by decide) 3 (by decide)
+      1 (1/4) (3/4) _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_21
 
 /-- At height 3 and reduced index 0, the leading cusp exponent is $0$. This gives the leading
 coefficient and the six that follow. -/
@@ -91,15 +110,10 @@ theorem fourier_3_0 :
     A.order = 0 ∧ (A.order : ℚ) - 0 = 0 ∧
     ∀ i : Fin 7, A.coeff (0 + (i.val : ℤ)) =
       ((![1/9, -1, 3, 17, 41, 78, 120] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_zero (m := 3)]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 3)
-    (by decide) (by decide) 0 (by decide) 0 0 _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_30
-  refine ⟨fun τ ↦ g_eq_wall τ (0 : Fin 3), holomorphic 3 0,
-    hasLaurentExpansion_untwist (0 : Fin 3), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] using
+    fourier_component_of_verified_row (m := 3) (by decide) (by decide) 0 (by decide) 0 (by decide)
+      0 0 0 _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_30
 
 /-- At height 3 and reduced index 1, the leading cusp exponent is $5/3$. This gives the leading
 coefficient and the six that follow. -/
@@ -112,15 +126,10 @@ theorem fourier_3_1 :
     A.order = 2 ∧ (A.order : ℚ) - 1/3 = (5/3) ∧
     ∀ i : Fin 7, A.coeff (2 + (i.val : ℤ)) =
       ((![3, 15, 36, 69, 114, 165, 246] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_eq_exp_mul (1 : Fin 3) (1/3) (by norm_num [phase])]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 3)
-    (by decide) (by decide) 1 (by decide) 2 (5/3) _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_31
-  refine ⟨fun τ ↦ g_eq_wall τ (1 : Fin 3), holomorphic 3 1,
-    hasLaurentExpansion_untwist (1 : Fin 3), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+    fourier_component_of_verified_row (m := 3) (by decide) (by decide) 1 (by decide) 3 (by decide)
+      2 (1/3) (5/3) _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_31
 
 /-- At height 4 and reduced index 0, the leading cusp exponent is $0$. This gives the leading
 coefficient and the six that follow. -/
@@ -133,15 +142,10 @@ theorem fourier_4_0 :
     A.order = 0 ∧ (A.order : ℚ) - 0 = 0 ∧
     ∀ i : Fin 7, A.coeff (0 + (i.val : ℤ)) =
       ((![-1/16, 3/4, -27/8, 11/2, 183/2, 693/2, 1829/2] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_zero (m := 4)]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 4)
-    (by decide) (by decide) 0 (by decide) 0 0 _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_40
-  refine ⟨fun τ ↦ g_eq_wall τ (0 : Fin 4), holomorphic 4 0,
-    hasLaurentExpansion_untwist (0 : Fin 4), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] using
+    fourier_component_of_verified_row (m := 4) (by decide) (by decide) 0 (by decide) 0 (by decide)
+      0 0 0 _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_40
 
 /-- At height 4 and reduced index 1, the leading cusp exponent is $21/8$. This gives the leading
 coefficient and the six that follow. -/
@@ -154,15 +158,10 @@ theorem fourier_4_1 :
     A.order = 3 ∧ (A.order : ℚ) - 3/8 = (21/8) ∧
     ∀ i : Fin 7, A.coeff (3 + (i.val : ℤ)) =
       ((![13, 90, 315, 806, 1716, 3195, 5502] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_eq_exp_mul (1 : Fin 4) (3/8) (by norm_num [phase])]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 4)
-    (by decide) (by decide) 1 (by decide) 3 (21/8) _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_41
-  refine ⟨fun τ ↦ g_eq_wall τ (1 : Fin 4), holomorphic 4 1,
-    hasLaurentExpansion_untwist (1 : Fin 4), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+    fourier_component_of_verified_row (m := 4) (by decide) (by decide) 1 (by decide) 3 (by decide)
+      3 (3/8) (21/8) _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_41
 
 /-- At height 4 and reduced index 2, the leading cusp exponent is $3/2$. This gives the leading
 coefficient and the six that follow. -/
@@ -175,15 +174,10 @@ theorem fourier_4_2 :
     A.order = 2 ∧ (A.order : ℚ) - 1/2 = (3/2) ∧
     ∀ i : Fin 7, A.coeff (2 + (i.val : ℤ)) =
       ((![-1/4, 9, 297/4, 275, 2901/4, 1575, 5953/2] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_eq_exp_mul (2 : Fin 4) (1/2) (by norm_num [phase])]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 4)
-    (by decide) (by decide) 2 (by decide) 2 (3/2) _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_42
-  refine ⟨fun τ ↦ g_eq_wall τ (2 : Fin 4), holomorphic 4 2,
-    hasLaurentExpansion_untwist (2 : Fin 4), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+    fourier_component_of_verified_row (m := 4) (by decide) (by decide) 2 (by decide) 6 (by decide)
+      2 (1/2) (3/2) _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_42
 
 /-- At height 5 and reduced index 0, the leading cusp exponent is $0$. This gives the leading
 coefficient and the six that follow. -/
@@ -196,15 +190,10 @@ theorem fourier_5_0 :
     A.order = 0 ∧ (A.order : ℚ) - 0 = 0 ∧
     ∀ i : Fin 7, A.coeff (0 + (i.val : ℤ)) =
       ((![1/25, -3/5, 18/5, -49/5, 21/5, 2547/5, 13919/5] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_zero (m := 5)]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 5)
-    (by decide) (by decide) 0 (by decide) 0 0 _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_50
-  refine ⟨fun τ ↦ g_eq_wall τ (0 : Fin 5), holomorphic 5 0,
-    hasLaurentExpansion_untwist (0 : Fin 5), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_zero, zero_mul, mul_zero, Complex.exp_zero, one_mul] using
+    fourier_component_of_verified_row (m := 5) (by decide) (by decide) 0 (by decide) 0 (by decide)
+      0 0 0 _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_50
 
 /-- At height 5 and reduced index 1, the leading cusp exponent is $18/5$. This gives the leading
 coefficient and the six that follow. -/
@@ -217,15 +206,10 @@ theorem fourier_5_1 :
     A.order = 4 ∧ (A.order : ℚ) - 2/5 = (18/5) ∧
     ∀ i : Fin 7, A.coeff (4 + (i.val : ℤ)) =
       ((![68, 600, 2712, 8726, 22746, 51147, 103429] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_eq_exp_mul (1 : Fin 5) (2/5) (by norm_num [phase])]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 5)
-    (by decide) (by decide) 1 (by decide) 4 (18/5) _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_51
-  refine ⟨fun τ ↦ g_eq_wall τ (1 : Fin 5), holomorphic 5 1,
-    hasLaurentExpansion_untwist (1 : Fin 5), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+    fourier_component_of_verified_row (m := 5) (by decide) (by decide) 1 (by decide) 3 (by decide)
+      4 (2/5) (18/5) _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_51
 
 /-- At height 5 and reduced index 2, the leading cusp exponent is $12/5$. This gives the leading
 coefficient and the six that follow. -/
@@ -238,14 +222,9 @@ theorem fourier_5_2 :
     A.order = 3 ∧ (A.order : ℚ) - 3/5 = (12/5) ∧
     ∀ i : Fin 7, A.coeff (3 + (i.val : ℤ)) =
       ((![1, 57, 498, 2302, 7557, 20031, 45678] : Fin 7 → ℚ) i : ℂ) := by
-  rw [← untwist_eq_exp_mul (2 : Fin 5) (3/5) (by norm_num [phase])]
-  dsimp only
-  obtain ⟨ho, -, hc⟩ := coefficients_of_verified_table candidate_verified (m := 5)
-    (by decide) (by decide) 2 (by decide) 3 (12/5) _ (by decide +kernel) (by decide +kernel)
-    (by decide) candidateFirstSeven_52
-  refine ⟨fun τ ↦ g_eq_wall τ (2 : Fin 5), holomorphic 5 2,
-    hasLaurentExpansion_untwist (2 : Fin 5), ho, ?_, hc⟩
-  rw [ho]
-  norm_num
+  simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
+    fourier_component_of_verified_row (m := 5) (by decide) (by decide) 2 (by decide) 6 (by decide)
+      3 (3/5) (12/5) _
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide) candidateFirstSeven_52
 
 end DegreeNine

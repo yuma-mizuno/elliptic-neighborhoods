@@ -1,19 +1,18 @@
 module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
-public import FormalNeighborhoods.DegreeNine.Consequences
-public import FormalNeighborhoods.Naturality.Criterion
-import FormalNeighborhoods.Theta.LiftableWalls
+public import FormalNeighborhoods.DegreeNine.Bridge
+public import FormalNeighborhoods.DegreeNine.Theta.Inversion
 import TauCeti.Analysis.Complex.Sqrt
+import FormalNeighborhoods.Analysis.QParam
 
-/-! # The modular markings and transport of liftable wall data -/
+/-! # The two modular markings of the degree-nine curve -/
 @[expose] public section
 noncomputable section
 
 namespace DegreeNine
 
 open FormalNeighborhoods
-open scoped ComplexConjugate
 
 local notation "e" => Function.Periodic.qParam 1
 
@@ -131,54 +130,8 @@ theorem theta_translate (τ : ℂ) (hτ : 0 < τ.im) {a : ℕ} (i : Fin a) (z : 
     push_cast
     field_simp
     linear_combination (a : ℂ)^2 * hJ
-  have ee (x y : ℂ) : e (x+y) = e x * e y := by
-    simp [Function.Periodic.qParam, mul_add, Complex.exp_add]
-  have ep : e (p : ℂ) = 1 := by
-    simpa [Function.Periodic.qParam, mul_comm] using Complex.exp_int_mul_two_pi_mul_I p
   change e ((τ+1)*l^2/(2*a) + l*(z-1/2)) = e (phase a i.val : ℂ) * e (τ*l^2/(2*a)+l*z)
-  rw [he, ee _ (p : ℂ), ep, mul_one, ee]
-
-/-- Transport along a marking preserving the first wall fixes all the lifted harmonic data. -/
-theorem completion_compatible_of_first {τ τ' : ℂ} (hτ : 0 < τ.im) (hτ' : 0 < τ'.im)
-    (A : Marking (data τ hτ) (data τ' hτ')) (R : ThetaPullback A)
-    (h₁ : CompatibleAt R (walls τ) (walls τ') 1) :
-    ∀ m > 0, CompatibleAt R (completion (d := data τ hτ) (walls τ) (conj τ))
-      (completion (d := data τ' hτ') (walls τ') (conj τ')) m := by
-  let d := data τ hτ
-  let d' := data τ' hτ'
-  have hu : (conj τ).im < 0 := by simpa using hτ
-  have hu' : (conj τ').im < 0 := by simpa using hτ'
-  obtain ⟨c, hc⟩ := ThetaPullback.exists_transport A (completion (d := d') (walls τ') (conj τ'))
-  let w := Completion.inverse (d := d) (conj τ) c
-  obtain ⟨s, hs⟩ := exists_harmonicChart (d := d) w slopeCut
-  obtain ⟨s', hs'⟩ := exists_harmonicChart (d := d') (walls τ') slopeCut
-  have hwc : s.c = c := hs.trans (Completion.inverse_right hu c)
-  have he : thetaPotential s.c = A.potential (thetaPotential s'.c) := by rwa [hwc, hs']
-  obtain ⟨Z,V,hV⟩ := Linearizes.of_potential s s' A he
-  have hL : Lifts τ w := (lifts_iff_liftsAll τ hτ w).2
-    (hV.lifts R ((lifts_iff_liftsAll τ' hτ' _).1 (reconstruction τ' hτ').2.1))
-  have hAll := (R.all_compatible s.c s'.c).2 he
-  have hEq : wallValue (d := d) w 1 = wallValue (d := d) (walls τ) 1 := by
-    have h := hAll 1 Nat.one_pos
-    have hw1 : completion (d := d) w (conj τ) 1 = w 1 := by
-      funext i
-      exact (completion_spec w).one i _ hu
-    have hw1' : completion (d := d') (walls τ') (conj τ') 1 = walls τ' 1 := by
-      funext i
-      exact (completion_spec (walls τ')).one i _ hu'
-    have hs0 : s.c = completion (d := d) w (conj τ) := hs
-    have hs0' : s'.c = completion (d := d') (walls τ') (conj τ') := hs'
-    rw [CompatibleAt, hs0, hs0', wallValue_sameRow hw1, wallValue_sameRow hw1'] at h
-    have h₁' : (A.α^2 • (wallValue (d := d) w 1).comp (R.T 1).toLinearMap) =
-        A.α^2 • (wallValue (d := d) (walls τ) 1).comp (R.T 1).toLinearMap := by
-      exact h.symm.trans h₁
-    apply LinearMap.ext
-    intro f
-    obtain ⟨f',rfl⟩ := (R.T 1).surjective f
-    exact mul_left_cancel₀ (pow_ne_zero _ A.scale) (LinearMap.congr_fun h₁' f')
-  have hw1 : w 1 = seed := (wallValue_row_injective Nat.one_pos hEq).trans (reconstruction τ hτ).1.1
-  have hw : w = walls τ := solves_eq_of_brackets_span (bracketsSpan τ hτ)
-    ⟨hw1, (lifts_iff τ hτ w).mp hL⟩ (reconstruction τ hτ).1
-  simpa only [hs, hs', hw] using hAll
+  rw [he, Function.Periodic.qParam_one_add _ (p : ℂ), Function.Periodic.qParam_one_intCast,
+    mul_one, Function.Periodic.qParam_one_add]
 
 end DegreeNine

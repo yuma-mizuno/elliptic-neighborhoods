@@ -26,8 +26,8 @@
 |---|---|---|
 | `classification` | 標識付き形式近傍の同型類と、各正の高さ m におけるテータ切断空間の双対の直積との全単射。任意の切断位置での標準模型による実現と、標識を保つ同型の一意性も与える | [Classification/Theorem.lean](../FormalNeighborhoods/Classification/Theorem.lean) |
 | `formal_lift_iff` | 指定した極部分と定数項の持ち上げが存在することを障害対の消滅で特徴づける。各有限段と全形式次数で持ち上げの一意性も示す | [Polar/Leading.lean](../FormalNeighborhoods/Polar/Leading.lean) |
-| `liftable_rigidity` | 法束の次数が5以上なら、全高さで持ち上げ可能な壁列は高さ1の係数から一意に決まる | [Classification/Consequences.lean](../FormalNeighborhoods/Classification/Consequences.lean) |
-| `harmonic_completion` | 壁列の補完は一意で、任意の切断位置で調和座標が存在し、その係数は補完の共役周期での値に等しい | [Classification/Consequences.lean](../FormalNeighborhoods/Classification/Consequences.lean) |
+| `liftable_rigidity` | 法束の次数が5以上なら、全高さで持ち上げ可能な壁列は高さ1の係数から一意に決まる | [Theta/Bracket/Rigidity.lean](../FormalNeighborhoods/Theta/Bracket/Rigidity.lean) |
+| `harmonic_completion` | 壁列の補完は一意で、任意の切断位置で調和座標が存在し、その係数は補完の共役周期での値に等しい | [Harmonic/Coordinates.lean](../FormalNeighborhoods/Harmonic/Coordinates.lean) |
 
 分類の対象は滑らかな解析空間の塔に楕円曲線上の境界同型と一次厚みによる法方向の標識を与えたもので、標識に適合する円筒表示と不変な対数体積形式の存在を課す。
 標識を保つ塔の同型を円筒被覆に持ち上げ、一次厚みの標識の保存から法方向の一次係数を読み取る。[Marking](../FormalNeighborhoods/Classification/Marking.lean)、[Lift](../FormalNeighborhoods/Classification/Lift.lean)、[Read](../FormalNeighborhoods/Classification/Read.lean)、[Cancel](../FormalNeighborhoods/Classification/Cancel.lean)、[Transport](../FormalNeighborhoods/Classification/Transport.lean)
@@ -64,17 +64,23 @@
 | [Fourier.Defs](../FormalNeighborhoods/DegreeNine/Fourier/Defs.lean) | `untwist` が成分ごとの位相を除き、`fourier` が Tau Ceti の Laurent 展開を取る |
 
 [Bridge](../FormalNeighborhoods/DegreeNine/Bridge.lean) の `isPolarRepresentative_iff` は、各代表の条件を一般論の極部分と先頭係数の指定に移す。
-`Reconstruction` では括弧の生成性、持ち上げの判定、平面三次曲線からの存在を
-個別の仮定として区別する。`Plane.Boundary` は三次方程式と射影像を同定する。
+[LiftCriterion](../FormalNeighborhoods/DegreeNine/LiftCriterion.lean) は `formal_lift_iff` と障害対の差の公式から復元方程式を導く。
+[Reconstruction](../FormalNeighborhoods/DegreeNine/Reconstruction.lean) の `walls_eq_below` は有限段の解を再帰的に定めた壁列と比較する。
+`Plane.Boundary` は三次方程式と射影像を同定する。
 `Plane.Symmetry` と `Plane.First.Symmetry` では三等分点による平行移動を用いて
 最初の壁が指定された初期値の非零定数倍になることを示す。`Plane.Normalization` で
-その定数を調整し、`Consequences` で復元と補完の定理に必要な仮定をすべて供給する。
+その定数を調整する。ここでは [Polar.Scale](../FormalNeighborhoods/Polar/Scale.lean) の法変数の置換を使う。
+[Consequences](../FormalNeighborhoods/DegreeNine/Consequences.lean) では、`unique_next` の証明に有限段の比較を使い、
+`unique_solution` と `compare_original` には全段で持ち上げ可能な壁列の剛性を使う。
 `Theta.Unary` は積の係数を一次元のテータ和に書き直す。
 `Theta.Inversion` と `Shadow.Inversion` は核のモジュラー変換を証明し、`Theta.BracketSpan` は括弧の生成性を示す。
 [Fourier.Rationality](../FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean) の
 `fourier_expansion` は任意の高さで有理係数の Laurent 展開を与える。
 `hasSum_fourier_g` は位相を戻し、上半平面の各点で級数の和が元の成分になることを示す。
-`Completion.FullTransfer` と `Modular.Completion` は全成分の変換則を独立成分に移し、
+[Naturality.Criterion](../FormalNeighborhoods/Naturality/Criterion.lean) の `ThetaPullback.completion_compatible_of_first` は、
+次数が 5 以上なら、持ち上げ可能な二列の高さ 1 での変換則が補完の共役対角上で全ての高さに及ぶことを示す。
+[Modular.FullTransform](../FormalNeighborhoods/DegreeNine/Modular/FullTransform.lean) はこの定理を S と T に適用する。
+`Completion.FullTransfer` と `Modular.Completion` は全成分の変換則を縮約したベクトルに移し、
 共役対角上の等式を二変数の正則関数の等式に延長する。
 `Completion.CuspGrowth` では高さについての帰納法でカスプでの増大を評価し、対角の指数増大評価を得る。
 
@@ -132,6 +138,12 @@ $u\mapsto H_{m,k}(\tau,u)$ を一意に決める。`H_eq` が証明内部で同�
 解答が問題をインポートしていないことを確認する。一般の 4 定理、次数 9 の 32 定理について、
 同名の定理の型を定義的等しさで比較し、依存公理を検査する。定義の型と本体、帰納型と構成子も比較する。
 依存公理は `propext`、`Classical.choice`、`Quot.sound` のみ許す。
+
+[Dependencies](../Checks/Dependencies.lean) は、二つの名前空間にある宣言の本体をたどり、
+有限段と全段の一意性、S・T の変換則の証明が使う主定理と補題を表示する。
+`vector_transformations` からは `formal_lift_iff`、`liftable_rigidity`、`harmonic_completion` に到達する。
+分類の証明とは、[平面三次曲線の標準化](../FormalNeighborhoods/DegreeNine/Plane/Unseeded.lean)に使う
+`ChartMap.normalizes_at_cut` を共有する。
 
 [Analysis](../Checks/Analysis.lean) は両解答から独立に、境界値と微分による補完の一意性、正則部分の深さの上界、Laurent 係数の一致から関数の一致が従うことを確かめる。
 

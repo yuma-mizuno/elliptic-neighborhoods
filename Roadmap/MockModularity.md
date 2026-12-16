@@ -37,7 +37,7 @@ gₘ,ₖ(τ) = ∑[n ∈ ℤ] Aₙ q^(n+φ)
 
 ## 1. 宣言と証明の依存関係
 
-問題の定義と定理は [Challenge/MockModularity.lean](../Challenge/MockModularity.lean)、解答の入口は [Solution/MockModularity.lean](../Solution/MockModularity.lean) にある。形式近傍の分類、極部分の持ち上げ、調和係数とモジュラー補完の定理については [Challenge/FormalNeighborhoods.lean](../Challenge/FormalNeighborhoods.lean) と [形式近傍のロードマップ](FormalNeighborhoods.md) で扱う。解答は証明ライブラリからこれらの結果を利用する。
+問題の定義と定理は [Challenge/MockModularity.lean](../Challenge/MockModularity.lean)、解答の入口は [Solution/MockModularity.lean](../Solution/MockModularity.lean) にある。形式近傍の分類、極部分の持ち上げ、剛性、調和補完については [Challenge/FormalNeighborhoods.lean](../Challenge/FormalNeighborhoods.lean) と [形式近傍のロードマップ](FormalNeighborhoods.md) で扱う。平面三次曲線の標準化には分類の証明で用いる `ChartMap.normalizes_at_cut` を使い、復元と変換則には持ち上げ判定・剛性・調和補完の各定理を使う。
 
 | 節 | 証明する宣言 | 必要な入力 |
 |---|---|---|
@@ -46,7 +46,7 @@ gₘ,ₖ(τ) = ∑[n ∈ ℤ] Aₙ q^(n+φ)
 | 4 | `unique_next`、`unique_solution`、`reconstruction`、`compare_original` | §2 と §3 |
 | 5 | 9m 成分での正則性、縮約後の `holomorphic` | §4、有限個の極部分の正則な選択 |
 | 6 | `unary_theta`、`shadow_common_level`、`shadow_entry`、`shadow_translate`、`shadow_invert` | テータ積と格子の変換則 |
-| 7 | `reduction`、`scalar_unique`、`first_component`、`mock_component` の微分式 | §4〜6、二変数補完と標識変更の延長判定 |
+| 7 | `reduction`、`scalar_unique`、`first_component`、`mock_component` の微分式 | §4〜6、二変数補完と標識変更に対する剛性 |
 | 8 | `fourier_expansion` | 復元方程式、正則性、T 変換 |
 | 9 | `mock_component`、`vector_transformations`、`shadowDepthLE_zero_iff`、`shadow_depth`、`second_component_nonholomorphic` | §6〜8 |
 | 10 | `fourier_2_0`から`fourier_5_2`までの独立な10成分 | §8 の有理 Laurent 展開と打ち切り保証 |
@@ -75,10 +75,10 @@ gₘ,ₖ(τ) = ∑[n ∈ ℤ] Aₙ q^(n+φ)
 
 ### 2.2 `brackets_span` と `lifts_iff`
 
-1. `thetaBracket_mem` で括弧 B(f,g) = b g Df − a f Dg を Sₘ に入れる。`finrank_thetaBracketQuotient` の n = 9、m ≥ 2 の行は零。`TauCeti.finrank_thetaSections` から商の有限次元性を得て、商写像が零、従って張る空間が全体と結論する。次数4以下の変形定理は使わない。
-2. `existsUnique_polarProjection`、`standard_graded` を使い、最高次成分だけを指定した極部分を得る。a,b < m なので高さ m 以上を除いても a 次、b 次の不変性は同じ。ジェットを多項式に切り戻し、`IsPolarRepresentative` の上限条件も満たす。
+1. `thetaBracket_mem` で括弧 B(f,g) = b g Df − a f Dg を Sₘ に入れる。次数 n ≥ 5、高さ m ≥ 2 での一般の生成定理 `thetaBracketSpan_eq_top_of_five_le` を n = 9 に適用すると `brackets_span` を得る。
+2. `exists_polar_leading` により、先頭係数を指定した極部分の多項式代表を取る。a,b < m なので高さ m 以上の壁を除いても a 次、b 次の不変性は同じ。`isPolarRepresentative_iff` で次数9の条件に移す。
 3. `polarPair_wall_difference` で、全壁 W の対と `below W m` の対の差が `value` による B の評価になる。新しい壁 K の寄与は CT(g(mK Df + a(DK)f))。周期積分の部分積分で CT(K(b g Df − a f Dg)) となるため、`IsNextRow` の右辺は低次の対の負号付きである。
-4. `Lifts` からは `truncation_onto_iff` により**任意の**極部分の全段への延長を得る。`formal_lift_iff` で全ての対を消し、3 を使う。逆に全ての `IsNextRow` から全ての正の a,b で対が消える。b = 0 は定数との対で、a 次までの不変性から零。`formal_lift_iff` を各極部分に使い `Lifts` を得る。
+4. `Lifts` に高さ0の持ち上げを加えると `LiftsAll` を得る。`polarPair_zero_of_liftsThrough` により全壁の対は零なので、3 の差の公式から各行の復元方程式が従う。逆に、全ての `IsNextRow` から正の a,b で対が消える。b = 0 では a 次までの不変性と `pair_eq_zero_of_step` を使う。`formal_lift_iff` を各極部分に適用すると `Lifts` を得る。
 5. ここで使う極部分の存在を差分から証明する場合は、法次数 a の定数モードを独立に処理する。低次まで不変な v⁻ᵃU に一周期作用を施した差の定数項は、対数体積の保存により零である。正の分割 a+b だけではこの条件を供給しない。
 
 ## 3. 平面三次曲線から初期値を実現する
@@ -124,10 +124,11 @@ v′ = cv と F′ = cF を同時に用い、y′(z,v′) = y(z,v′/c) とす�
 
 **`IsNextRow` は候補列の m 未満の値しか読まない。** 二列がその範囲で一致すれば `below` が一致する。`build` の再帰呼び出しで高い成分を零に置いてよい理由はこの等式である。
 
-1. `plane_cubic` の証人 W と `lifts_iff` が少なくとも一つの全解を与える。同じ低次列に対する二つの解の差は、同じ極部分を使って方程式を引けば全ての括弧を消す。`brackets_span` と、`value` を Σ[9m,j] に評価すると j 成分を回収することから差は零。
-2. `unique_next` の仮定を満たす有限列を、1 の全解と j < m で順に比較する。高さ0は `Fin 0` 上の関数、高さ1は `seed`、それ以上は差の消滅を使う。全解の m 成分が求める解である。有限列自体が全段持ち上がることは仮定しない。
-3. 同じ強帰納法を全解の組に適用して `unique_solution` を得る。`build` の再帰式を一段展開し、各段で `Classical.epsilon_spec` と `unique_next` を使う。全解との一致から幾何的証人も移送して `reconstruction` を得る。
-4. 任意の非零 λ に対し、Wₘ ↦ λᵐWₘ、分子 U(z,v) ↦ U(z,λv) は `step` と可換。最高次切断を保ち `Lifts` を移す。`ModularForm.eta_ne_zero` と λ = η(τ)³ を使って候補 h を W と同じ正規化にし、`unique_solution` を適用すれば `compare_original` となる。
+1. `plane_cubic` の証人と `lifts_iff` が少なくとも一つの全解を与える。高さ m 未満の行を固定し、高さ m の二つの解について同じ極部分を使って方程式を引く。二つの汎関数の差は全ての括弧を消すので、`brackets_span` により零である。`value` を Σ[9m,j] に評価すると j 成分を回収できるため、二つの行は一致する。これが `IsNextRow.unique` である。
+2. `walls_eq_below` で、高さ M 未満の復元方程式を満たし高さ1が `seed` である列を、同じ範囲の `build` と比較する。高さ0の添字集合は空で、高さ1は指定済みである。高さ m ≥ 2 では、低い行の一致により同じ方程式を解くので、`Classical.epsilon_spec` と `IsNextRow.unique` により高さ m の行も一致する。
+3. 平面三次曲線から得た全解には任意の M を使える。従って `walls τ` はこの全解に等しく、持ち上げ条件と平面モデルを引き継ぐ。これが `reconstruction` である。M = m として高さ m 未満の行を比較すると、全解の第 m 行が有限列に続く方程式を満たす。`IsNextRow.unique` と合わせて `unique_next` を得る。有限列自体について全段の持ち上げは仮定しない。
+4. 全解の比較には `lifts_iff` と一般の剛性 `liftable_rigidity` を使う。次数9で持ち上げ可能な二列は高さ1の一致だけで全ての行が一致する。この帰結 `Lifts.eq_of_first` を正規化した二解に適用すると `unique_solution` を得る。
+5. 法変数の置換 U(z,v) ↦ U(z,λv) は壁を Wₘ ↦ λᵐWₘ に移し、先頭切断と持ち上げ可能性を保つ。λ = η(τ)³ とすると候補 h は高さ1で W に一致する。ここでも `Lifts.eq_of_first` を適用して `compare_original` を得る。
 
 比較定理は固定した τ について、持ち上げ条件と η³ を掛けた高さ1の初期値を満たす任意の壁列 h に成り立つ。h が形式 q 級数で与えられる場合に同じ比較を行うには、級数を複素数として評価するか、形式復元方程式とその一意性を別に示すことが必要になる。
 
@@ -204,35 +205,35 @@ T も同様に対角行列で縮約する。任意の入力 x,y に対して `sh
 
 ## 7. 全成分の補完から次数9の変換則へ
 
-### 7.1 正則族と共役対角
+### 7.1 壁の対称性と補完
 
-`WallFamily 9 0` に領域 ℍ × (Fin 0 → ℂ) と W を入れる。§5 で証明したのはこの族に必要な全成分の正則性である。`existsUnique_familyCompletion` により C が得られる。`Fin 0` 上の唯一の関数を代入し、コンパクト集合もこの埋め込みで移す。すると C は二変数で正則であり、Im u → −∞ のとき τ のコンパクト集合上一様に W に近づく。高さ1では右辺の和が空なので C₁ = W₁。
+まず §3.3 の二つの三等分点による平行移動と、底の反転 z ↦ −z を壁に作用させる。高さ m の添字 j に対して、第一の平行移動は係数に e(−j/3) を掛け、第二は j を j−3m に移し、反転は j を −j に移す。各変換は極の分子の引き戻しによって持ち上げ可能性を保ち、高さ1の `seed` を固定する。従って `Lifts.eq_of_first` により各変換後の列は W に等しい。これが `reduction` の支持条件、周期 3m、反転対称性を与える。
 
-各 τ で `exists_wall_quotient`、`existsUnique_harmonicCoordinates` を使う。固定した τ の解と族の値が `existsUnique_completion` で一致するため、`harmonicCoordinates_eq_completion` により調和係数 c は C(τ,τ̄) に等しい。ここまでに次数9の縮約後の式を仮定しない。
+縮約した g に対し、次数1の族 `WallFamily 1 0` に初期値 3g を入れる。`existsUnique_familyCompletion` で得た解を 3 で割ると、§7.4 の式を満たす二変数の補完 G を得る。右辺が二次式なので、縮約した方程式の係数には 3 が残る。Im u → −∞ のとき、G は τ のコンパクト集合上一様に g に近づく。
 
-### 7.2 高さ1から標識変更を延長する
+次に G を W と同じ支持と周期で 9m 成分に戻す。`anomaly_inflate` により次数9の方程式が成立し、境界値は W である。補完の一意性から、これが次数9の補完 C に等しい。これを `full_completion_eq_inflate` と書く。高さ1では右辺の和が空なので C₁ = W₁。`harmonic_completion` により、任意の切断点で調和座標の係数は C(τ,τ̄) に等しい。
 
-`Marking` の底写像を z′ = αz+t、法方向の**前向き**の倍率を r(z) = v′/v とする。次の三つを用意する。格子の元は p+lτ と書く。
+### 7.2 高さ1の変換則を全ての高さに移す
+
+`Marking` の底写像を z′ = αz+t、法方向の**前向き**の倍率を r(z) = v′/v とする。次の二つの標識変更を用意する。格子の元は p+lτ と書く。
 
 | 操作 | τ′ | z′ | (p′,l′) | r(z) |
 |---|---|---|---|---|
-| A | τ | z+1/3 | (p,l) | 1 |
 | T | τ+1 | z−1/2 | (p−l,l) | 1 |
 | S | −1/τ | z/τ | (l,−p) | −J(τ)⁻³ e(9z²/(2τ)) |
 
 各行で `Marking.base` と `Marking.normal` を示す。後者は因子 e(−9l²τ/2−9lz) を代入して指数差が整数となることに帰着する。T の半周期移動は奇数レベルの符号を揃える。S の定数倍は高さ1の条件で決めたものである。
 
 1. `existsUnique_thetaPullback` により Tₘf′ = r⁻ᵐ f′(αz+t)。`CompatibleAt` が要求するのは c′ₘ = α² cₘ ∘ Tₘ である。§6.3 の基底変換をこの式に代入する。
-2. 高さ1で A の位相 e(j/3) と T の位相 e(j²/18−j/2) は j = 0,3,6 で全て1。S では F[9] が `seed` を固定する。実際、3項の和を √9 で割ると 3 の倍数の指示関数になる。さらに τ⁻² = −J⁻⁴ なので α² r⁻¹ とテータの共通因子との積は1。
-3. 両側の `LiftsAll` は §4 から得る。`extension_criterion` の最後の同値と `finrank_thetaBracketQuotient` を使うと、正の次元をもつ商は高さ1だけなので標識変更が延長される。同じ定理の全高さの同値に戻れば、全ての m で `CompatibleAt` が従う。`harmonic_naturality` は極部分の射影の比較を行う定理で、ここで必要な汎関数の等式は延長判定自体から出る。
+2. 高さ1で T の位相 e(j²/18−j/2) は j = 0,3,6 で全て1。S では F[9] が `seed` を固定する。実際、`TauCeti.Periodic.sum_qParam_natCast_zpow` による三乗根の直交関係を使うと、3項の和を √9 で割った値は 3 の倍数の指示関数になる。さらに τ⁻² = −J⁻⁴ なので α² r⁻¹ とテータの共通因子との積は1。
+3. 両側の `LiftsAll` は §4 から得る。`ThetaPullback.exists_liftable_transport` によって、変換先の調和座標を引き戻して得た係数をもつ、持ち上げ可能な壁列を変換元に作る。補完は高さ1を変えない。従って、手順 2 で確かめた変換則と `CompatibleAt.eq_row` により、この列と W は高さ1で一致する。`liftable_rigidity` で二列は等しく、全ての高さで `CompatibleAt` が従う。この議論を次数 n ≥ 5 に対して述べたものが [`ThetaPullback.completion_compatible_of_first`](../FormalNeighborhoods/Naturality/Criterion.lean) である。
 4. S の共通因子は τ⁻²(−J⁻³)⁻ᵐJ = (−1)^(m+1) J^(3m−3)。対角上で全成分の S 変換が得られる。T は §6.3 の d = 9m の位相そのもの。
 
-### 7.3 二変数への延長と縮約
+### 7.3 縮約と二変数への延長
 
-対角上の等式の両辺は (τ,u) に正則に延びる。S の左辺は C(−1/τ,−1/u)、T は C(τ+1,u+1) とする。局所座標 s = (τ+u)/2、t = (τ−u)/(2i) で対角は実開矩形を含む。小さい複素二重円板上で一変数の一致の定理を s,t に順に適用し、連結な ℍ × 下半平面へ延長する。S は −i∞ を保たないので、S の式に正則極限を直接代入しない。
+共役対角で §7.1 の C と G の関係を使う。S の Fourier 和の出力 3k に対し、同じ値を取る三つの入力 3l、3l+3m、3l+6m をまとめる。係数は 3/√(9m) = 1/√m。T の指数は k²/(2m)−3k/2 で、`phase m k` との差は整数。従って共役対角上で縮約した G の変換則が得られる。
 
-- A の式から 3 ∤ j で Cₘ(j) = 0。S の Fourier 和で入力を 3 の倍数に制限すると出力は周期 3m。S は全単射なので全領域でこの周期を持つ。S を2回適用し、J(τ)J(−1/τ) = 1 と F[9m]² から反転対称性を得る。この三つは極限に移せるため W にも成立し、`reduction` が得られる。
-- 出力 3k に対し、同じ値を取る三つの入力 3l、3l+3m、3l+6m をまとめる。係数は 3/√(9m) = 1/√m。T の指数は k²/(2m)−3k/2 で、`phase m k` との差は整数。従って縮約した G の変換は以下になる。
+両辺は (τ,u) に正則に延びる。局所座標 s = (τ+u)/2、t = (τ−u)/(2i) で対角は実開矩形を含む。一変数の一致の定理を順に適用し、連結な ℍ × 下半平面へ延長する。S は −i∞ を保たないので、S の式に正則極限を直接代入しない。
 
 ~~~text
 Gₘ(τ+1,u+1)     = Tₘ Gₘ(τ,u)
@@ -248,7 +249,7 @@ Sₘ = (−1)^(m+1) F[m].
 ∂ᵤGₘ = 3√2/(32πi Y√Y) · ∑[a+b=m, a,b>0] √(mab) pair(ū,Gₐ,Gᵦ).
 ~~~
 
-`Fin m` の a = 0 の項は零とし、残りの項で順序付きの正の分割を走る。高さ m と添字 k と τ を固定する。低い高さの補完だけから `source` を計算し、u 微分がこの値で Im u → −∞ の極限が gₘ,ₖ(τ) になる関数を一つ求める。領域外では零とする。§7.1 の補完を縮約した G の該当成分が存在を示す。二解の差は下半平面で微分が零で、境界値から定数も零となる。これが `scalar_unique` である。各段で選んだ `H m k τ` と G の一致を解答の `H_eq` で証明する。`first_component` は g₁,₀ = H₁,₀ = 1 である。
+`Fin m` の a = 0 の項は零とし、残りの項で順序付きの正の分割を走る。高さ m と添字 k と τ を固定する。低い高さの補完だけから `source` を計算し、u 微分がこの値で Im u → −∞ の極限が gₘ,ₖ(τ) になる関数を一つ求める。領域外では零とする。§7.1 で構成した G の該当成分が存在を示す。二解の差は下半平面で微分が零で、境界値から定数も零となる。これが `scalar_unique` である。各段で選んだ `H m k τ` と G の一致を解答の `H_eq` で証明する。`first_component` は g₁,₀ = H₁,₀ = 1 である。
 
 τ ↦ (τ,τ̄) の実微分は h ↦ (h,h̄)。外側の複素微分を合成して反線形部分を 1 に作用させると第二変数の偏微分になる。`TauCeti.conjWirtingerDeriv_comp` または `conjWirtingerDeriv_apply` を用い `mock_component` の最後の等式を得る。対角の実解析性もこの合成から従う。
 
@@ -294,7 +295,7 @@ Wₘ[n] = R[n] − ∑[j > 0] B[j] Wₘ[n−j]
 
 ### 8.3 `fourier_expansion` に戻す
 
-T 変換では Im(u+1) = Im u なので正則極限を移せる。φ = `phase m k` とし f = q^(−φ)gₘ(k) と置くと、f は周期1。`UpperHalfPlane.periodic_comp_ofComplex` を使って f の周期性を得る。解答ではこの f を `untwist k` と書く。s ↦ e(1/L)s の不変性と Laurent 係数の一意性から、f の s 展開では L の倍数の項しか残らない。従って有理係数の q 展開があり、`UpperHalfPlane.cuspFunction` は 0 で有理型となる。
+T 変換では Im(u+1) = Im u なので、`completed_translate` の両辺で Im u → −∞ の極限を取ると正則部分の変換則 `g_translate` が得られる。φ = `phase m k` とし f = q^(−φ)gₘ(k) と置くと、f は周期1。`UpperHalfPlane.periodic_comp_ofComplex` を使って f の周期性を得る。解答ではこの f を `untwist k` と書く。s ↦ e(1/L)s の不変性と Laurent 係数の一意性から、f の s 展開では L の倍数の項しか残らない。従って有理係数の q 展開があり、`UpperHalfPlane.cuspFunction` は 0 で有理型となる。
 
 1. 十分大きな整数 N ≥ 0 を取り qᴺf の負冪を消す。これは上半平面で正則、周期1、無限遠で有界。`UpperHalfPlane.analyticAt_cuspFunction_zero` と `UpperHalfPlane.hasSum_qExpansion` を使うと、通常の展開が全ての τ で qᴺf に収束する。
 2. `TauCeti.UpperHalfPlane.laurentQExpansion_eq_of_analyticAt_qParam_pow_mul` によって N だけ次数を戻す。両側の添字を ℤ にそろえ、−N 未満が零であることと `HasSum` の添字変更を使う。カスプで計算した級数との一意性から全係数の有理性が従う。
@@ -401,7 +402,7 @@ Tⱼ = Bₘ + 1/9 + 9(m−j)/8    極部分の法次数 j で保持する上限
 ## 復元・変換則・Fourier 展開の関係
 
 - `build` の各選択が非空で一意であり、得られた同じ W が平面三次曲線、復元方程式、持ち上げ条件を満たす。
-- 全成分での延長判定から、縮約された同じ G の S・T 変換、対角での反正則微分、正則極限、増大度、深さの上界を得る。
+- 調和座標の引き戻しと剛性から全成分の S・T 変換を得る。縮約した補完 G について変換則、対角での反正則微分、正則極限、増大度、深さの上界を示す。
 - 全上半平面で収束する `untwist` の Laurent 展開を使い、独立な10成分の先頭指数と70係数を検証する。有限表が与えるのは、すでに復元された壁のカスプ係数である。
 
 32 定理の宣言と依存公理の検査については、[証明の構成と検証](../docs/MODULES.md#検証) を参照。

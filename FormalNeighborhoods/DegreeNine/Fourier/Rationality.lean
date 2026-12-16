@@ -1,7 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Wall.Induction
-public import FormalNeighborhoods.DegreeNine.Wall.ModularTranslation
+public import FormalNeighborhoods.DegreeNine.Modular.Completion
 import FormalNeighborhoods.Analysis.QParam
 import TauCeti.Analysis.Complex.Periodic.Basic
 
@@ -53,8 +53,9 @@ theorem cusp_rational_untwist {m : ℕ} (hm : 2 ≤ m) (k : Fin m) :
   rw [cuspWidth_cast hm hWL] at hE hM ⊢
   exact ⟨_,untwist_root_cusp_of_wall_laurent hm k hL P hM hE⟩
 
-theorem fourier_expansion_of_periodic (m : ℕ) (k : Fin m)
-    (hPer : Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1) :
+/-- The untwisted holomorphic components are periodic and meromorphic at the cusp.
+Their rational Fourier series converge at every point of the upper half plane. -/
+theorem fourier_expansion (m : ℕ) (k : Fin m) :
     Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1 ∧
     MeromorphicAt (UpperHalfPlane.cuspFunction 1 (untwist k)) 0 ∧
     (∀ n : ℤ, ∃ c : ℚ, (fourier k).coeff n = (c : ℂ)) ∧
@@ -62,22 +63,13 @@ theorem fourier_expansion_of_periodic (m : ℕ) (k : Fin m)
   by_cases hm : 2 ≤ m
   · obtain ⟨P,hP,hE⟩ := cusp_rational_untwist hm k
     let W : ℕ+ := ⟨commonCuspWidth m,commonCuspWidth_pos m⟩
-    exact fourier_expansion_of_root_cusp k (holomorphic m k) hPer W hP
+    exact fourier_expansion_of_root_cusp k (holomorphic m k) (periodic_untwist m k) W hP
       (fun n ↦ ⟨P.coeff n, by
         change (TauCeti.UpperHalfPlane.laurentQExpansion (commonCuspWidth m) (untwist k)).coeff n = _
         rw [hE,rationalLaurent_coeff]⟩)
   · have hm₁ : m = 1 := by have := k.isLt; omega
     subst m
     exact fourier_expansion_one k
-
-/-- The untwisted holomorphic components are periodic and meromorphic at the cusp.
-Their rational Fourier series converge at every point of the upper half plane. -/
-theorem fourier_expansion (m : ℕ) (k : Fin m) :
-    Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1 ∧
-    MeromorphicAt (UpperHalfPlane.cuspFunction 1 (untwist k)) 0 ∧
-    (∀ n : ℤ, ∃ c : ℚ, (fourier k).coeff n = (c : ℂ)) ∧
-    ∀ τ : ℍ, HasSum (fun n : ℤ ↦ (fourier k).coeff n * Periodic.qParam 1 (τ : ℂ)^n) (untwist k τ) :=
-  fourier_expansion_of_periodic m k (periodic_untwist m k)
 
 /-- Reduction reads the entry indexed by 3k in the full row. This form
 uses the actual finite index, avoiding reduction modulo 9m. -/

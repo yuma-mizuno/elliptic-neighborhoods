@@ -3,7 +3,7 @@ module
 public import FormalNeighborhoods.DegreeNine.Wall.ThirdPeriod
 
 /-!
-# The second three-torsion translation
+# The second three-torsion translation on the wall rows
 
 Translation by one third of the elliptic period, with its normal gauge,
 acts by a cyclic shift on the wall rows. This symmetry gives the shorter
@@ -105,13 +105,16 @@ private theorem thirdNumerator_entire {τ : ℂ} {a : ℕ} {U : Series} (eU : En
   exact (by unfold thirdWeight; fun_prop : AnalyticAt ℂ (thirdWeight τ a j) z).mul
     he
 
+private theorem thirdWeight_periodic (τ : ℂ) (a j : ℕ) : Periodic (thirdWeight τ a j) 1 := by
+  intro z
+  rw [thirdWeight, thirdWeight, Complex.exp_eq_exp_iff_exists_int]
+  exact ⟨-3*((j : ℤ)-a), by push_cast; unfold κ; ring⟩
+
 private theorem thirdNumerator_periodic {τ : ℂ} {a : ℕ} {U : Series} (pU : PeriodicSeries U) :
     PeriodicSeries (thirdNumerator τ a U) := by
   intro j z
-  rw [coeff_thirdNumerator, coeff_thirdNumerator, add_right_comm z 1 (τ/3), pU j]
-  congr 1
-  rw [thirdWeight, thirdWeight, Complex.exp_eq_exp_iff_exists_int]
-  exact ⟨-3*((j : ℤ)-a), by push_cast; unfold κ; ring⟩
+  rw [coeff_thirdNumerator, coeff_thirdNumerator, add_right_comm z 1 (τ/3), pU j,
+    thirdWeight_periodic τ a j]
 
 private theorem thirdNumerator_deck {τ : ℂ} {hτ : 0 < τ.im} (a : ℕ) (U : Series) :
     thirdNumerator τ a (deckNumerator (data τ hτ) a U) =
@@ -139,25 +142,28 @@ private theorem thirdNumerator_deck {τ : ℂ} {hτ : 0 < τ.im} (a : ℕ) (U : 
       push_cast
       ring
 
-private def tauThirdRows (w : Walls) : Walls :=
-  fun m j ↦ atIndex (w m) ((j.val : ℤ) - 3*m)
+/-- Reindex the wall rows under a third of the \(\tau\)-period. -/
+def secondThirdRows (w : Walls) : Walls := fun m j ↦ atIndex (w m) ((j.val : ℤ)-3*m)
 
-private theorem atIndex_tauThirdRows (w : Walls) (m : ℕ) (p : ℤ) :
-    atIndex (tauThirdRows w m) p = atIndex (w m) (p - 3*m) := by
+theorem secondThirdRows_apply (w : Walls) (m : ℕ) (j : Fin (9*m)) :
+    secondThirdRows w m j = atIndex (w m) ((j.val : ℤ)-3*m) := rfl
+
+private theorem atIndex_secondThirdRows (w : Walls) (m : ℕ) (p : ℤ) :
+    atIndex (secondThirdRows w m) p = atIndex (w m) (p - 3*m) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp [atIndex]
   · let hn : NeZero (9*m) := ⟨by omega⟩
     have hmod : ((((ZMod.finEquiv (9*m)).symm (p : ZMod (9*m))).val : ℤ) : ZMod (9*m)) =
         (p : ZMod (9*m)) := by
       rw [finEquiv_symm_val, Int.cast_natCast, ZMod.natCast_zmod_val]
-    simp only [atIndex, dite_eq_right (NeZero.ne (9*m)), tauThirdRows, Int.cast_sub, Int.cast_mul,
+    simp only [atIndex, dite_eq_right (NeZero.ne (9*m)), secondThirdRows, Int.cast_sub, Int.cast_mul,
       Int.cast_ofNat, Int.cast_natCast]
     congr 2
     exact congrArg (· - 3 * (m : ZMod (9*m))) (by simpa only [Int.cast_natCast] using hmod)
 
 private theorem wall_tauThird (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (s : ℚ) :
     thirdNumerator τ 0 (FormalNeighborhoods.wall (d := data τ hτ) w s) =
-      FormalNeighborhoods.wall (d := data τ hτ) (tauThirdRows w) (s+3) := by
+      FormalNeighborhoods.wall (d := data τ hτ) (secondThirdRows w) (s+3) := by
   rw [← wall_eq τ hτ, ← wall_eq τ hτ]
   apply PowerSeries.ext
   intro m
@@ -173,7 +179,7 @@ private theorem wall_tauThird (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (s : ℚ)
     push_cast
     exact add_right_cancel_iff
   by_cases hM : 0 < m ∧ ((↑⌊s * m⌋ : ℚ) = s * m)
-  · rw [ite_eq_left hM, ite_eq_left ⟨hM.1, hActive.mpr hM.2⟩, hfloor, atIndex_tauThirdRows,
+  · rw [ite_eq_left hM, ite_eq_left ⟨hM.1, hActive.mpr hM.2⟩, hfloor, atIndex_secondThirdRows,
       add_sub_cancel_right]
     simp only [thirdWeight, Function.Periodic.qParam, Complex.ofReal_one, div_one]
     rw [mul_left_comm _ (atIndex (w m) _), ← Complex.exp_add]
@@ -223,13 +229,13 @@ set_option maxHeartbeats 1000000 in
 private theorem thirdNumerator_step {τ : ℂ} {hτ : 0 < τ.im}
     (w : Walls) (ss : List ℚ) (a : ℕ) {U : Series} (eU : Entire U) :
     thirdNumerator τ a (poleStandardStep (d := data τ hτ) w ss a U) =
-      poleStandardStep (d := data τ hτ) (tauThirdRows w) (ss.map fun s : ℚ ↦ s+3) a
+      poleStandardStep (d := data τ hτ) (secondThirdRows w) (ss.map fun s : ℚ ↦ s+3) a
         (thirdNumerator τ a U) := by
   have hE : Entire (deckNumerator (data τ hτ) a U) := eU.deckNumerator a
   change thirdNumerator τ a (ss.foldr (fun s ↦ poleFlow a (FormalNeighborhoods.wall (d := data τ hτ) w s))
       (deckNumerator (data τ hτ) a U)) =
     (ss.map fun s : ℚ ↦ s+3).foldr
-      (fun s ↦ poleFlow a (FormalNeighborhoods.wall (d := data τ hτ) (tauThirdRows w) s))
+      (fun s ↦ poleFlow a (FormalNeighborhoods.wall (d := data τ hτ) (secondThirdRows w) s))
       (deckNumerator (data τ hτ) a (thirdNumerator τ a U))
   rw [← thirdNumerator_deck (hτ := hτ) a U]
   generalize deckNumerator (data τ hτ) a U = F at hE ⊢
@@ -255,15 +261,8 @@ private theorem tauThird_section_inverse {τ : ℂ} {a : ℕ} (f : Sections τ a
   · change Differentiable ℂ ((thirdWeight τ a 0 ∘ (fun z : ℂ ↦ z - τ/3))⁻¹ *
       (f.val ∘ (fun z : ℂ ↦ z - τ/3)))
     exact (hD.comp hShift |>.inv fun z ↦ hW _).mul (hd.comp hShift)
-  · rw [add_sub_right_comm, h₁]
-    have h : thirdWeight τ a 0 (z - τ/3 + 1) = thirdWeight τ a 0 (z - τ/3) := by
-      rw [thirdWeight, thirdWeight, Complex.exp_eq_exp_iff_exists_int]
-      refine ⟨3*(a : ℤ), ?_⟩
-      push_cast
-      unfold κ
-      ring
-    rw [h]
-    ring
+  · rw [add_sub_right_comm, h₁, thirdWeight_periodic τ a 0]
+    exact mul_left_comm _ _ _
   · rw [add_sub_right_comm, ht]
     simp only [thirdWeight, ← Complex.exp_neg, ← mul_assoc, ← Complex.exp_add]
     congr 2
@@ -271,8 +270,22 @@ private theorem tauThird_section_inverse {τ : ℂ} {a : ℕ} (f : Sections τ a
     push_cast
     ring
 
+private theorem poleNumerator_thirdNumerator {τ : ℂ} {hτ : 0 < τ.im} {w : Walls}
+    {a : ℕ} {U : Series} (hU : IsPoleNumerator (d := data τ hτ) w slopeCut a U) :
+    IsPoleNumerator (d := data τ hτ) (secondThirdRows w) (slopeCut+3) a
+      (thirdNumerator τ a U) := by
+  refine ⟨thirdNumerator_entire hU.1, thirdNumerator_periodic hU.2.1, fun M ss hs ↦ ?_⟩
+  change PowerSeries.jet (ℂ → ℂ) (M+1)
+    (poleStandardStep (d := data τ hτ) (secondThirdRows w) ss a (thirdNumerator τ a U)) = _
+  rw [hs.eq (slopes_tauThird (slopes_spec τ hτ M)), ← thirdNumerator_step w (slopes M) a hU.1]
+  apply PowerSeries.jet_eq_jet_iff.mpr
+  intro j hj
+  funext z
+  rw [coeff_thirdNumerator, coeff_thirdNumerator,
+    PowerSeries.jet_eq_jet_iff.mp (hU.2.2 M (slopes M) (slopes_spec τ hτ M)) j hj]
+
 private theorem lifts_tauThird {τ : ℂ} {hτ : 0 < τ.im} {w : Walls} (h : Lifts τ w) :
-    Lifts τ (tauThirdRows w) := by
+    Lifts τ (secondThirdRows w) := by
   have hl := (lifts_iff_liftsAll τ hτ w).mp h
   apply (lifts_iff_liftsAll τ hτ _).mpr
   intro a
@@ -281,51 +294,28 @@ private theorem lifts_tauThird {τ : ℂ} {hτ : 0 < τ.im} {w : Walls} (h : Lif
   let f' : Sections τ a := ⟨fun z ↦ (thirdWeight τ a 0 (z-τ/3))⁻¹ * f.val (z-τ/3),
     tauThird_section_inverse f⟩
   obtain ⟨U, hU, hUf⟩ := hl a f'
-  refine ⟨thirdNumerator τ a U, ⟨thirdNumerator_entire hU.1, thirdNumerator_periodic hU.2.1,
-    fun M ss hs ↦ ?_⟩, ?_⟩
-  · rw [hs.eq (slopes_tauThird (slopes_spec τ hτ M)), ← thirdNumerator_step w (slopes M) a hU.1]
-    apply PowerSeries.jet_eq_jet_iff.mpr
-    intro j hj
-    funext z
-    rw [coeff_thirdNumerator, coeff_thirdNumerator,
-      PowerSeries.jet_eq_jet_iff.mp (hU.2.2 M (slopes M) (slopes_spec τ hτ M)) j hj]
-  · funext z
-    rw [coeff_thirdNumerator, hUf]
-    change thirdWeight τ a 0 z * ((thirdWeight τ a 0 (z+τ/3-τ/3))⁻¹ * f.val (z+τ/3-τ/3)) = f.val z
-    have hz : thirdWeight τ a 0 z ≠ 0 := Complex.exp_ne_zero _
-    rw [add_sub_cancel_right, ← mul_assoc, mul_inv_cancel₀ hz, one_mul]
+  refine ⟨_, poleNumerator_thirdNumerator hU, ?_⟩
+  funext z
+  rw [coeff_thirdNumerator, hUf]
+  change thirdWeight τ a 0 z * ((thirdWeight τ a 0 (z+τ/3-τ/3))⁻¹ * f.val (z+τ/3-τ/3)) = f.val z
+  have hz : thirdWeight τ a 0 z ≠ 0 := Complex.exp_ne_zero _
+  rw [add_sub_cancel_right, ← mul_assoc, mul_inv_cancel₀ hz, one_mul]
 
-/-- The lift condition and the seed are preserved by the normal lift of the
-translation by one third of the `τ` period. -/
-theorem period_of_solves_and_lifts {τ : ℂ} {hτ : 0 < τ.im} (span : BracketsSpan τ)
-    {w : Walls} (hw : Solves τ hτ w) (hl : Lifts τ w) (m : ℕ) :
-    Periodic (atIndex (w m)) (3*(m : ℤ)) := by
-  have hseed : tauThirdRows w 1 = seed := by
+/-- The lift condition and the seed force each row to have period `3m`. -/
+theorem period_of_lifts {τ : ℂ} (hτ : 0 < τ.im) {w : Walls} (hw : w 1 = seed)
+    (hl : Lifts τ w) (m : ℕ) : Periodic (atIndex (w m)) (3*(m : ℤ)) := by
+  have hseed : secondThirdRows w 1 = seed := by
     funext j
-    simp only [tauThirdRows, hw.1, atIndex, dite_eq_right (by decide : 9*1 ≠ 0), seed]
-    rw [finEquiv_symm_val]
-    let p : ℤ := (j.val : ℤ)-3
-    have hp : (((p : ZMod 9).val : ℕ) : ℤ) = p % 9 := ZMod.val_intCast p
-    change (if 3 ∣ (p : ZMod 9).val then (1 : ℂ) else 0) = (if 3 ∣ j.val then 1 else 0)
-    have hNat : (3 : ℕ) ∣ (p : ZMod 9).val ↔ (3 : ℕ) ∣ j.val := by
-      have hI : (3 : ℤ) ∣ ((p : ZMod 9).val : ℤ) ↔ (3 : ℤ) ∣ (j.val : ℤ) := by
-        rw [hp]
-        change (3 : ℤ) ∣ ((j.val : ℤ)-3)%9 ↔ (3 : ℤ) ∣ (j.val : ℤ)
-        omega
-      exact_mod_cast hI
-    simp only [hNat]
-  have hs : Solves τ hτ (tauThirdRows w) := ⟨hseed, (lifts_iff τ hτ _).mp (lifts_tauThird (hτ := hτ) hl)⟩
-  have he := solves_eq_of_brackets_span span hs hw
+    rw [secondThirdRows_apply, hw, atIndex_seed]
+    change (if (3 : ℤ) ∣ (j.val : ℤ) - 3 then (1 : ℂ) else 0) = seed j
+    have hj : (3 : ℤ) ∣ (j.val : ℤ) - 3 ↔ 3 ∣ j.val := by
+      rw [← Int.natCast_dvd_natCast]
+      omega
+    simp only [hj, seed]
+  have he := Lifts.eq_of_first hτ (lifts_tauThird (hτ := hτ) hl) hl (hseed.trans hw.symm)
   intro p
-  have h := atIndex_tauThirdRows w m (p+3*m)
+  have h := atIndex_secondThirdRows w m (p+3*m)
   rwa [he, add_sub_cancel_right] at h
-
-
-/-- Reindex the wall rows under a third of the \(\tau\)-period. -/
-def secondThirdRows (w : Walls) : Walls := fun m j ↦ atIndex (w m) ((j.val : ℤ)-3*m)
-
-theorem secondThirdRows_apply (w : Walls) (m : ℕ) (j : Fin (9*m)) :
-    secondThirdRows w m j = atIndex (w m) ((j.val : ℤ)-3*m) := rfl
 
 /-- Homogeneous order-three gauge for the \(\tau/3\) translation. -/
 def tauThirdGauge (τ : ℂ) (z : ℂ) : ℂ := Complex.exp (κ * (z+τ/6))
@@ -350,14 +340,6 @@ theorem poleNumerator_affineNormalPull_tau_third {τ : ℂ} {hτ : 0 < τ.im} {w
     push_cast
     ring
   rw [he]
-  refine ⟨thirdNumerator_entire hU.1, thirdNumerator_periodic hU.2.1, fun M ss hs ↦ ?_⟩
-  change PowerSeries.jet (ℂ → ℂ) (M+1)
-    (poleStandardStep (d := data τ hτ) (tauThirdRows w) ss a (thirdNumerator τ a U)) = _
-  rw [hs.eq (slopes_tauThird (slopes_spec τ hτ M)), ← thirdNumerator_step w (slopes M) a hU.1]
-  apply PowerSeries.jet_eq_jet_iff.mpr
-  intro j hj
-  funext z
-  rw [coeff_thirdNumerator, coeff_thirdNumerator,
-    PowerSeries.jet_eq_jet_iff.mp (hU.2.2 M (slopes M) (slopes_spec τ hτ M)) j hj]
+  exact poleNumerator_thirdNumerator hU
 
 end DegreeNine

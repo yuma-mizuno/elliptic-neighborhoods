@@ -1,7 +1,6 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.TauThird
-public import FormalNeighborhoods.DegreeNine.Theta.BracketSpan
+public import FormalNeighborhoods.DegreeNine.Wall.TauThird
 public import FormalNeighborhoods.Polar.Flow.Inverse
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.NumberTheory.Real.Irrational
@@ -304,45 +303,27 @@ private theorem lifts_reflect {τ : ℂ} {hτ : 0 < τ.im} {w : Walls} (h : Lift
 
 /-- Inversion on the elliptic curve reflects the order of the slopes and
 replaces each wall flow by its inverse. -/
-theorem even_of_solves_and_lifts {τ : ℂ} {hτ : 0 < τ.im} (span : BracketsSpan τ)
-    {w : Walls} (hw : Solves τ hτ w) (hl : Lifts τ w) (m : ℕ) :
+theorem even_of_lifts {τ : ℂ} (hτ : 0 < τ.im) {w : Walls}
+    (hw : w 1 = seed) (hl : Lifts τ w) (m : ℕ) :
     Function.Even (atIndex (w m)) := by
   have hseed : reflectRows w 1 = seed := by
     funext j
-    simp only [reflectRows, hw.1, atIndex, dite_eq_right (by decide : 9*1 ≠ 0), seed]
-    rw [finEquiv_symm_val]
-    let p : ℤ := -(j.val : ℤ)
-    have hp : (((p : ZMod 9).val : ℕ) : ℤ) = p % 9 := ZMod.val_intCast p
-    change (if 3 ∣ (p : ZMod 9).val then (1 : ℂ) else 0) = (if 3 ∣ j.val then 1 else 0)
-    have hNat : (3 : ℕ) ∣ (p : ZMod 9).val ↔ (3 : ℕ) ∣ j.val := by
-      have hI : (3 : ℤ) ∣ ((p : ZMod 9).val : ℤ) ↔ (3 : ℤ) ∣ (j.val : ℤ) := by
-        rw [hp]
-        change (3 : ℤ) ∣ (-(j.val : ℤ))%9 ↔ (3 : ℤ) ∣ (j.val : ℤ)
-        omega
-      exact_mod_cast hI
-    simp only [hNat]
-  have hs : Solves τ hτ (reflectRows w) := ⟨hseed, (lifts_iff τ hτ _).mp (lifts_reflect (hτ := hτ) hl)⟩
-  have he := solves_eq_of_brackets_span span hs hw
+    rw [reflectRows, hw, atIndex_seed]
+    have hj : (3 : ℤ) ∣ -(j.val : ℤ) ↔ (3 : ℕ) ∣ j.val := by
+      rw [← Int.natCast_dvd_natCast]
+      omega
+    simp only [seed, hj]
+  have he := Lifts.eq_of_first hτ (lifts_reflect (hτ := hτ) hl) hl (hseed.trans hw.symm)
   intro j
   simpa only [he] using (atIndex_reflectRows w m j).symm
 
-/-- The degree-nine reduction follows from the lift condition of the
-reconstructed walls and the spanning property of the obstruction tests. -/
-theorem reduction_of_walls_lifts (τ : ℂ) (hτ : 0 < τ.im) (span : BracketsSpan τ)
-    (hw : Solves τ hτ (walls τ)) (hl : Lifts τ (walls τ)) (m : ℕ) (p : ℤ) :
+/-- The two translations by three-torsion points and reflection give the reduction of
+the lifted walls to an even vector of shorter period. -/
+theorem reduction_of_walls_lifts (τ : ℂ) (hτ : 0 < τ.im)
+    (hw : walls τ 1 = seed) (hl : Lifts τ (walls τ)) (m : ℕ) (p : ℤ) :
     atIndex (walls τ m) p = (if 3 ∣ p then atIndex (g τ m) (p/3) else 0) ∧
       atIndex (g τ m) (-p) = atIndex (g τ m) p :=
-  reduction_of_full_symmetries τ m (support_of_solves_and_lifts span hw hl m)
-    (period_of_solves_and_lifts span hw hl m) (even_of_solves_and_lifts span hw hl m) p
-
-/-- The plane cubic model forces the support, translation and reflection symmetries of the
-degree-nine walls. -/
-theorem reduction_of_plane_cubic (τ : ℂ) (hτ : 0 < τ.im) (cubic : PlaneCubic τ hτ)
-    (m : ℕ) (p : ℤ) :
-    atIndex (walls τ m) p = (if 3 ∣ p then atIndex (g τ m) (p/3) else 0) ∧
-      atIndex (g τ m) (-p) = atIndex (g τ m) p := by
-  have h := reconstruction_of_brackets_span_lifts_iff_plane_cubic (bracketsSpan τ hτ)
-    (lifts_iff τ hτ) cubic
-  exact reduction_of_walls_lifts τ hτ (bracketsSpan τ hτ) h.1 h.2.1 m p
+  reduction_of_full_symmetries τ m (support_of_lifts hτ hw hl m)
+    (period_of_lifts hτ hw hl m) (even_of_lifts hτ hw hl m) p
 
 end DegreeNine

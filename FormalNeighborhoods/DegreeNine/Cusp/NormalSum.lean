@@ -2,6 +2,7 @@ module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Reconstruction
 public import TauCeti.Analysis.Complex.Taylor.Basic
+import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 
 /-!

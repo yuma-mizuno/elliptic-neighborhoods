@@ -1,8 +1,11 @@
 module
 
-import FormalNeighborhoods.Analysis.QParam
 public import FormalNeighborhoods.DegreeNine.Modular.Marking
+public import FormalNeighborhoods.DegreeNine.Consequences
+public import FormalNeighborhoods.Naturality.Criterion
 import TauCeti.Analysis.Complex.Sqrt
+import TauCeti.Analysis.Complex.Periodic.Basic
+import FormalNeighborhoods.Analysis.QParam
 
 /-! # The real and inverted modular laws for the full wall completion -/
 @[expose] public section
@@ -21,14 +24,6 @@ def fullDiagonal (τ : ℂ) (hτ : 0 < τ.im) : Walls :=
 theorem sigma_nine_eq_theta (τ : ℂ) (hτ : 0 < τ.im) (m : ℕ) (i : Fin (9*m)) :
     sigma (data τ hτ) m i = theta τ hτ i := by
   simp [sigma, theta, gaussian, Function.Periodic.qParam, kappa, mul_assoc, mul_div_assoc]
-
-private theorem ext_sigma {d : Data} {m : ℕ} (hm : 0 < m) (A B : Module.Dual ℂ (ThetaPiece d m))
-    (h : ∀ i, A (sigma d m i) = B (sigma d m i)) : A = B := by
-  apply LinearMap.ext
-  intro f
-  obtain ⟨x, rfl⟩ := (normalizedBasis d m hm).surjective f
-  rw [normalizedBasis_apply, map_sum, map_sum]
-  simp only [map_smul, h]
 
 private theorem translate_basis (τ : ℂ) (hτ : 0 < τ.im) (R : ThetaPullback (translateMarking τ hτ))
     (m : ℕ) (i : Fin (9*m)) :
@@ -84,7 +79,8 @@ theorem full_diagonal_translate (τ : ℂ) (hτ : 0 < τ.im) (m : ℕ) (hm : 0 <
       rw [(reconstruction τ hτ).1.1, (reconstruction (τ+1) (translate_im_pos hτ)).1.1]
       exact seed_full_translate)
   exact (compatible_translate_iff τ hτ R m hm _ _).1
-    (completion_compatible_of_first hτ (translate_im_pos hτ) _ R hc m hm) i
+    (R.completion_compatible_of_first (by change 5 ≤ 9; decide) (walls_lift_all τ hτ)
+      (walls_lift_all (τ+1) (translate_im_pos hτ)) hc m hm) i
 
 private theorem invert_symbol (τ : ℂ) (hτ : 0 < τ.im) (m : ℕ) (hm : 0 < m) :
     τ⁻¹ ^ 2 * (-(J τ)^3)^m * J τ = (-1 : ℂ)^(m+1) * J τ^(3*(m-1)) := by
@@ -150,66 +146,22 @@ theorem compatible_invert_iff (τ : ℂ) (hτ : 0 < τ.im) (R : ThetaPullback (i
     intro i
     rw [wallValue_sigma, h, he]
 
-
-/-- The `i`th power of the negative-phase primitive cubic root of unity. -/
-def thirdRoot (i : ℕ) : ℂ := e (-(i : ℂ)/3)
-
-private theorem thirdRoot_pow (i r : ℕ) : thirdRoot i ^ r = e (-(i : ℂ)*r/3) := by
-  rw [thirdRoot, Function.Periodic.qParam, Function.Periodic.qParam, ← Complex.exp_natCast_mul]
-  congr 1
-  ring
-
-private theorem thirdRoot_one_iff (i : ℕ) : thirdRoot i = 1 ↔ 3 ∣ i := by
-  constructor
-  · intro h
-    have he : Complex.exp (-κ * (i : ℂ)/3) = Complex.exp 0 := by
-      convert h using 1
-      · rw [thirdRoot, Function.Periodic.qParam]
-        congr 1
-        norm_num [κ, Complex.ofReal_one]
-        ring
-      · simp
-    rw [Complex.exp_eq_exp_iff_exists_int] at he
-    obtain ⟨n, hn⟩ := he
-    have hk : κ ≠ 0 := by
-      unfold κ
-      exact mul_ne_zero (mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)) Complex.I_ne_zero
-    have hh : (i : ℂ) = ((3 * (-n) : ℤ) : ℂ) := by
-      apply mul_left_cancel₀ hk
-      change -κ * (i : ℂ)/3 = 0+(n : ℂ)*κ at hn
-      push_cast
-      linear_combination -3*hn
-    have hI : (3 : ℤ) ∣ (i : ℤ) := ⟨-n, by exact_mod_cast hh⟩
-    exact_mod_cast hI
-  · rintro ⟨n,rfl⟩
-    have h : -(↑(3*n) : ℂ)/3 = (-(n : ℤ) : ℤ) := by push_cast; ring
-    rw [thirdRoot, h, Function.Periodic.qParam_one_intCast]
-
-theorem thirdRoot_sum (i : ℕ) :
-    1 + thirdRoot i + thirdRoot i ^ 2 = if 3 ∣ i then 3 else 0 := by
-  have hc : thirdRoot i^3 = 1 := by
-    rw [thirdRoot_pow]
-    norm_num only [Nat.cast_ofNat]
-    rw [show -(i : ℂ)*3/3 = (-(i : ℤ) : ℤ) by push_cast; ring, Function.Periodic.qParam_one_intCast]
-  by_cases hi : 3 ∣ i
-  · rw [ite_eq_left hi, (thirdRoot_one_iff i).2 hi]
-    norm_num
-  · rw [ite_eq_right hi]
-    apply mul_left_cancel₀ (sub_ne_zero.mpr ((thirdRoot_one_iff i).not.mpr hi))
-    linear_combination hc
-
 private theorem seed_full_fourier (i : Fin (9*1)) :
     seed i = ((Real.sqrt (9 : ℕ) : ℂ))⁻¹ *
       ∑ j : Fin (9*1), e (-(i.val : ℂ)*j.val/(9*1)) * seed j := by
   have hsum : (∑ j : Fin (9*1), e (-(i.val : ℂ)*j.val/(9*1)) * seed j) =
-      1 + thirdRoot i.val + thirdRoot i.val^2 := by
-    rw [thirdRoot_pow]
-    simp [Fin.sum_univ_succ, seed, thirdRoot]
+      if 3 ∣ i.val then (3 : ℂ) else 0 := by
+    have h := TauCeti.Periodic.sum_qParam_natCast_zpow (p := 3) (-(i.val : ℤ))
+    have hi : ((3 : ℕ) : ℤ) ∣ -(i.val : ℤ) ↔ 3 ∣ i.val := by
+      rw [dvd_neg, Int.natCast_dvd_natCast]
+    simp only [hi, TauCeti.Periodic.qParam_zpow] at h
+    norm_num only [Nat.cast_ofNat] at h
+    rw [← h]
+    simp [Fin.sum_univ_succ, seed, Finset.sum_range_succ, Function.Periodic.qParam]
     ring_nf
-    simp [Function.Periodic.qParam]
   have hr : Real.sqrt (9 : ℝ) = 3 := by
     rw [show (9:ℝ) = 3^2 by norm_num, Real.sqrt_sq (by norm_num)]
-  rw [hsum, thirdRoot_sum]
+  rw [hsum]
   change seed i = ((Real.sqrt (9 : ℝ) : ℂ))⁻¹ * _
   rw [hr]
   by_cases h : 3 ∣ i.val <;> simp [seed, h]
@@ -230,6 +182,7 @@ theorem full_diagonal_invert (τ : ℂ) (hτ : 0 < τ.im) (m : ℕ) (hm : 0 < m)
         Nat.cast_one]
       simpa only [Nat.cast_ofNat, mul_one] using seed_full_fourier i)
   exact (compatible_invert_iff τ hτ R m hm _ _).1
-    (completion_compatible_of_first hτ (TauCeti.im_neg_one_div_pos hτ) _ R hc m hm) i
+    (R.completion_compatible_of_first (by change 5 ≤ 9; decide) (walls_lift_all τ hτ)
+      (walls_lift_all (-1/τ) (TauCeti.im_neg_one_div_pos hτ)) hc m hm) i
 
 end DegreeNine

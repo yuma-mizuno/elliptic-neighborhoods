@@ -3,7 +3,7 @@ module
 public import FormalNeighborhoods.DegreeNine.Plane.First.Class
 public import FormalNeighborhoods.DegreeNine.Plane.First.Wall
 public import FormalNeighborhoods.DegreeNine.Plane.Symmetry
-public import FormalNeighborhoods.DegreeNine.TauThird
+public import FormalNeighborhoods.DegreeNine.Wall.TauThird
 
 /-! # The two symmetries of the first wall of the cubic -/
 public section

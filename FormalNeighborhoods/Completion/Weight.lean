@@ -9,10 +9,26 @@ noncomputable section
 
 namespace FormalNeighborhoods
 
-variable {d : Data}
+variable {d : Data} {ι : ℕ → Type*}
+
+/-- Scale each row by the scalar raised to the index of the row. -/
+def Walls.scaleRows (c : ℂ) (h : (m : ℕ) → ι m → ℂ) : (m : ℕ) → ι m → ℂ :=
+  fun m j ↦ c ^ m * h m j
+
+@[simp] theorem Walls.scaleRows_apply (c : ℂ) (h : (m : ℕ) → ι m → ℂ) (m : ℕ) (j : ι m) :
+    Walls.scaleRows c h m j = c ^ m * h m j := rfl
+
+theorem Walls.scaleRows_scaleRows (a b : ℂ) (h : (m : ℕ) → ι m → ℂ) :
+    Walls.scaleRows a (Walls.scaleRows b h) = Walls.scaleRows (a*b) h := by
+  funext m j
+  simp only [Walls.scaleRows_apply, mul_pow, mul_assoc]
+
+@[simp] theorem Walls.scaleRows_one (h : (m : ℕ) → ι m → ℂ) : Walls.scaleRows 1 h = h := by
+  funext m j
+  simp
 
 /-- Scale each wall row by the scalar raised to its transverse degree. -/
-def Walls.scale (c : ℂ) (h : Walls d) : Walls d := fun m j ↦ c ^ m * h m j
+def Walls.scale (c : ℂ) (h : Walls d) : Walls d := Walls.scaleRows c h
 
 /-- The infinitesimal weighted scaling operator, multiplying a row by its transverse degree. -/
 def Walls.weight (h : Walls d) : Walls d := fun m j ↦ (m : ℂ) * h m j
@@ -21,7 +37,7 @@ theorem anomaly_scale (c u : ℂ) (h : Walls d) (m : ℕ) (k : Fin (d.n * m)) :
     anomaly d u (Walls.scale c h) m k = c ^ m * anomaly d u h m k := by
   unfold anomaly
   split
-  · dsimp only [Walls.scale]
+  · simp only [Walls.scale, Walls.scaleRows_apply]
     rw [mul_left_comm (c ^ m)]
     congr 1
     rw [Finset.mul_sum]

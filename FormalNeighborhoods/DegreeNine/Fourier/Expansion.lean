@@ -1,8 +1,9 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Holomorphic.Basic
-public import FormalNeighborhoods.DegreeNine.Modular.Translation
+public import FormalNeighborhoods.DegreeNine.Fourier.Defs
 public import FormalNeighborhoods.ModularForms.LaurentExpansion
+import FormalNeighborhoods.DegreeNine.Completion.Basic
 
 /-!
 # Convergence of untwisted Fourier expansions

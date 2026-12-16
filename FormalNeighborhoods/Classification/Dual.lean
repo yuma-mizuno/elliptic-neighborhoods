@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Naturality.Mean.Wall
+public import FormalNeighborhoods.Formal.Wall.Value
 
 /-! Wall coefficients as a family of theta functionals. -/
 
@@ -17,23 +17,14 @@ theorem wallValue_bijective (d : Data) :
     funext m i
     have hm : 0 < m := Nat.pos_of_mul_pos_left (Nat.zero_lt_of_lt i.isLt)
     have e : wallValue h m = wallValue k m := congrFun he ⟨m, hm⟩
-    simpa only [wallValue_sigma] using LinearMap.congr_fun e (sigma d m i)
+    exact congrFun (wallValue_row_injective e) i
   · intro F
     let h : Walls d := fun m i ↦
       F ⟨m, Nat.pos_of_mul_pos_left (Nat.zero_lt_of_lt i.isLt)⟩ (sigma d m i)
     refine ⟨h, ?_⟩
     funext m
-    apply LinearMap.ext
-    intro g
-    let B := normalizedBasis d m.val m.property
-    have hg : g = ∑ i, B.symm g i • sigma d m.val i :=
-      (B.apply_symm_apply g).symm.trans (normalizedBasis_apply d m.val m.property _)
-    have hi (i : Fin (d.n * m.val)) : wallValue h m.val (sigma d m.val i) =
-        F m (sigma d m.val i) := by
-      rw [wallValue_sigma]
-      cases m
-      rfl
-    rw [hg]
-    simp only [map_sum, map_smul, hi]
+    apply ext_sigma m.property
+    intro i
+    exact (wallValue_sigma h i).trans (by cases m; rfl)
 
 end FormalNeighborhoods

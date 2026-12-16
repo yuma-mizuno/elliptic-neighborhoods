@@ -1,7 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Analytic.Polars
-public import FormalNeighborhoods.DegreeNine.Theta.BracketSpan
+public import FormalNeighborhoods.DegreeNine.Reconstruction
 import Mathlib.Order.Filter.Finite
 import Mathlib.RingTheory.Finiteness.Defs
 
@@ -20,23 +20,23 @@ namespace DegreeNine
 open FormalNeighborhoods PowerSeries Filter Matrix
 open scoped Topology
 
-private theorem finite_bracket_tests {τ : ℂ} (hτ : 0 < τ.im) (m : ℕ) (hm : 2 ≤ m)
-    (span : BracketsSpan τ) :
+private theorem finite_bracket_tests {τ : ℂ} (hτ : 0 < τ.im) (m : ℕ) (hm : 2 ≤ m) :
     ∃ (N : ℕ) (B : Fin N → Sections τ m),
-      (∀ j, B j ∈ bracketSet τ m) ∧ Submodule.span ℂ (Set.range B) = ⊤ := by
+      (∀ j, ∃ (a b : ℕ) (f : Sections τ a) (g : Sections τ b),
+        0 < a ∧ 0 < b ∧ a+b = m ∧ (B j).val = bracket a b f.val g.val) ∧
+      Submodule.span ℂ (Set.range B) = ⊤ := by
   let : Module.Finite ℂ (Sections τ m) :=
     Module.Finite.of_basis (TauCeti.thetaSectionsBasis (by omega : 0 < 9*m) hτ 0 0)
-  have hg : (Submodule.span ℂ (bracketSet τ m)).FG := by
-    rw [span m hm]
-    exact Module.Finite.fg_top
-  obtain ⟨s, hsub, hs⟩ := (Submodule.fg_span_iff_fg_span_finset_subset (bracketSet τ m)).mp hg
+  have hs₀ := brackets_span τ hτ m hm
+  obtain ⟨s, hsub, hs⟩ := (Submodule.fg_span_iff_fg_span_finset_subset _).mp
+    (hs₀.symm ▸ (Module.Finite.fg_top : (⊤ : Submodule ℂ (Sections τ m)).FG))
   let e := Fintype.equivFin {u // u ∈ s}
   let B (i : Fin (Fintype.card {u // u ∈ s})) := (e.symm i).val
   have hB : Set.range B = ↑s := by
     ext u
     exact ⟨fun ⟨j, hj⟩ ↦ hj ▸ (e.symm j).property,
       fun h ↦ ⟨e ⟨u,h⟩, congrArg Subtype.val (e.symm_apply_apply ⟨u,h⟩)⟩⟩
-  exact ⟨_, B, fun j ↦ hsub (hB ▸ Set.mem_range_self j), hB ▸ (hs.symm.trans (span m hm))⟩
+  exact ⟨_, B, fun j ↦ hsub (hB ▸ Set.mem_range_self j), hB ▸ (hs.symm.trans hs₀)⟩
 
 private def thetaArray {τ : ℂ} (hτ : 0 < τ.im) {a : ℕ} (ha : 0 < a) (f : Sections τ a)
     (t z : ℂ) : ℂ :=
@@ -118,7 +118,6 @@ private theorem lower_analytic_neighborhood {τ : ℂ} (hτ : 0 < τ.im) (m : �
     exact analyticAt_const
 
 private theorem local_obstruction_systems
-    (span : ∀ t : ℂ, 0 < t.im → BracketsSpan t)
     (solves : ∀ t : ℂ, ∀ ht : 0 < t.im, Solves t ht (walls t))
     (m : ℕ) (hm : 2 ≤ m) (τ : ℂ) (hτ : 0 < τ.im)
     (hLower : ∀ j < m, ∀ k : Fin (9*j), AnalyticAt ℂ (fun t ↦ walls t j k) τ) :
@@ -126,7 +125,7 @@ private theorem local_obstruction_systems
       (∀ i j, AnalyticAt ℂ (fun t ↦ A t i j) τ) ∧ (∀ i, AnalyticAt ℂ (fun t ↦ r t i) τ) ∧
       Function.Injective (A τ).mulVec ∧ (∀ᶠ t in 𝓝 τ, A t *ᵥ walls t m = r t) := by
   classical
-  obtain ⟨N, B, hB, hspan⟩ := finite_bracket_tests hτ m hm (span τ hτ)
+  obtain ⟨N, B, hB, hspan⟩ := finite_bracket_tests hτ m hm
   choose a b f g ha hb hmAB hBval using hB
   obtain ⟨O, hO, hτO, hUpper, hWalls⟩ := lower_analytic_neighborhood hτ m hLower
   let w (t : ℂ) := below (walls t) m
@@ -168,19 +167,9 @@ private theorem local_obstruction_systems
       change (∑ j, A τ i j * v j) = _
       simp only [A, hbase]
     apply value_injective τ hτ m
-    have hz : value τ hτ m x - value τ hτ m y = 0 := by
-      apply LinearMap.ext
-      intro u
-      have hu : u ∈ Submodule.span ℂ (Set.range B) := hspan ▸ Submodule.mem_top
-      rw [LinearMap.zero_apply]
-      refine Submodule.span_induction (fun v ⟨i, hi⟩ ↦ ?_) (by simp) ?_ ?_ hu
-      · subst v
-        rw [LinearMap.sub_apply, ← hAeval x i, ← hAeval y i, he, sub_self]
-      · intro u v _ _ hu hv
-        rw [map_add, hu, hv, add_zero]
-      · intro c v _ hv
-        simp [hv]
-    exact sub_eq_zero.mp hz
+    apply LinearMap.ext_on hspan
+    rintro _ ⟨i, rfl⟩
+    rw [← hAeval x i, ← hAeval y i, he]
   · filter_upwards [hO.mem_nhds hτO] with t ht
     funext i
     have hs := (solves t (hUpper t ht)).2 m hm
@@ -190,21 +179,13 @@ private theorem local_obstruction_systems
     rw [value_apply_fourier, hB'] at hEq
     exact hEq
 
-/-- Holomorphic dependence of degree-nine wall coordinates follows from the
-bracket-span theorem and pointwise construction by a plane cubic. -/
-theorem holomorphic_of_brackets_span_plane_cubic
-    (span : ∀ t : ℂ, 0 < t.im → BracketsSpan t)
-    (cubic : ∀ t : ℂ, ∀ ht : 0 < t.im, PlaneCubic t ht) (m : ℕ) (k : Fin m) :
-    DifferentiableOn ℂ (fun τ ↦ g τ m k) UpperHalfPlane.upperHalfPlaneSet :=
-  holomorphic_of_local_systems
-    (local_obstruction_systems span (fun t ht ↦
-      (reconstruction_of_brackets_span_lifts_iff_plane_cubic (span t ht)
-        (lifts_iff t ht) (cubic t ht)).1)) m k
-
-theorem holomorphic_of_plane_cubic
-    (cubic : ∀ t : ℂ, ∀ ht : 0 < t.im, PlaneCubic t ht) (m : ℕ) (k : Fin m) :
+/-- Pointwise reconstruction suffices for holomorphic dependence, since finite systems
+of bracket tests remain nonsingular in a neighborhood of each period. -/
+theorem holomorphic_of_solves
+    (solves : ∀ t : ℂ, ∀ ht : 0 < t.im, Solves t ht (walls t)) (m : ℕ) (k : Fin m) :
     AnalyticOnNhd ℂ (fun τ ↦ g τ m k) UpperHalfPlane.upperHalfPlaneSet :=
-  (holomorphic_of_brackets_span_plane_cubic (fun t ht ↦ brackets_span t ht) cubic m k).analyticOnNhd
-    UpperHalfPlane.isOpen_upperHalfPlaneSet
+  (holomorphic_of_local_systems
+    (local_obstruction_systems solves) m k).analyticOnNhd
+      UpperHalfPlane.isOpen_upperHalfPlaneSet
 
 end DegreeNine

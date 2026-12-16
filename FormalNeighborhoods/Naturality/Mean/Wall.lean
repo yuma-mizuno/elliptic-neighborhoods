@@ -17,16 +17,6 @@ variable {d d' : Data} {h : Walls d} {h' : Walls d'} {μ ν : ℝ} {m : ℕ}
 open TauCeti
 variable {A : Marking d d'} (R : ThetaPullback A)
 
-theorem wallValue_sigma (c : Walls d) (i : Fin (d.n*m)) :
-    wallValue c m (sigma d m i) = c m i := by
-  classical
-  rw [sigma,map_smul,wallValue,LinearMap.sum_apply,Finset.sum_eq_single i]
-  · simp [Module.Basis.coord_apply]
-    rw [mul_div_cancel₀ _ (Complex.exp_ne_zero _)]
-  · intro j _ hj
-    simp [Module.Basis.coord_apply,hj]
-  · simp
-
 theorem wallPotential_test (c : Walls d) (m : ℕ) {f : ℂ → ℂ} (hf : Continuous f) :
     -kappa * torusMean d (coeff m (thetaPotential c) * f) =
       ∑ j : Fin (d.n*m), c m j * thetaPairing d m f j := by

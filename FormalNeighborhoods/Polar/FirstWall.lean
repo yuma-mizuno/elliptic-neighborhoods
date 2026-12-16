@@ -149,7 +149,9 @@ theorem IsPoleNumerator.trunc_polar {a : ℕ} {F : Series} (hF : IsPoleNumerator
     rw [poleStandardStep_input_agree h ss a (a + 1) hLow j hj,
       PowerSeries.jet_eq_jet_iff.mp (hF.2.2 a ss hs) j hj, hLow j hj]
 
-private theorem polarPair_zero_of_liftsThrough {a b : ℕ} {F H : Series} {ss : List ℚ}
+/-- Lifting all leading sections through height `a` makes every polar class at that
+height orthogonal to the polar classes of any other height. -/
+theorem polarPair_zero_of_liftsThrough {a b : ℕ} {F H : Series} {ss : List ℚ}
     (hs : IsSlopeList d μ (a + b) ss) (hL : LiftsThrough h μ a)
     (hF : IsPolarClass h μ a F) (hH : IsPolarClass h μ b H) :
     polarPair h a b ss F H = 0 := by

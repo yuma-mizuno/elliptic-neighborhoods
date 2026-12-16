@@ -51,4 +51,8 @@ structure PlaneModel (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) where
     (MvPolynomial.homogeneousSubmodule (Fin 3) ℂ (3*m) : Set PlanePolynomial)
     {U | Numerator τ w m U}
 
+/-- A plane model with normalized first wall and lifts of all leading sections. -/
+def PlaneCubic (τ : ℂ) (hτ : 0 < τ.im) : Prop :=
+  ∃ w : Walls, w 1 = seed ∧ Nonempty (PlaneModel τ hτ w) ∧ Lifts τ w
+
 end DegreeNine

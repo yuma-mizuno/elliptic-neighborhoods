@@ -1,6 +1,8 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Completion.FullTransfer
+public import FormalNeighborhoods.DegreeNine.Fourier.Defs
+import FormalNeighborhoods.Analysis.QParam
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 /-! # The two-variable modular laws of the reduced completion -/
@@ -135,6 +137,34 @@ theorem completed_translate (τ u : ℂ) (hτ : 0 < τ.im) (hu : u.im < 0) (m : 
     exact analyticAt_const.mul (completed_spec.analytic m k p hp)
   · intro t ht
     simpa [f, g, diagonal] using congrFun (diagonal_translate t ht m) k
+
+/-- The holomorphic row inherits the translation matrix by taking the lower-half-plane limit. -/
+theorem g_translate (τ : ℂ) (hτ : 0 < τ.im) (m : ℕ) : g (τ+1) m = T (g τ m) := by
+  funext k
+  have := FormalNeighborhoods.im_atBot_neBot
+  have hShift : Tendsto (fun u : ℂ ↦ u + 1) (comap Complex.im atBot) (comap Complex.im atBot) := by
+    apply tendsto_comap_iff.mpr
+    simpa [Function.comp_def] using (tendsto_comap : Tendsto Complex.im (comap Complex.im atBot) atBot)
+  have hL := (completed_spec.pointwise_limit (translate_im_pos hτ) m k).comp hShift
+  have hR := (completed_spec.pointwise_limit hτ m k).const_mul (e (phase m k.val : ℂ))
+  have he : (fun u ↦ completed (τ+1) (u+1) m k) =ᶠ[comap Complex.im atBot]
+      fun u ↦ e (phase m k.val : ℂ) * completed τ u m k := by
+    filter_upwards [tendsto_comap.eventually (eventually_lt_atBot (0 : ℝ))] with u hu
+    exact congrFun (completed_translate τ u hτ hu m) k
+  exact tendsto_nhds_unique (hL.congr' he) hR
+
+/-- Removing the diagonal phase gives period one in the lattice parameter. -/
+theorem periodic_untwist (m : ℕ) (k : Fin m) :
+    Function.Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1 := by
+  apply UpperHalfPlane.periodic_comp_ofComplex (h := 1)
+  intro τ
+  simp only [untwist, UpperHalfPlane.coe_vadd, Complex.ofReal_one, add_comm 1 (τ : ℂ)]
+  rw [g_translate τ τ.im_pos m]
+  simp only [T, mul_add, mul_one, Function.Periodic.qParam_one_add, mul_assoc]
+  have he : e (-(phase m k.val : ℂ)) * e (phase m k.val : ℂ) = 1 := by
+    rw [← Function.Periodic.qParam_one_add, neg_add_cancel]
+    simp [Function.Periodic.qParam]
+  rw [← mul_assoc (e (-(phase m k.val : ℂ))), he, one_mul]
 
 /-- Simultaneous inversion of the two arguments acts on the reduced completion by the inversion
 matrix and its weight factor. -/
