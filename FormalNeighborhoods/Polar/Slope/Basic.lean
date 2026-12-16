@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Formal.Wall.Defs
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Int.Interval
 

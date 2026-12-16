@@ -2,6 +2,7 @@ module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Matrix.Basic
 public import FormalNeighborhoods.DegreeNine.Cusp.ReducedResidual
+public import FormalNeighborhoods.DegreeNine.Cusp.TestBounds
 
 /-!
 # Certification of a finite wall table by residuals

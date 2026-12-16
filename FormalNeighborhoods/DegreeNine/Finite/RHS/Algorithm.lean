@@ -1,7 +1,8 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Polar.Algorithm
-public import FormalNeighborhoods.DegreeNine.Finite.Step
+public import FormalNeighborhoods.DegreeNine.Finite.Step.Algorithm
+public import FormalNeighborhoods.DegreeNine.Cusp.Parameters
 
 /-!
 # Finite normalized obstruction for a selected bracket row

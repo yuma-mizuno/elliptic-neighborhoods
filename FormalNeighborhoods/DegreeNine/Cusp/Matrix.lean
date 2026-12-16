@@ -1,7 +1,9 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Cusp.NormalSum
-public import FormalNeighborhoods.DegreeNine.Coefficient.Bounds
+public import FormalNeighborhoods.Algebra.ZMod
+public import FormalNeighborhoods.Analysis.LaurentSystem
+public import FormalNeighborhoods.DegreeNine.Cusp.Parameters
+import FormalNeighborhoods.Analysis.NormalTaylorSum
 
 /-!
 # The normalized cusp matrix
@@ -15,13 +17,10 @@ and admits both an analytic realization and a power series over the rationals.
 noncomputable section
 namespace DegreeNine
 
+open FormalNeighborhoods (rationalLaurent)
+
 open PowerSeries Filter Function
 open scoped Topology
-
-/-- The row labelled (p) pairs modes (r) and (p-r), with
-(r=lfloor p/m
-floor+1). -/
-def cuspRowDifference (m p : ℕ) : ℕ := m - p % m
 
 theorem cuspRowDifference_pos {m : ℕ} (hm : 0 < m) (p : ℕ) :
     0 < cuspRowDifference m p :=
@@ -73,7 +72,7 @@ private theorem cuspRowColumn_zero {m : ℕ} [NeZero (9*m)] (p : Fin (9*m)) :
   unfold cuspRowColumn
   simp only [Int.cast_zero, mul_zero, add_zero]
   apply Fin.ext
-  rw [finEquiv_symm_val, ZMod.val_natCast, Nat.mod_eq_of_lt p.isLt]
+  rw [ZMod.finEquiv_symm_val, ZMod.val_natCast, Nat.mod_eq_of_lt p.isLt]
 
 /-- The normalized bracket weight of one shift, with value zero in columns outside its residue
 class. -/
@@ -166,7 +165,8 @@ theorem cuspMatrix_analyticAt {m : ℕ} [NeZero (9*m)] (hm : 2 ≤ m)
     rw [summable_int_iff_summable_nat_and_neg]
     simpa using summable_geometric_of_lt_one (show 0 ≤ (1/2 : ℝ) by norm_num) (by norm_num)
   have hu : Summable u := hu₀.mul_left _
-  refine rational_taylorSeries_monomials (S := S) Metric.isOpen_ball (Metric.mem_ball_self (by norm_num))
+  refine FormalNeighborhoods.rational_taylorSeries_monomials
+    (S := S) Metric.isOpen_ball (Metric.mem_ball_self (by norm_num))
     (cuspRowExponent m p.val ramification) (cuspRowWeight p j) hu ?_ (fun n ↦ Finset.Icc (-n : ℤ) n) ?_
   · intro h z hz
     have hZ : ‖z‖ ≤ 1/4 := (by simpa only [S, Metric.mem_ball, dist_zero_right] using hz :

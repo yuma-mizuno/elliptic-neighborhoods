@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Formal.Euler
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 public import TauCeti.RingTheory.PowerSeries.Substitution
 public import Mathlib.RingTheory.PowerSeries.Exp

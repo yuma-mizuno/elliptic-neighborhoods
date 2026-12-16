@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Analytic.Rees.Defs
 public import FormalNeighborhoods.Analytic.Equation.Jets
 public import FormalNeighborhoods.Formal.Family.Algebra
 public import FormalNeighborhoods.Formal.PeriodicEvaluation

@@ -2,6 +2,7 @@ module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Polar.Basic
 public import FormalNeighborhoods.DegreeNine.Finite.RHS.Algorithm
+public import FormalNeighborhoods.DegreeNine.Finite.Step.Basic
 public import FormalNeighborhoods.DegreeNine.Finite.Induction
 
 /-!
@@ -91,7 +92,7 @@ theorem normalizedRHS_correct (W : ℕ → ℤ → Poly)
     let k := (ZMod.finEquiv (9*j)).symm (q : ZMod (9*j))
     have hk : (k.val : ℤ) = q % (9*(j : ℤ)) := by
       change (((ZMod.finEquiv (9*j)).symm (q : ZMod (9*j))).val : ℤ) = _
-      rw [finEquiv_symm_val,ZMod.val_intCast]
+      rw [ZMod.finEquiv_symm_val,ZMod.val_intCast]
       push_cast
       rfl
     rw [hPeriodic j hj₀ q,← hk,hData.lowerInt j hj hn q]

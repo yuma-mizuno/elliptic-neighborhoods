@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Formal.Flow.Defs
 
 /-! The contribution of the highest wall coefficient to the transverse constant term. -/
 

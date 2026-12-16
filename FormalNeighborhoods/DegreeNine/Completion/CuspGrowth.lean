@@ -1,6 +1,5 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Modular.Completion
 public import FormalNeighborhoods.DegreeNine.Cusp.Growth
 import TauCeti.Analysis.Complex.Sqrt
 

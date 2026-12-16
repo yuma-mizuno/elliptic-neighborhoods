@@ -77,6 +77,17 @@ theorem thetaOne_eventually_ne_zero (τ : ℍ) (z : ℂ) :
     simp [thetaOne_order_of_zero τ z hz]
   · exact ((thetaOne_analytic τ z).continuousAt.eventually_ne hz).filter_mono nhdsWithin_le_nhds
 
+/-- Equality of entire functions can be checked away from the zero set of `thetaOne`. -/
+theorem evaluate_eq_off (τ : UpperHalfPlane) {f g : ℂ → ℂ}
+    (hf : Differentiable ℂ f) (hg : Differentiable ℂ g)
+    (he : ∀ z, thetaOne τ z ≠ 0 → f z = g z) : f = g := by
+  obtain ⟨w, hw⟩ := (thetaOne_eventually_ne_zero τ (pole τ)).exists
+  have heq : f =ᶠ[𝓝 w] g := by
+    filter_upwards [(thetaOne_analytic τ w).continuousAt.eventually_ne hw] with z hz
+    exact he z hz
+  have hfa : AnalyticOnNhd ℂ f Set.univ := fun z _ ↦ hf.analyticAt z
+  exact hfa.eq_of_eventuallyEq (fun z _ ↦ hg.analyticAt z) heq
+
 theorem X_meromorphic (τ : ℍ) : Meromorphic (X τ) := by
   intro z
   exact MeromorphicAt.comp_analyticAt (g := fun w ↦ w - pole τ)

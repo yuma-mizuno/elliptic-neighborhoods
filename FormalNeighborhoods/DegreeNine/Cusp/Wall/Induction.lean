@@ -57,9 +57,6 @@ private theorem rationalCusp_normalized_of_obstruction {W m L : ℕ}
   rw [normalizedCuspObstruction, cuspRowScale_invQParam hW hm hWL p.val hq]
   rfl
 
-/-- The integer exponent of the leading Gaussian in the ramified cusp coordinate. -/
-def cuspRowScaleExponent (L m p : ℕ) : ℤ := (L : ℤ)*(cuspRowDifference m p : ℤ)^2
-
 theorem series_normalized_obstruction {W m L : ℕ}
     (hW : 0 < W) (hm : 2 ≤ m) (hWL : W = 18*m*(m-1)*L)
     {w : ℂ → Walls} {U V : ℂ → Series} (p : Fin (9*m))

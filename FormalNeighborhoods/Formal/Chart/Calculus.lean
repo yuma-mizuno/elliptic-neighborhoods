@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Formal.Chart.Defs
 public import FormalNeighborhoods.Formal.LogForm
 public import FormalNeighborhoods.Polar.Entire
 

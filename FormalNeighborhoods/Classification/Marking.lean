@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Cylinder.Defs
 
 /-! # Markings on the boundary and its first thickening -/
 

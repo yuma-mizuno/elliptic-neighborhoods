@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Formal.Euler
 public import Mathlib.RingTheory.PowerSeries.Order
 
 /-! Finite-order congruences and assembly of a compatible tower of power series. -/

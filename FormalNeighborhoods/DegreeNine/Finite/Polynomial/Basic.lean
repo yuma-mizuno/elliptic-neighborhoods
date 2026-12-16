@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Cusp.JetPrecision
+public import FormalNeighborhoods.DegreeNine.Cusp.Series.Defs
 
 /-!
 Finite Laurent polynomials used in coefficient certificates. The denominator

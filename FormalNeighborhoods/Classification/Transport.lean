@@ -3,7 +3,6 @@ module
 public import FormalNeighborhoods.Classification.Cancel
 public import FormalNeighborhoods.Classification.Lift
 public import FormalNeighborhoods.Classification.Marking
-public import FormalNeighborhoods.Analytic.MarkedIso
 
 /-! # The action of an analytic isomorphism on the marked normal line -/
 

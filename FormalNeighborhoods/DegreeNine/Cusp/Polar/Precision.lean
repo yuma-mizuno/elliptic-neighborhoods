@@ -1,6 +1,8 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.JetPrecision
+public import FormalNeighborhoods.DegreeNine.Cusp.Polar.Envelope
+import FormalNeighborhoods.DegreeNine.Cusp.TestBounds
 
 /-!
 # Finite precision for the polar obstruction

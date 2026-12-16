@@ -1,6 +1,7 @@
 module
 
-public import FormalNeighborhoods.Harmonic.Formal.Order
+public import FormalNeighborhoods.Analytic.Defs
+public import FormalNeighborhoods.Formal.Jet
 public import FormalNeighborhoods.Formal.Evaluation
 public import TauCeti.Analysis.Analytic.TaylorSeries
 public import TauCeti.RingTheory.PowerSeries.Substitution

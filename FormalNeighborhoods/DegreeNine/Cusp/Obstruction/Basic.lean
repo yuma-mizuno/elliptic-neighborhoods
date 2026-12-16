@@ -1,6 +1,9 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Coordinates
+public import FormalNeighborhoods.DegreeNine.Holomorphic.Basic
+public import FormalNeighborhoods.DegreeNine.Fourier.Expansion
+public import FormalNeighborhoods.ModularForms.CuspGerm
 
 /-!
 # The normalized obstruction system at the cusp

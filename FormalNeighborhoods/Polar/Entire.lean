@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.Polar.Coefficients
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Entire coefficients of polar series

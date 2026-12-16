@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Theta.PresentationComparison
+public import FormalNeighborhoods.Theta.Presentation.Comparison
 public import FormalNeighborhoods.Theta.Jacobian.Standard
 public import FormalNeighborhoods.Theta.LowDegree.Presentations
 

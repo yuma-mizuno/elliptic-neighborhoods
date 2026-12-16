@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Series.Basic
+public import FormalNeighborhoods.DegreeNine.Cusp.Series.Defs
 public import FormalNeighborhoods.DegreeNine.Cusp.Mode.Analytic
 
 /-!
@@ -17,15 +18,6 @@ namespace DegreeNine
 
 open FormalNeighborhoods LaurentDifference Function PowerSeries Filter
 open scoped Topology
-
-/-- Formal Laurent series over the rationals in the chosen cusp parameter. -/
-abbrev CuspSeries := LaurentSeries ℚ
-
-/-- The cusp monomial of exponent `n`. -/
-abbrev cuspMono (n : ℤ) : CuspSeries := HahnSeries.single n 1
-
-/-- A rational constant as a cusp Laurent series. -/
-abbrev cuspConstant (q : ℚ) : CuspSeries := HahnSeries.single 0 q
 
 theorem RationalCusp.series_fun_sum {ι : Type*} (s : Finset ι) {F : ι → ℂ → ℂ}
     (h : ∀ i, RationalCusp (F i)) (H : RationalCusp (fun z ↦ ∑ i ∈ s, F i z)) :

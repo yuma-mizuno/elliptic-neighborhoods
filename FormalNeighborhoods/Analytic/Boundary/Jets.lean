@@ -1,7 +1,6 @@
 module
 
 public import FormalNeighborhoods.Analytic.Equation.Lift
-public import FormalNeighborhoods.Formal.EntirePull
 public import FormalNeighborhoods.Formal.PullPerturbation
 
 /-!

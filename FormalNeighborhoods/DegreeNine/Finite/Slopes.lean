@@ -1,6 +1,7 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Finite.Polynomial.Basic
+public import FormalNeighborhoods.DegreeNine.Finite.Step.Algorithm
+public import FormalNeighborhoods.DegreeNine.Basic
 
 /-!
 # An integer grid for the finite slope window
@@ -12,14 +13,6 @@ in increasing order.
 
 @[expose] public section
 namespace DegreeNine.Finite
-
-/-- The window is open at the left endpoint. 60 clears all denominators up to 5. -/
-def grid (N : ℕ) : List ℕ :=
-  (List.range 540).filter fun i ↦ (List.range (N+1)).any fun j ↦
-    decide (0 < j ∧ (((i : ℤ)-269)*j)%60 = 0)
-
-/-- A candidate slope at an integer point of the common slope grid. -/
-def slopeAt (i : ℕ) : ℚ := ((i : ℚ)-269)/60
 
 theorem mem_grid {N i : ℕ} : i ∈ grid N ↔
     i < 540 ∧ ∃ j ≤ N, 0 < j ∧ (((i : ℤ)-269)*j)%60 = 0 := by

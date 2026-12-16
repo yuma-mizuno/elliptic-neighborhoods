@@ -1,7 +1,6 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.LiftCriterion
-public import FormalNeighborhoods.DegreeNine.Reduction
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
@@ -104,7 +103,7 @@ private theorem atIndex_firstThirdRows (w : Walls) (m : ℕ) (p : ℤ) :
     let : NeZero (9*m) := ⟨hn⟩
     let j := (ZMod.finEquiv (9*m)).symm (p : ZMod (9*m))
     have hmod : (j.val : ℤ) = p % ((9*m : ℕ) : ℤ) := by
-      rw [show j.val = (p : ZMod (9*m)).val from finEquiv_symm_val _, ZMod.val_intCast]
+      rw [show j.val = (p : ZMod (9*m)).val from ZMod.finEquiv_symm_val _, ZMod.val_intCast]
     have hdecomp : (j.val : ℤ) + (p / ((9*m : ℕ) : ℤ)) * ((9*m : ℕ) : ℤ) = p := by
       rw [hmod, Int.emod_add_ediv_mul]
     have hphase : thirdCharacter p = thirdCharacter j.val := by
@@ -238,7 +237,7 @@ private theorem lifts_firstThirdRows {τ : ℂ} {w : Walls} (h : Lifts τ w) :
 
 /-- The periodic extension of the seed is the indicator of the multiples of three. -/
 theorem atIndex_seed (p : ℤ) : atIndex seed p = if (3 : ℤ) ∣ p then 1 else 0 := by
-  simp only [atIndex, dite_eq_right (by decide : 9*1 ≠ 0), seed, finEquiv_symm_val]
+  simp only [atIndex, dite_eq_right (by decide : 9*1 ≠ 0), seed, ZMod.finEquiv_symm_val]
   have he : (3 : ℕ) ∣ (p : ZMod 9).val ↔ (3 : ℤ) ∣ p := by
     rw [← Int.natCast_dvd_natCast, ZMod.val_intCast]
     omega

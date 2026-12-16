@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.Completion.Solution
+public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 /-!

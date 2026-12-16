@@ -1,7 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Candidate.Basic
-public import FormalNeighborhoods.DegreeNine.Finite.Matrix.Basic
+public import FormalNeighborhoods.DegreeNine.Finite.Matrix.Algorithm
 public import FormalNeighborhoods.DegreeNine.Finite.RHS.Algorithm
 
 /-!

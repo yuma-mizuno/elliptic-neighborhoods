@@ -1,7 +1,7 @@
 module
 
 public import FormalNeighborhoods.Harmonic.Hamilton.Fields.Equations
-public import FormalNeighborhoods.Harmonic.Formal.Substitution
+public import FormalNeighborhoods.Formal.Exponential
 public import FormalNeighborhoods.Harmonic.Formal.Flatness
 
 /-! The three field identities in the strict transverse coordinate. -/

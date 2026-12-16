@@ -5,6 +5,9 @@ public import Mathlib.Data.Fin.VecNotation
 public import FormalNeighborhoods.DegreeNine.Finite.Residual.Certificates
 public import FormalNeighborhoods.DegreeNine.Finite.RHS.Basic
 public import FormalNeighborhoods.DegreeNine.Finite.Candidate.Verification
+public import FormalNeighborhoods.DegreeNine.Finite.Candidate.Values
+public import FormalNeighborhoods.DegreeNine.Cusp.Coefficients
+public import FormalNeighborhoods.DegreeNine.Fourier.Rationality
 
 /-!
 # Leading exponents and coefficients at heights two through five
@@ -20,6 +23,9 @@ noncomputable section
 namespace DegreeNine
 namespace Finite
 
+open Function Filter
+open scoped Topology
+
 theorem candidate_periodic (j : ℕ) (_ : 0 < j) (p : ℤ) :
     candidate j p = candidate j (p % (9*(j : ℤ))) := by
   have he : p % (9*(j : ℤ)) = p - 3 * (j * (3*(p/(9*(j : ℤ))))) := by
@@ -32,6 +38,40 @@ reconstructed walls at the precision needed by the next height. -/
 theorem candidate_verified : CandidateVerified :=
   candidate_verified_of_residuals (fun m ↦ normalizedRHS m candidate)
     (normalizedRHS_correct candidate candidate_periodic) candidate_residuals
+
+/-- A certified table determines the leading Fourier phase and the first seven coefficients of
+the independent reduced component. -/
+theorem coefficients_of_verified_table (hTable : CandidateVerified)
+    {m : ℕ} (hm : 2 ≤ m) (hM : m ≤ 5) (k : Fin m) (hk : k.val ≤ m/2)
+    (j : ℤ) (r : ℚ) (c : Fin 7 → ℚ)
+    (hPhase : phase m k.val + (j : ℚ) = r) (hc : c 0 ≠ 0)
+    (hCut : 1080*(j+6) - cuspPhaseShift m k.val (matrixRamification m) ≤ cutoff m)
+    (hCandidate : CandidateFirstSeven m k.val
+      (1080*j - cuspPhaseShift m k.val (matrixRamification m)) c) :
+    (fourier k).order = j ∧ phase m k.val + ((fourier k).order : ℚ) = r ∧
+      ∀ i : Fin 7, (fourier k).coeff (j + (i.val : ℤ)) = (c i : ℂ) := by
+  let p : Fin (9*m) := ⟨3*k.val, by have := k.isLt; omega⟩
+  obtain ⟨H,hH⟩ := hTable m hM p
+  have hg : (fun q ↦ walls (Periodic.invQParam 1080 q) m p) =ᶠ[𝓝[≠] (0 : ℂ)]
+      (fun q ↦ g (Periodic.invQParam 1080 q) m k) := by
+    exact Eventually.of_forall fun q ↦ (g_eq_wall (Periodic.invQParam 1080 q) k).symm
+  let H' := H.congr hg
+  have hEq : CuspAgree (cutoff m) H'.series (independentCandidate m k.val).series := by
+    rw [← H.series_congr H' hg]
+    have he : candidate m (p.val : ℤ) = independentCandidate m k.val := by
+      change candidate m ((3*k.val : ℕ) : ℤ) = _
+      rw [Int.natCast_mul]
+      exact candidate_independent hM (by omega) hk
+    simpa only [he] using hH
+  apply coefficients_of_wall_series hm (by decide : 0 < (1080 : ℕ)) (matrixRamification_width hm hM)
+    k (untwist_mdifferentiable k (holomorphic m k)) (periodic_untwist m k) H' j r c hPhase hc
+  · intro i hi
+    rw [hEq i (by omega),hCandidate.1 i hi]
+  · intro i
+    have hi : (i.val : ℤ) ≤ 6 := by have := i.isLt; omega
+    rw [hEq _ (by omega)]
+    convert hCandidate.2 i using 2
+    ring
 
 end Finite
 open DegreeNine.Finite

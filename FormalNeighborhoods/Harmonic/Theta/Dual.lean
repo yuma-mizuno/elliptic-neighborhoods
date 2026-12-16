@@ -1,7 +1,6 @@
 module
 
 public import FormalNeighborhoods.Harmonic.Analysis.Torus
-public import FormalNeighborhoods.Completion.Equation
 
 /-! The conjugate theta coefficients in the holomorphic normal frame. -/
 

@@ -1,6 +1,7 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Finite.Action
+public import FormalNeighborhoods.DegreeNine.Finite.Step.Algorithm
+public import FormalNeighborhoods.DegreeNine.Cusp.JetPrecision
 
 /-!
 # Finite exponentiation of a ray action
@@ -14,15 +15,6 @@ formal cusp wall flow to the height-dependent Laurent cutoffs.
 namespace DegreeNine.Finite
 
 open FormalNeighborhoods.LaurentDifference
-
-/-- Add one jet to the accumulator of the finite flow sum. -/
-def addJet (U V : Jet) (_ : ℕ) := V.add U
-
-/-- The truncated exponential of the ray action on a finite jet. -/
-def flow (U : Jet) (H : Ray) (a height top : ℕ) : Jet :=
-  ((List.range height).foldl (init := (U,U)) fun (cur,out) i ↦
-    let next := ad cur H a height top (i+1)
-    (next,addJet out next top)).2
 
 noncomputable section
 

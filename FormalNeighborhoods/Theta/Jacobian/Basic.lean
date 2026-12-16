@@ -1,5 +1,7 @@
 module
 
+public import FormalNeighborhoods.Theta.Presentation.Defs
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import FormalNeighborhoods.Theta.WeightedEvaluation
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 

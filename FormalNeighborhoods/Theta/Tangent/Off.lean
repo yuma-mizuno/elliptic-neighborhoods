@@ -161,7 +161,7 @@ theorem tangent_of_nonzero_theta (D : ThetaCone d r k) (z : ℂ)
       deriv_fun_pow (eU z)]
     norm_num
   have hrel : D.E (U^3 * Y₃^2) = D.E (X₃^3 + C (cubicA τ) * U^6 * X₃ + C (cubicB τ) * U^9) := by
-    apply CubicPresentation.evaluate_eq_off τ
+    apply EllipticPoleBasis.evaluate_eq_off τ
       (differentiable_eval_functions D.x (fun i ↦ (thetaPiece_mem_iff.mp (D.generator_mem i)).1) _)
       (differentiable_eval_functions D.x (fun i ↦ (thetaPiece_mem_iff.mp (D.generator_mem i)).1) _)
     intro w hw
@@ -256,7 +256,7 @@ theorem tangent_of_nonzero_theta (D : ThetaCone d r k) (z : ℂ)
   let p (j : Fin (d.n*D.w i)) :=
     C (B.repr f j) * (U ^ (3*(L-(a j+b j))) * X₃^(a j) * Y₃^(b j))
   have hpeq : D.E (U^(3*L) * X i) = D.E (U^(D.w i) * ∑ j, p j) := by
-    apply CubicPresentation.evaluate_eq_off τ
+    apply EllipticPoleBasis.evaluate_eq_off τ
       (differentiable_eval_functions D.x (fun i ↦ (thetaPiece_mem_iff.mp (D.generator_mem i)).1) _)
       (differentiable_eval_functions D.x (fun i ↦ (thetaPiece_mem_iff.mp (D.generator_mem i)).1) _)
     intro w hw

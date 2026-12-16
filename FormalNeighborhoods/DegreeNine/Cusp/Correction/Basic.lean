@@ -14,6 +14,8 @@ deck corrections preserve this property at the appropriate cusp widths.
 noncomputable section
 namespace DegreeNine
 
+open FormalNeighborhoods (rationalLaurent rationalLaurent_coeff)
+
 open FormalNeighborhoods.LaurentDifference TauCeti.meromorphicGerms Filter
 open scoped Topology
 

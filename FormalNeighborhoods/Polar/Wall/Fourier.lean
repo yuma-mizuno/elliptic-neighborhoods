@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Theta.Coordinates
 public import FormalNeighborhoods.Polar.Slope.Basic
 
 /-!

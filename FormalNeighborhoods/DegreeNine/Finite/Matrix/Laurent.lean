@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.DegreeNine.Cusp.Matrix
 public import FormalNeighborhoods.DegreeNine.Finite.Polynomial.Basic
 
 /-!

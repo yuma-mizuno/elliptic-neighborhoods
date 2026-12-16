@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Series.Basic
+import FormalNeighborhoods.Analysis.NormalTaylorSum
 import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!
@@ -13,6 +14,8 @@ They also give a finite expression for each Laurent coefficient of the sum.
 public section
 noncomputable section
 namespace DegreeNine
+
+open FormalNeighborhoods (rationalLaurent rationalLaurent_coeff)
 
 open Filter Function PowerSeries TauCeti.meromorphicGerms
 open scoped Topology
@@ -116,7 +119,8 @@ theorem rationalCusp_tsum_coeff_of_mode_bounds {ι : Type*} {ρ : ℝ} (hρ : 0 
     have he : n < (e i-l).toNat := lt_of_not_ge (fun he ↦ hi (hs n i he))
     have he' : (n : ℤ) < e i-l := by omega
     exact (coeff_mk _ _).trans (HahnSeries.coeff_eq_zero_of_lt_orderTop ((by exact_mod_cast he' : ((n : ℤ) : WithTop ℤ) < _) |>.trans_le (hJlo i)))
-  obtain ⟨hAN,hTS⟩ := rational_taylorSeries_tsum Metric.isOpen_ball (Metric.mem_ball_self hρ) hu hJA hJb hQ s hCut
+  obtain ⟨hAN,hTS⟩ := FormalNeighborhoods.rational_taylorSeries_tsum
+    Metric.isOpen_ball (Metric.mem_ball_self hρ) hu hJA hJb hQ s hCut
   let T : PowerSeries ℚ := PowerSeries.mk fun n ↦ ∑ i ∈ s n, coeff n (Q i)
   have hT : RationalCusp (fun z ↦ ∑' i, J i z) := by
     refine ⟨hAN.meromorphicAt,HahnSeries.ofPowerSeries ℤ ℚ T,?_⟩

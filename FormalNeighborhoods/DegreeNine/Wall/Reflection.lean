@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Wall.TauThird
+public import FormalNeighborhoods.DegreeNine.Wall.Symmetry
 public import FormalNeighborhoods.Polar.Flow.Inverse
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.NumberTheory.Real.Irrational
@@ -82,7 +83,7 @@ private theorem atIndex_reflectRows (w : Walls) (m : ℕ) (p : ℤ) :
   · simp [atIndex]
   · let hn : NeZero (9*m) := ⟨by omega⟩
     simp only [atIndex, dite_eq_right (NeZero.ne (9*m)), reflectRows, Int.cast_neg, Int.cast_natCast]
-    rw [finEquiv_symm_val, ZMod.natCast_zmod_val]
+    rw [ZMod.finEquiv_symm_val, ZMod.natCast_zmod_val]
 
 private theorem reflect_wall (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (s : ℚ) :
     reflectSeries (FormalNeighborhoods.wall (d := data τ hτ) w s) =
@@ -218,24 +219,6 @@ private theorem slopes_reflect {τ : ℂ} {hτ : 0 < τ.im} {M : ℕ} {ss : List
         push_cast
         linarith
 
-private abbrev foldWalls {d : Data} (h : FormalNeighborhoods.Walls d) (a : ℕ)
-    (ss : List ℚ) (U : Series) :=
-  ss.foldr (fun s : ℚ ↦ poleFlow a (FormalNeighborhoods.wall h s)) U
-
-private abbrev foldInverseWalls {d : Data} (h : FormalNeighborhoods.Walls d) (a : ℕ)
-    (ss : List ℚ) (U : Series) :=
-  ss.foldr (fun s : ℚ ↦ poleFlow a (-FormalNeighborhoods.wall h s)) U
-
-private theorem foldInverse_entire {d : Data} (h : FormalNeighborhoods.Walls d) (a : ℕ)
-    (ss : List ℚ) {U : Series} (eU : Entire U) : Entire (foldInverseWalls h a ss U) := by
-  induction ss with
-  | nil => exact eU
-  | cons s ss ih =>
-    have eB : Entire (-FormalNeighborhoods.wall h s) := fun j z ↦ by
-      rw [map_neg]
-      exact (entire_wall h s j z).neg
-    exact eB.poleFlow ih a
-
 private theorem foldWalls_reflect (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (a : ℕ) (ss : List ℚ)
     (U : Series) : reflectSeries (foldWalls (d := data τ hτ) w a ss U) =
       foldInverseWalls (d := data τ hτ) (reflectRows w) a (ss.map fun s : ℚ ↦ -s) (reflectSeries U) := by
@@ -244,16 +227,6 @@ private theorem foldWalls_reflect (τ : ℂ) (hτ : 0 < τ.im) (w : Walls) (a : 
   | cons s ss ih =>
     simp only [List.foldr_cons, List.map_cons]
     rw [reflect_flow, reflect_wall τ hτ w s, ih]
-
-private theorem foldWalls_inverse {d : Data} (h : FormalNeighborhoods.Walls d) (a : ℕ)
-    (ss : List ℚ) {U : Series} (eU : Entire U) :
-    foldWalls h a ss.reverse (foldInverseWalls h a ss U) = U := by
-  induction ss with
-  | nil => rfl
-  | cons s ss ih =>
-    simp only [List.reverse_cons, List.foldr_append, List.foldr_cons, List.foldr_nil]
-    rw [poleFlow_inverse a (entire_wall h s) (foldInverse_entire h a ss eU) (coeff_wall_zero h s)]
-    exact ih
 
 set_option maxHeartbeats 1000000 in
 private theorem reflect_numerator {τ : ℂ} {hτ : 0 < τ.im} {w : Walls} {a : ℕ} {U : Series}

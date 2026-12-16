@@ -8,7 +8,7 @@ parallelogram to that of the other. -/
 @[expose] public section
 noncomputable section
 namespace FormalNeighborhoods
-open PowerSeries Filter Series
+open Filter
 open scoped Topology ContDiff ComplexConjugate
 
 variable {d d' : Data} {h : Walls d} {h' : Walls d'} {μ ν : ℝ} {m : ℕ}

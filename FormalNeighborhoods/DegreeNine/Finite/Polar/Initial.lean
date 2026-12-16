@@ -3,6 +3,7 @@ module
 public import FormalNeighborhoods.DegreeNine.Finite.Polar.Algorithm
 public import FormalNeighborhoods.DegreeNine.Finite.Polynomial.Series
 public import FormalNeighborhoods.DegreeNine.Cusp.Polar.Precision
+import FormalNeighborhoods.DegreeNine.Cusp.TestBounds
 
 /-!
 # Precision of the initial theta jet

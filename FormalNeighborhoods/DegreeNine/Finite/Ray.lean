@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Flow
+import FormalNeighborhoods.DegreeNine.Cusp.TestBounds
 
 /-!
 # Finite Laurent amplitudes of a wall ray
@@ -12,17 +13,6 @@ row bounds control the accuracy of this amplitude.
 
 @[expose] public section
 namespace DegreeNine.Finite
-
-/-- The finite cusp polynomial of the ray at height `j`, shifted by the Gaussian exponent at width
-1080 when the mode is integral. -/
-def rayEntry (w : ℕ → ℤ → Poly) (_ : ℕ) (s : ℚ) (j : ℕ) : Poly :=
-  let p : ℤ := ⌊s*j⌋
-  if 0 < j ∧ (p : ℚ) = s*j then (w j p).shift (-(1080*p*p/(18*(j : ℤ)))) 1 1
-  else Poly.zero
-
-/-- The finite ray at slope `s` specified by the wall rows below height `m`. -/
-def rayAt (w : ℕ → ℤ → Poly) (m : ℕ) (s : ℚ) : Ray :=
-  (List.range m).map fun j ↦ (j,⌊s*j⌋,rayEntry w m s j)
 
 
 /-- Agreement of the input wall rows below height `m` with their formal Laurent coefficients

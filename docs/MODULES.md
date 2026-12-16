@@ -6,13 +6,18 @@
 両方を使う場合は `import FormalNeighborhoods` とする。
 [問題と証明の対応表](THEOREMS.md) から各主定理の証明へ移動できる。
 
-## 単独で使える解析の定義
+## 単独で使える代数と解析の結果
 
 以下のモジュールは形式近傍の塔や次数 9 のデータを必要としない。
-名前空間は `FormalNeighborhoods` で、各ファイルを単独で読み込める。
+下表の定義と定理は名前空間 `FormalNeighborhoods` にある。
 
 | モジュール | 入力と結論 |
 |---|---|
+| [Algebra.LaurentRecurrence](../FormalNeighborhoods/Algebra/LaurentRecurrence.lean) | 定数項が単位行列の Laurent 級数系について、係数の漸化式と有限範囲での一意性を示す |
+| [Analysis.LaurentSystem](../FormalNeighborhoods/Analysis/LaurentSystem.lean) | 原点で正則かつ可逆な行列と有理型の右辺が与えられたとき、解の有理型性と Laurent 係数の有理性を有理係数の形式的な系から導く |
+| [ModularForms.CuspGerm](../FormalNeighborhoods/ModularForms/CuspGerm.lean) | カスプにおける有理型関数の芽の Laurent 級数を Tau Ceti の `laurentQExpansion` と同定し、行列方程式の解に適用する |
+| [Analysis.NormalTaylorSum](../FormalNeighborhoods/Analysis/NormalTaylorSum.lean) | 正規収束する和の各次数に有限個の項しか寄与しない場合に、有理係数の Taylor 級数を項別に加える |
+| [Analysis.ConjugateDiagonal](../FormalNeighborhoods/Analysis/ConjugateDiagonal.lean) | 上半平面と下半平面の積上の正則関数は共役対角上の値で決まる |
 | [Analysis.LowerHalfPlane](../FormalNeighborhoods/Analysis/LowerHalfPlane.lean) | 下半平面での微分と虚部が負の無限大に向かうときの極限から、`IsNormalizedPrimitive.unique` が原始関数の一意性を与える |
 | [Analysis.HolomorphicPart](../FormalNeighborhoods/Analysis/HolomorphicPart.lean) | `HasHolomorphicPart` は二変数の関数と上半平面の正則関数の関係を、第二変数の極限で表す。`HasHolomorphicPart.eqOn` は上半平面上での正則部分の一意性を示す |
 | [ModularForms.LaurentExpansion](../FormalNeighborhoods/ModularForms/LaurentExpansion.lean) | 正の周期、正則性、周期性、カスプでの有理型性から、`HasLaurentExpansion.hasSum` が Tau Ceti の Laurent 級数の各点での収束と和を与える |
@@ -34,11 +39,25 @@
 
 この持ち上げを標準形の一意性の定理に適用し、壁係数を正規化テータ基底の双対座標に移す。[MarkedIso](../FormalNeighborhoods/Analytic/MarkedIso.lean)、[Dual](../FormalNeighborhoods/Classification/Dual.lean)
 
-一般論で使う主なライブラリモジュールを以下に示す。
+[Formal.Jet](../FormalNeighborhoods/Formal/Jet.lean) は各次数で整合する有限ジェットから形式級数を構成する。
+[Formal.Exponential](../FormalNeighborhoods/Formal/Exponential.lean) は指数関数による法変数の置換とその微分を扱う。
+形式級数とその代入は [Formal.Series](../FormalNeighborhoods/Formal/Series.lean)、
+順序付きの壁作用は [Formal.Wall.Defs](../FormalNeighborhoods/Formal/Wall/Defs.lean)、
+座標変換と標準化の条件は [Formal.Chart.Defs](../FormalNeighborhoods/Formal/Chart/Defs.lean) にある。
+[Polar.Flow.Inverse](../FormalNeighborhoods/Polar/Flow/Inverse.lean) は、壁の順序を逆にして各 Hamiltonian の符号を変えると逆作用が得られることを示す。
+解析的な厚みと円筒表示は [Analytic.Defs](../FormalNeighborhoods/Analytic/Defs.lean) と
+[Cylinder.Defs](../FormalNeighborhoods/Cylinder/Defs.lean) で定義する。
+
+[Theta.Coordinates](../FormalNeighborhoods/Theta/Coordinates.lean) でテータ切断の座標を固定する。
+[Polar.Defs](../FormalNeighborhoods/Polar/Defs.lean) と [Harmonic.Defs](../FormalNeighborhoods/Harmonic/Defs.lean)
+で極の分子の標準射影と調和射影をそれぞれ定める。
+[Theta.Fourier](../FormalNeighborhoods/Theta/Fourier.lean) のテータ積の係数から
+[Completion.Equation](../FormalNeighborhoods/Completion/Equation.lean) で補完方程式を定め、
+[Completion.Parameters](../FormalNeighborhoods/Completion/Parameters.lean) で正則族と有限段での基底変換を扱う。
 
 | モジュール | 入力と構成 |
 |---|---|
-| [Basic](../FormalNeighborhoods/Basic.lean) | 標識付きの塔、壁、極の分子、調和座標と補完の共通定義 |
+| [Basic](../FormalNeighborhoods/Basic.lean) | 周期と次数、格子作用、法束の乗数、壁の係数とテータ切断空間 |
 | [Formal](../FormalNeighborhoods/Formal/) | 係数を次数ごとに比較して標識付き正規形を構成し、各切断での一意性と族に対する正則依存性を示す |
 | [Analytic](../FormalNeighborhoods/Analytic/) | 厚みを持つ軸上の写像と横方向の Taylor 係数を比較し、正規化座標から解析空間の塔の同型を降下させる。逆に、標識を保つ同型から正規化座標を復元する |
 | [Quotient](../FormalNeighborhoods/Quotient/) | 各次数で格子作用の不変切断を貼り合わせ、商写像が茎の同型を誘導することと降下の普遍性を示す。調和座標から得る作用に適用し、全次数共通の局所座標と楕円曲線上の境界同型を構成する |
@@ -66,12 +85,17 @@
 [Bridge](../FormalNeighborhoods/DegreeNine/Bridge.lean) の `isPolarRepresentative_iff` は、各代表の条件を一般論の極部分と先頭係数の指定に移す。
 [LiftCriterion](../FormalNeighborhoods/DegreeNine/LiftCriterion.lean) は `formal_lift_iff` と障害対の差の公式から復元方程式を導く。
 [Reconstruction](../FormalNeighborhoods/DegreeNine/Reconstruction.lean) の `walls_eq_below` は有限段の解を再帰的に定めた壁列と比較する。
-`Plane.Boundary` は三次方程式と射影像を同定する。
+[Plane.Boundary](../FormalNeighborhoods/DegreeNine/Plane/Boundary.lean) は三次方程式と射影像を同定する。
+[Theta.Cubic.Coboundary](../FormalNeighborhoods/Theta/Cubic/Coboundary.lean) は同じ三次方程式の二つの持ち上げから、底座標の一次係数の差を周期関数のコバウンダリで表す。
+[Formal.Wall.Coboundary](../FormalNeighborhoods/Formal/Wall/Coboundary.lean) はこの条件から第 1 行の一致を導く。
 `Plane.Symmetry` と `Plane.First.Symmetry` では三等分点による平行移動を用いて
 最初の壁が指定された初期値の非零定数倍になることを示す。`Plane.Normalization` で
 その定数を調整する。ここでは [Polar.Scale](../FormalNeighborhoods/Polar/Scale.lean) の法変数の置換を使う。
-[Consequences](../FormalNeighborhoods/DegreeNine/Consequences.lean) では、`unique_next` の証明に有限段の比較を使い、
-`unique_solution` と `compare_original` には全段で持ち上げ可能な壁列の剛性を使う。
+[Plane.Reconstruction](../FormalNeighborhoods/DegreeNine/Plane/Reconstruction.lean) は平面三次曲線から解を構成し、
+有限段の比較から `unique_next` を、全段で持ち上げ可能な壁列の剛性から `unique_solution` を導く。
+[Plane.Comparison](../FormalNeighborhoods/DegreeNine/Plane/Comparison.lean) は η のべきによる正規化を比較する。
+[Wall.Reduction](../FormalNeighborhoods/DegreeNine/Wall/Reduction.lean) では周期と反転対称性から各行を縮約し、
+[Completion.Construction](../FormalNeighborhoods/DegreeNine/Completion/Construction.lean) では縮約した各成分の正則性を示して補完を構成する。
 `Theta.Unary` は積の係数を一次元のテータ和に書き直す。
 `Theta.Inversion` と `Shadow.Inversion` は核のモジュラー変換を証明し、`Theta.BracketSpan` は括弧の生成性を示す。
 [Fourier.Rationality](../FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean) の
@@ -106,20 +130,24 @@ $u\mapsto H_{m,k}(\tau,u)$ を一意に決める。`H_eq` が証明内部で同�
 1. 変数を $s=\exp(2\pi i\tau/1080)$ に取り、$q=s^{1080}$ とする。
    [Cusp.Wall.Induction](../FormalNeighborhoods/DegreeNine/Cusp/Wall/Induction.lean) は
    実際の壁の Laurent 展開が満たす行列方程式を与える。
+   [Cusp.Mode.Bounds](../FormalNeighborhoods/DegreeNine/Cusp/Mode/Bounds.lean)、
    [Cusp.TestBounds](../FormalNeighborhoods/DegreeNine/Cusp/TestBounds.lean) と
    [Cusp.JetPrecision](../FormalNeighborhoods/DegreeNine/Cusp/JetPrecision.lean) で、
    楕円方向のモードを $-100$ から $100$ に限定できることと、積に必要な精度を確かめる。
 2. [Finite](../FormalNeighborhoods/DegreeNine/Finite/) では、有限 Laurent 多項式を共通分母と
    整数の指数・分子の対のリストで表す。高さ $m$ の上限は $s$ の指数で
    $B_m=1080(10+6(5-m))$、極の分子の法次数 $j$ では $B_m+120+1215(m-j)$ を使う。
-   `Finite.Polynomial.Series` と `Jet` で演算を級数に移し、`Step` で順序付きの壁の作用を、
+   `Finite.Polynomial.Series` と `Jet` で演算を級数に移し、
+   [Step.Basic](../FormalNeighborhoods/DegreeNine/Finite/Step/Basic.lean) で順序付きの壁の作用を、
    `Finite.Polar.Basic` で差分方程式の解を比較する。[右辺の比較定理 `normalizedRHS_correct`](../FormalNeighborhoods/DegreeNine/Finite/RHS/Basic.lean) が
    障害対から得る各行を結び付ける。
    対の和は実際に現れる項を走査し、同じ法次数の行を再利用する。多項式積では第2因子の
    指数が昇順であることを確認した場合に限り、上限を超えた時点でその行の計算を終える。
    `Finite.Polynomial.Series` で、この分岐を含む演算の正しさを証明する。
 3. [候補表](../FormalNeighborhoods/DegreeNine/Finite/Candidate/Data.lean) の各行を
-   [有限行列](../FormalNeighborhoods/DegreeNine/Finite/Matrix/Basic.lean) に代入する。
+   [有限行列](../FormalNeighborhoods/DegreeNine/Finite/Matrix/Algorithm.lean) に代入する。
+   [Step.Algorithm](../FormalNeighborhoods/DegreeNine/Finite/Step/Algorithm.lean) が有限個の壁の作用を計算する。
+   [Matrix.Basic](../FormalNeighborhoods/DegreeNine/Finite/Matrix/Basic.lean) で有限行列と形式的な行列の作用を比較する。
    `Finite.Residual.Basic`、`Finite.Residual.Four`、`Finite.Residual.Five` では左辺と右辺の差を
    `decide +kernel` で計算し、[Finite.Residual.Certificates](../FormalNeighborhoods/DegreeNine/Finite/Residual/Certificates.lean)
    が独立な 10 行の結果をまとめる。

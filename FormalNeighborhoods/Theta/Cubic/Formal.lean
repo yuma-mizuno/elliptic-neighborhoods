@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Formal.Series
 public import FormalNeighborhoods.Theta.Cubic.Geometry
 import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.PowerSeries.Basic

@@ -1,7 +1,10 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Precision
-public import FormalNeighborhoods.DegreeNine.Consequences
+public import FormalNeighborhoods.DegreeNine.Cusp.FormalRecurrence
+public import FormalNeighborhoods.DegreeNine.Cusp.Series.Basic
+public import FormalNeighborhoods.DegreeNine.Wall.Reduction
+import FormalNeighborhoods.DegreeNine.Cusp.Polar.Envelope
 
 /-!
 # Residual equations on independent wall indices
@@ -15,6 +18,7 @@ reduced Laurent solutions it suffices to check their independent residual rows.
 noncomputable section
 namespace DegreeNine
 
+open FormalNeighborhoods (normalized_system_coeff)
 open Function Filter Matrix
 open scoped Topology Matrix
 

@@ -3,6 +3,7 @@ module
 public import FormalNeighborhoods.ModularForms.ShadowDepth
 public import FormalNeighborhoods.DegreeNine.Completion.Component
 public import FormalNeighborhoods.DegreeNine.Shadow.Component
+public import FormalNeighborhoods.DegreeNine.Theta.HalfIntegral
 import TauCeti.Analysis.Complex.Sqrt
 
 /-!

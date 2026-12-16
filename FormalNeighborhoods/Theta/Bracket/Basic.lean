@@ -1,6 +1,7 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Theta.Bracket.Defs
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # The theta bracket

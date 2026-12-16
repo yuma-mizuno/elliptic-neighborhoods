@@ -2,9 +2,8 @@ module
 
 public import FormalNeighborhoods.Formal.SubstitutionOrder
 public import FormalNeighborhoods.Formal.Evaluation
-
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 /-! Taylor substitution into local series, using the two formal variables for the

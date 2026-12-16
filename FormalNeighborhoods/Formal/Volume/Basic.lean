@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Cylinder.Defs
 public import FormalNeighborhoods.Formal.Chart.Calculus
 public import FormalNeighborhoods.Polar.FiniteLift
 public import FormalNeighborhoods.Polar.Periodic

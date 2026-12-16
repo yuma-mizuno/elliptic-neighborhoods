@@ -1,6 +1,5 @@
 module
 
-public import FormalNeighborhoods.Analytic.Lift
 public import FormalNeighborhoods.Cylinder.Deck.Action
 
 /-! Boundary-preserving maps lift to the formal plane over the identity on the axis. -/

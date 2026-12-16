@@ -1,6 +1,5 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Holomorphic.Basic
 public import FormalNeighborhoods.DegreeNine.Fourier.Defs
 public import FormalNeighborhoods.ModularForms.LaurentExpansion
 import FormalNeighborhoods.DegreeNine.Completion.Basic
@@ -30,6 +29,17 @@ theorem untwist_mdifferentiable {m : ℕ} (k : Fin m)
       (τ : ℂ)).mul (h (τ : ℂ) τ.2)
   exact hu.differentiableAt.mdifferentiableAt.comp τ (mdifferentiable_coe τ)
 
+/-- Descend meromorphy and compare Laurent expansions on the finite cyclic cusp cover. -/
+theorem untwist_expansion_root_cusp {m : ℕ} (k : Fin m)
+    (hol : MDiff (untwist k)) (per : Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1)
+    (L : ℕ+) (mero : MeromorphicAt (UpperHalfPlane.cuspFunction (L : ℕ) (untwist k)) 0) :
+    FormalNeighborhoods.HasLaurentExpansion 1 (untwist k) ∧
+      laurentQExpansion (L : ℕ) (untwist k) = LaurentSeries.expand ℂ L (fourier k) := by
+  have hmer := meromorphicAt_cuspFunction_of_pnat_mul zero_lt_one per hol L
+    (by simpa only [mul_one] using mero)
+  exact ⟨⟨zero_lt_one, hol, per, hmer⟩,
+    by simpa only [mul_one] using laurentQExpansion_pnat_mul per hmer L⟩
+
 /-- The final Fourier conclusion follows once the arithmetic Laurent expansion
 has been obtained on a finite cyclic cover of the cusp. -/
 theorem fourier_expansion_of_root_cusp {m : ℕ} (k : Fin m)
@@ -42,13 +52,9 @@ theorem fourier_expansion_of_root_cusp {m : ℕ} (k : Fin m)
       (∀ n : ℤ, ∃ c : ℚ, (fourier k).coeff n = (c : ℂ)) ∧
       ∀ τ : ℍ, HasSum (fun n : ℤ ↦ (fourier k).coeff n *
         Function.Periodic.qParam 1 (τ : ℂ)^n) (untwist k τ) := by
-  have hhol := untwist_mdifferentiable k hol
-  have hmer := meromorphicAt_cuspFunction_of_pnat_mul zero_lt_one per hhol L
-    (by simpa only [mul_one] using mero)
-  refine ⟨per, hmer, ?_, (FormalNeighborhoods.HasLaurentExpansion.mk zero_lt_one hhol per hmer).hasSum⟩
+  obtain ⟨h, hL⟩ := untwist_expansion_root_cusp k (untwist_mdifferentiable k hol) per L mero
+  refine ⟨per, h.meromorphic, ?_, h.hasSum⟩
   intro n
-  have hL := laurentQExpansion_pnat_mul per hmer L
-  simp only [mul_one] at hL
   obtain ⟨c, hc⟩ := rat ((L : ℕ) * n)
   rw [hL, LaurentSeries.coeff_expand_mul] at hc
   exact ⟨c, hc⟩

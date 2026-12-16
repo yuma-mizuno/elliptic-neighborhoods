@@ -1,6 +1,5 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Cusp.Reconstruction
 public import TauCeti.Analysis.Complex.Taylor.Basic
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Normed.Group.FunctionSeries
@@ -10,12 +9,12 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 
 Normally convergent families with rational Taylor coefficients retain
 rational coefficients if only finitely many summands contribute at each
-order. The monomial case applies to the quadratic exponents in the cusp matrix.
+order. The monomial case computes these coefficients directly from the exponents.
 -/
 
 public section
 noncomputable section
-namespace DegreeNine
+namespace FormalNeighborhoods
 
 open Filter Function PowerSeries
 open scoped Topology
@@ -67,4 +66,4 @@ theorem rational_taylorSeries_monomials {ι : Type*} {S : Set ℂ} (hS : IsOpen 
   simpa only [P, coeff_C_mul_X_pow] using rational_taylorSeries_tsum hS h0 hu
     (F := F) (fun _ _ _ ↦ by unfold F; fun_prop) hb hP s hcut
 
-end DegreeNine
+end FormalNeighborhoods

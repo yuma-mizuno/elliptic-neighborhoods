@@ -1,7 +1,6 @@
 module
 
 public import FormalNeighborhoods.Cylinder.Coordinates.Series
-public import FormalNeighborhoods.Analytic.Read
 
 /-! Coordinate extraction on the formal plane over the identity of its reduced axis. -/
 

@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Naturality.Marking.Defs
 public import FormalNeighborhoods.Completion.Jacobian
 
 /-! Pairing formulas for the inverse change of coordinates and the connection. -/

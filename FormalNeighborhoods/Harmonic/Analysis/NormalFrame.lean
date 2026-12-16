@@ -1,7 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
-
+public import FormalNeighborhoods.Harmonic.Defs
 public import TauCeti.Analysis.Complex.Wirtinger.Holomorphic
 
 /-! The holomorphic normal frame v on the cover, not the unitary frame w. -/

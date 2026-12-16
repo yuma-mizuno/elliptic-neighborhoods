@@ -13,8 +13,6 @@ indexed formula describes its action on the underlying Laurent series.
 @[expose] public section
 namespace DegreeNine.Finite
 
-open FormalNeighborhoods.LaurentDifference
-
 /-- A finite list of radial orders, Fourier shifts and cusp Laurent polynomials belonging to one
 slope. -/
 abbrev Ray := List (ℕ × ℤ × Poly)

@@ -2,7 +2,6 @@ module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Candidate.Data
 public import FormalNeighborhoods.DegreeNine.Finite.Polynomial.Series
-public import FormalNeighborhoods.DegreeNine.Cusp.ReducedResidual
 
 /-!
 # Reduced candidates for the wall rows
@@ -23,7 +22,7 @@ def candidate (m : ℕ) (p : ℤ) : Poly :=
     independentCandidate m (min k (m-k))
   else Poly.zero
 
-private theorem candidate_nat (m p : ℕ) :
+theorem candidate_nat (m p : ℕ) :
     candidate m p = if m ≤ 5 ∧ 3 ∣ p then
       independentCandidate m (min ((p/3)%m) (m-((p/3)%m)))
     else Poly.zero := by
@@ -42,27 +41,6 @@ theorem candidate_independent {m k : ℕ} (hm : m ≤ 5) (hm₀ : 0 < m) (hk : k
 
 theorem candidate_off_support {m : ℕ} {p : ℤ} (hp : ¬ (3 : ℤ) ∣ p) :
     candidate m p = Poly.zero := by simp [candidate, hp]
-
-/-- The table satisfies the support and symmetry conditions of the reduced wall rows. -/
-theorem candidate_reduced (m : ℕ) :
-    CuspReduced (fun p : Fin (9*m) ↦ (candidate m (p.val : ℤ)).series) := by
-  intro p
-  rcases canonicalIndex_independent p with ⟨k,hk,hp⟩
-  have hm₀ : 0 < m := by have := p.isLt; omega
-  change (candidate m (p.val : ℤ)).series =
-    if 3 ∣ p.val then (candidate m ((canonicalIndex p).val : ℤ)).series else 0
-  by_cases hm : m ≤ 5
-  · have hRep : candidate m ((canonicalIndex p).val : ℤ) = independentCandidate m k := by
-      rw [hp, Int.natCast_mul]
-      exact candidate_independent hm hm₀ hk
-    have hIndex : min ((p.val/3)%m) (m-((p.val/3)%m)) = k := by
-      change 3 * min ((p.val/3)%m) (m-((p.val/3)%m)) = 3*k at hp
-      omega
-    rw [candidate_nat, hRep, hIndex]
-    by_cases h : 3 ∣ p.val
-    · rw [ite_eq_left h, ite_eq_left ⟨hm,h⟩]
-    · simp [h,hm]
-  · simp [candidate,hm]
 
 private theorem coeff_eval_zero_below (d : ℕ) (xs : Terms) (a : ℤ)
     (hxs : xs.all (fun t ↦ decide (a ≤ t.1)) = true) :

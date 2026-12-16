@@ -1,6 +1,5 @@
 module
 
-public import FormalNeighborhoods.Basic
 
 public import FormalNeighborhoods.Harmonic.Analysis.NormalFrame
 public import Mathlib.Analysis.Complex.Liouville

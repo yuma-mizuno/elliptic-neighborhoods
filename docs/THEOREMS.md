@@ -31,17 +31,17 @@
 | [`brackets_span`](../Challenge/MockModularity.lean#L312) | [Theta/BracketSpan.lean](../FormalNeighborhoods/DegreeNine/Theta/BracketSpan.lean#L20) |
 | [`lifts_iff`](../Challenge/MockModularity.lean#L319) | [LiftCriterion.lean](../FormalNeighborhoods/DegreeNine/LiftCriterion.lean#L54) |
 | [`plane_cubic`](../Challenge/MockModularity.lean#L360) | [Plane/Normalization.lean](../FormalNeighborhoods/DegreeNine/Plane/Normalization.lean#L63) |
-| [`unique_next`](../Challenge/MockModularity.lean#L364) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L40) |
-| [`unique_solution`](../Challenge/MockModularity.lean#L369) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L48) |
-| [`reconstruction`](../Challenge/MockModularity.lean#L388) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L23) |
-| [`compare_original`](../Challenge/MockModularity.lean#L394) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L55) |
+| [`unique_next`](../Challenge/MockModularity.lean#L364) | [Plane/Reconstruction.lean](../FormalNeighborhoods/DegreeNine/Plane/Reconstruction.lean#L31) |
+| [`unique_solution`](../Challenge/MockModularity.lean#L369) | [Plane/Reconstruction.lean](../FormalNeighborhoods/DegreeNine/Plane/Reconstruction.lean#L39) |
+| [`reconstruction`](../Challenge/MockModularity.lean#L388) | [Plane/Reconstruction.lean](../FormalNeighborhoods/DegreeNine/Plane/Reconstruction.lean#L14) |
+| [`compare_original`](../Challenge/MockModularity.lean#L394) | [Plane/Comparison.lean](../FormalNeighborhoods/DegreeNine/Plane/Comparison.lean#L14) |
 
 ### 縮約、正則性とテータ核
 
 | 問題の宣言 | 証明ファイル |
 |---|---|
-| [`reduction`](../Challenge/MockModularity.lean#L410) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L68) |
-| [`holomorphic`](../Challenge/MockModularity.lean#L415) | [Consequences.lean](../FormalNeighborhoods/DegreeNine/Consequences.lean#L76) |
+| [`reduction`](../Challenge/MockModularity.lean#L410) | [Wall/Reduction.lean](../FormalNeighborhoods/DegreeNine/Wall/Reduction.lean#L14) |
+| [`holomorphic`](../Challenge/MockModularity.lean#L415) | [Completion/Construction.lean](../FormalNeighborhoods/DegreeNine/Completion/Construction.lean#L15) |
 | [`unary_theta`](../Challenge/MockModularity.lean#L448) | [Theta/Unary.lean](../FormalNeighborhoods/DegreeNine/Theta/Unary.lean#L30) |
 | [`shadow_common_level`](../Challenge/MockModularity.lean#L460) | [Theta/HalfIntegral.lean](../FormalNeighborhoods/DegreeNine/Theta/HalfIntegral.lean#L199) |
 | [`shadow_entry`](../Challenge/MockModularity.lean#L467) | [Theta/HalfIntegral.lean](../FormalNeighborhoods/DegreeNine/Theta/HalfIntegral.lean#L229) |
@@ -57,7 +57,7 @@
 | [`mock_component`](../Challenge/MockModularity.lean#L533) | [Completion/Component.lean](../FormalNeighborhoods/DegreeNine/Completion/Component.lean#L26) |
 | [`vector_transformations`](../Challenge/MockModularity.lean#L552) | [Modular/Vector.lean](../FormalNeighborhoods/DegreeNine/Modular/Vector.lean#L30) |
 | [`shadowDepthLE_zero_iff`](../Challenge/MockModularity.lean#L140) | [ModularForms/ShadowDepth.lean](../FormalNeighborhoods/ModularForms/ShadowDepth.lean#L58) |
-| [`shadow_depth`](../Challenge/MockModularity.lean#L567) | [Shadow/Depth.lean](../FormalNeighborhoods/DegreeNine/Shadow/Depth.lean#L48) |
+| [`shadow_depth`](../Challenge/MockModularity.lean#L567) | [Shadow/Depth.lean](../FormalNeighborhoods/DegreeNine/Shadow/Depth.lean#L49) |
 | [`second_component_nonholomorphic`](../Challenge/MockModularity.lean#L571) | [Shadow/Component.lean](../FormalNeighborhoods/DegreeNine/Shadow/Component.lean#L21) |
 
 ### Fourier 展開と先頭係数
@@ -65,13 +65,13 @@
 | 問題の宣言 | 証明ファイル |
 |---|---|
 | [`fourier_expansion`](../Challenge/MockModularity.lean#L582) | [Fourier/Rationality.lean](../FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean#L58) |
-| [`fourier_2_0`](../Challenge/MockModularity.lean#L601) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L72) |
-| [`fourier_2_1`](../Challenge/MockModularity.lean#L613) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L88) |
-| [`fourier_3_0`](../Challenge/MockModularity.lean#L625) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L104) |
-| [`fourier_3_1`](../Challenge/MockModularity.lean#L637) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L120) |
-| [`fourier_4_0`](../Challenge/MockModularity.lean#L649) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L136) |
-| [`fourier_4_1`](../Challenge/MockModularity.lean#L661) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L152) |
-| [`fourier_4_2`](../Challenge/MockModularity.lean#L673) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L168) |
-| [`fourier_5_0`](../Challenge/MockModularity.lean#L685) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L184) |
-| [`fourier_5_1`](../Challenge/MockModularity.lean#L697) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L200) |
-| [`fourier_5_2`](../Challenge/MockModularity.lean#L709) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L216) |
+| [`fourier_2_0`](../Challenge/MockModularity.lean#L601) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L112) |
+| [`fourier_2_1`](../Challenge/MockModularity.lean#L613) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L128) |
+| [`fourier_3_0`](../Challenge/MockModularity.lean#L625) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L144) |
+| [`fourier_3_1`](../Challenge/MockModularity.lean#L637) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L160) |
+| [`fourier_4_0`](../Challenge/MockModularity.lean#L649) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L176) |
+| [`fourier_4_1`](../Challenge/MockModularity.lean#L661) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L192) |
+| [`fourier_4_2`](../Challenge/MockModularity.lean#L673) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L208) |
+| [`fourier_5_0`](../Challenge/MockModularity.lean#L685) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L224) |
+| [`fourier_5_1`](../Challenge/MockModularity.lean#L697) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L240) |
+| [`fourier_5_2`](../Challenge/MockModularity.lean#L709) | [Fourier/Coefficients.lean](../FormalNeighborhoods/DegreeNine/Fourier/Coefficients.lean#L256) |

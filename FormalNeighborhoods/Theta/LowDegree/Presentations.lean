@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Theta.Cubic.Presentation
 public import FormalNeighborhoods.Theta.WeierstrassPresentation
 public import FormalNeighborhoods.Theta.QuarticPresentation
 

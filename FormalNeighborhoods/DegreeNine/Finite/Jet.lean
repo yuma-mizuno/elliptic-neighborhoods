@@ -13,13 +13,6 @@ entries at that key.
 @[expose] public section
 namespace DegreeNine.Finite
 
-theorem _root_.DegreeNine.CuspAgree.add {B : ℤ} {P P' Q Q' : CuspSeries}
-    (hP : CuspAgree B P P') (hQ : CuspAgree B Q Q') : CuspAgree B (P+Q) (P'+Q') :=
-  fun n hn ↦ by rw [HahnSeries.coeff_add,HahnSeries.coeff_add,hP n hn,hQ n hn]
-
-theorem Poly.series_of_empty {P : Poly} (h : P.terms.isEmpty) : P.series = 0 := by
-  rw [Poly.series,List.isEmpty_iff.mp h,Poly.eval_nil]
-
 namespace Jet
 
 @[simp] theorem series_nil (j : ℕ) (p : ℤ) : Jet.series [] j p = 0 := Poly.series_zero

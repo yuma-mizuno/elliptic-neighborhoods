@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Harmonic.Defs
 public import FormalNeighborhoods.Formal.LogForm
 public import FormalNeighborhoods.Polar.Flow.Pairing
 

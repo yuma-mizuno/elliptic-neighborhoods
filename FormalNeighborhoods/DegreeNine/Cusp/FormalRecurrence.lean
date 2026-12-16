@@ -1,7 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Matrix
-public import FormalNeighborhoods.DegreeNine.Coefficient.Recurrence
+public import FormalNeighborhoods.Algebra.LaurentRecurrence
 import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!
@@ -16,6 +16,7 @@ public section
 noncomputable section
 namespace DegreeNine
 
+open FormalNeighborhoods (normalized_system_coeff)
 open Matrix PowerSeries
 open scoped Matrix
 

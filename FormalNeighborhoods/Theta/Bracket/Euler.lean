@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Theta.Bracket.Basic
 public import FormalNeighborhoods.Theta.Jacobian.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity

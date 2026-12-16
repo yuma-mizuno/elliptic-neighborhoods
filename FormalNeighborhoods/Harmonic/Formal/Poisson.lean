@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Harmonic.Formal.Order
+public import FormalNeighborhoods.Formal.Jet
 public import FormalNeighborhoods.Harmonic.Walls.Standard
 
 import Mathlib.Analysis.Calculus.Deriv.Add

@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Matrix
+public import FormalNeighborhoods.DegreeNine.Cusp.Mode.Bounds
 public import FormalNeighborhoods.DegreeNine.Wall.Modes
 
 /-!
@@ -24,7 +25,7 @@ def residueIndexOf (n : ℕ) [NeZero n] (t : ℤ) : Fin n :=
 /-- The integer value of the residue representative is the Euclidean remainder. -/
 theorem residueIndexOf_val (n : ℕ) [NeZero n] (t : ℤ) :
     ((residueIndexOf n t).val : ℤ) = t % n := by
-  rw [residueIndexOf, finEquiv_symm_val, ZMod.val_intCast]
+  rw [residueIndexOf, ZMod.finEquiv_symm_val, ZMod.val_intCast]
 
 private theorem residueIndexOf_iff (n : ℕ) [NeZero n] (x t : ℤ) :
     x % n = (residueIndexOf n t).val ↔ ∃ u : ℤ, x = t+(n : ℤ)*u := by
@@ -40,7 +41,7 @@ private theorem residueIndexOf_iff (n : ℕ) [NeZero n] (x t : ℤ) :
 private theorem cuspRowColumn_iff {m : ℕ} [NeZero (9*m)] (p j : Fin (9*m)) (h : ℤ) :
     cuspRowColumn p h = j ↔ ∃ v : ℤ, (j.val : ℤ) = p.val+9*h+9*(m : ℤ)*v := by
   have hcast : ((ZMod.finEquiv (9*m)) j : ZMod (9*m)) = (j.val : ZMod (9*m)) := by
-    have h := finEquiv_symm_val ((ZMod.finEquiv (9*m)) j)
+    have h := ZMod.finEquiv_symm_val ((ZMod.finEquiv (9*m)) j)
     rw [RingEquiv.symm_apply_apply] at h
     rw [h, ZMod.natCast_zmod_val]
   rw [cuspRowColumn, ← (ZMod.finEquiv (9*m)).injective.eq_iff, RingEquiv.apply_symm_apply, hcast]

@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Correction.Basic
+import FormalNeighborhoods.Analysis.NormalTaylorSum
 import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!
@@ -14,6 +15,8 @@ to any fixed cusp coefficient.
 public section
 noncomputable section
 namespace DegreeNine
+
+open FormalNeighborhoods (rationalLaurent rationalLaurent_coeff)
 
 open Filter PowerSeries TauCeti.meromorphicGerms
 open scoped Topology
@@ -65,7 +68,7 @@ theorem rationalCusp_tsum_of_nat_shift {ι : Type*} {S : Set ℂ} (hS : IsOpen S
   have hB (i : ι) (z : ℂ) (hz : z ∈ S) : ‖G i z‖ ≤ u i := by
     simp only [G, norm_mul, norm_pow]
     exact hb i z hz
-  obtain ⟨hA, hT⟩ := rational_taylorSeries_tsum hS h0 hu hG hB hQ s hcut
+  obtain ⟨hA, hT⟩ := FormalNeighborhoods.rational_taylorSeries_tsum hS h0 hu hG hB hQ s hcut
   exact rationalCusp_of_taylorSeries hA hT
 
 /-- The same normal-sum criterion after factoring out a common Laurent

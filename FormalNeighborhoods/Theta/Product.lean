@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Completion.Equation
+public import FormalNeighborhoods.Theta.Fourier
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 

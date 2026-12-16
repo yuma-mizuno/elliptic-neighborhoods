@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Completion.Parameters
 public import FormalNeighborhoods.Completion.Weight
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas

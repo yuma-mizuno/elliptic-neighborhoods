@@ -2,6 +2,7 @@ module
 
 public import FormalNeighborhoods.DegreeNine.Plane.Model
 public import FormalNeighborhoods.Theta.Cubic.Geometry
+public import FormalNeighborhoods.Theta.Cubic.Basis
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.LinearAlgebra.Matrix.Basis
@@ -16,6 +17,7 @@ namespace DegreeNine
 
 open Matrix MvPolynomial
 open FormalNeighborhoods
+open FormalNeighborhoods.CubicPresentation (weierstrassBasis weierstrassBasis_apply)
 
 /-- The degree-three theta sections giving the plane embedding of the elliptic curve at `τ`. -/
 abbrev EllipticSections (τ : UpperHalfPlane) := TauCeti.thetaSections 3 τ 0 0
@@ -30,20 +32,6 @@ private theorem planeFourierBasis_apply (τ : UpperHalfPlane) (i : Fin 3) :
     planeFourierBasis τ i = theta τ τ.im_pos i := by
   simp only [planeFourierBasis, Module.Basis.unitsSMul_apply, Units.smul_def, theta]
   rfl
-
-/-- The degree-three theta basis associated with the Weierstrass presentation of the elliptic curve.
--/
-def weierstrassBasis (τ : UpperHalfPlane) :
-    Module.Basis (Fin 3) ℂ (EllipticSections τ) :=
-  let d : Data := ⟨3, by decide, τ, τ.im_pos⟩
-  thetaBasisByOrder d 1 Nat.one_pos
-
-theorem weierstrassBasis_apply (τ : UpperHalfPlane) (i : Fin 3) :
-    weierstrassBasis τ i = CubicPresentation.sectionAt τ i := by
-  have : FiniteDimensional ℂ (EllipticSections τ) := Module.Finite.of_basis (planeFourierBasis τ)
-  unfold weierstrassBasis thetaBasisByOrder
-  rw [coe_basisOfLinearIndependentOfCardEqFinrank']
-  fin_cases i <;> simp [poleVector, poleIndex, poleExponentX, poleExponentY, CubicPresentation.sectionAt]
 
 /-- Conversion from the Fourier coordinate vector to the Weierstrass coordinate vector. -/
 def planeChange (τ : UpperHalfPlane) : Matrix (Fin 3) (Fin 3) ℂ :=

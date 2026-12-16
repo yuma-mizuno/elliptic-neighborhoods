@@ -1,6 +1,8 @@
 module
 
-public import FormalNeighborhoods.Theta.Cubic.Presentation
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Sections
 
 /-! # Evaluation of weighted homogeneous expressions in theta sections -/
 

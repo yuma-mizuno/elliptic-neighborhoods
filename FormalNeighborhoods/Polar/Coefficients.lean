@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Polar.Defs
 public import FormalNeighborhoods.Formal.Wall.ConstantTerm
 public import FormalNeighborhoods.Polar.Slope.Basic
 

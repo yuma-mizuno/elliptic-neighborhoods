@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Consequences
+public import FormalNeighborhoods.DegreeNine.Completion.Construction
 
 /-!
 # Scalar primitives for the completion

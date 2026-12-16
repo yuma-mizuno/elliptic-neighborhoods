@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Cylinder.Defs
 public import FormalNeighborhoods.Analytic.Boundary.Basic
 
 /-! Equivariant isomorphisms descend along cylinder presentations. -/

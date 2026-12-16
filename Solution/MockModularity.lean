@@ -1,5 +1,7 @@
 module
 
+public import FormalNeighborhoods.DegreeNine.Modular.Reduction
+public import FormalNeighborhoods.DegreeNine.Plane.Comparison
 public import FormalNeighborhoods.DegreeNine.Modular.Vector
 public import FormalNeighborhoods.DegreeNine.Shadow.Depth
 public import FormalNeighborhoods.DegreeNine.Fourier.Coefficients

@@ -14,25 +14,10 @@ through the coefficient cutoffs.
 @[expose] public section
 namespace DegreeNine.Finite
 
-/-- The precomputed lists of slope-grid indices for cutoffs through height five, with an empty list
-above height five. -/
-def gridFast : ℕ → List ℕ
-  | 0 => []
-  | 1 => [29,89,149,209,269,329,389,449,509]
-  | 2 => [29,59,89,119,149,179,209,239,269,299,329,359,389,419,449,479,509,539]
-  | 3 => [9,29,49,59,69,89,109,119,129,149,169,179,189,209,229,239,249,269,289,299,309,329,349,359,369,389,409,419,429,449,469,479,489,509,529,539]
-  | 4 => [9,14,29,44,49,59,69,74,89,104,109,119,129,134,149,164,169,179,189,194,209,224,229,239,249,254,269,284,289,299,309,314,329,344,349,359,369,374,389,404,409,419,429,434,449,464,469,479,489,494,509,524,529,539]
-  | 5 => [5,9,14,17,29,41,44,49,53,59,65,69,74,77,89,101,104,109,113,119,125,129,134,137,149,161,164,169,173,179,185,189,194,197,209,221,224,229,233,239,245,249,254,257,269,281,284,289,293,299,305,309,314,317,329,341,344,349,353,359,365,369,374,377,389,401,404,409,413,419,425,429,434,437,449,461,464,469,473,479,485,489,494,497,509,521,524,529,533,539]
-  | _ => []
-
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in
 theorem gridFast_eq {N : ℕ} (h : N ≤ 5) : gridFast N = grid N := by
   interval_cases N <;> decide +kernel
-
-/-- The ordered product of finite wall flows on a polar jet. -/
-def step (W : ℕ → ℤ → Poly) (a N m : ℕ) (U : Jet) : Jet :=
-  ((gridFast N).map slopeAt).foldr (fun s V ↦ flow V (rayAt W m s) a N m) U
 
 /-- The finite and formal ordered wall products agree through the assigned cusp precision. -/
 theorem step_precision {top : ℕ} (hm : 2 ≤ top) (hM : top ≤ 5)

@@ -23,6 +23,9 @@ noncomputable section
 
 @[simp] theorem series_zero : zero.series = 0 := eval_nil _
 
+theorem series_of_empty {P : Poly} (h : P.terms.isEmpty) : P.series = 0 := by
+  rw [Poly.series,List.isEmpty_iff.mp h,Poly.eval_nil]
+
 @[simp] theorem series_single (i a : ℤ) : (single i a).series = HahnSeries.single i (a : ℚ) := by
   simp [series, single, den]
 

@@ -10,7 +10,7 @@ import Mathlib.Data.Nat.Choose.Sum
 Changing the sign of the Hamiltonian inverts its polar flow under the positive-order hypothesis that defines the formal exponential.
 -/
 
-public section
+@[expose] public section
 noncomputable section
 namespace FormalNeighborhoods
 
@@ -114,5 +114,36 @@ theorem poleFlow_inverse (a : ℕ) {H U : Series} (eH : Entire H) (eU : Entire U
   · intro j _ hj
     simp [hj]
   · simp
+
+/-- Ordered product of the wall flows acting on a pole numerator. -/
+abbrev foldWalls {d : Data} (h : Walls d) (a : ℕ)
+    (ss : List ℚ) (U : Series) :=
+  ss.foldr (fun s : ℚ ↦ poleFlow a (wall h s)) U
+
+/-- Ordered product of the flows with negated Hamiltonians, in the given order. -/
+abbrev foldInverseWalls {d : Data} (h : Walls d) (a : ℕ)
+    (ss : List ℚ) (U : Series) :=
+  ss.foldr (fun s : ℚ ↦ poleFlow a (-wall h s)) U
+
+private theorem foldInverse_entire {d : Data} (h : Walls d) (a : ℕ)
+    (ss : List ℚ) {U : Series} (eU : Entire U) : Entire (foldInverseWalls h a ss U) := by
+  induction ss with
+  | nil => exact eU
+  | cons s ss ih =>
+    have eB : Entire (-wall h s) := fun j z ↦ by
+      rw [map_neg]
+      exact (entire_wall h s j z).neg
+    exact eB.poleFlow ih a
+
+/-- Reversing the list and changing all signs inverts the ordered product. -/
+theorem foldWalls_inverse {d : Data} (h : Walls d) (a : ℕ)
+    (ss : List ℚ) {U : Series} (eU : Entire U) :
+    foldWalls h a ss.reverse (foldInverseWalls h a ss U) = U := by
+  induction ss with
+  | nil => rfl
+  | cons s ss ih =>
+    simp only [List.reverse_cons, List.foldr_append, List.foldr_cons, List.foldr_nil]
+    rw [poleFlow_inverse a (entire_wall h s) (foldInverse_entire h a ss eU) (coeff_wall_zero h s)]
+    exact ih
 
 end FormalNeighborhoods

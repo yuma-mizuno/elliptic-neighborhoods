@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Coefficient.Bounds
+public import Mathlib.Data.Matrix.Mul
 public import TauCeti.RingTheory.LaurentSeries.Multiplication
 
 /-!
@@ -14,11 +14,11 @@ the solution in the same window.
 
 public section
 noncomputable section
-namespace DegreeNine
+namespace FormalNeighborhoods
 
 open Matrix Finset
 
-/-- In the normalized cusp system, the nonconstant matrix acts by a finite
+/-- In a normalized Laurent system, the nonconstant matrix acts by a finite
 convolution involving strictly earlier indices. -/
 theorem normalized_system_coeff {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n]
     {B : Matrix n n (LaurentSeries R)} {x r : n → LaurentSeries R} {L : ℤ}
@@ -63,4 +63,4 @@ theorem normalized_system_coeff_unique {R n : Type*} [CommRing R] [Fintype n] [D
       rw [hBC i j e hl (by omega), ih (d-e-L).toNat (by omega) j (d-e) (by omega) rfl]
   exact fun i d hd ↦ hMain _ i d hd rfl
 
-end DegreeNine
+end FormalNeighborhoods

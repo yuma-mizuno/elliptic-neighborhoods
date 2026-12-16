@@ -2,6 +2,9 @@ module
 
 public import FormalNeighborhoods.DegreeNine.Modular.FullTransform
 public import FormalNeighborhoods.DegreeNine.Theta.Unary
+public import FormalNeighborhoods.DegreeNine.Shadow.Inversion
+public import FormalNeighborhoods.DegreeNine.Completion.Construction
+public import FormalNeighborhoods.DegreeNine.Wall.Reduction
 import TauCeti.Analysis.Complex.Sqrt
 
 /-! # Reduction of the degree-nine completion to the contracted theta kernel -/
@@ -36,7 +39,7 @@ private theorem atIndex_eq_residueFin {n : â„•} (hn : 0 < n) (x : Vec n) (p : â„
   rw [atIndex, dite_eq_right hn.ne']
   congr 1
   apply Fin.ext
-  rw [finEquiv_symm_val]
+  rw [ZMod.finEquiv_symm_val]
   have h := ZMod.val_intCast (n := n) p
   exact_mod_cast h.trans (residueFin_val n hn p).symm
 

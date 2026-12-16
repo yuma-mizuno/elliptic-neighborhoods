@@ -1,6 +1,7 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import TauCeti.Geometry.ComplexAnalyticSpace.OpenSubspace
+
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
 public import Mathlib.Topology.Sheaves.Functors
 

@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Cusp.Precision
+public import FormalNeighborhoods.DegreeNine.Cusp.Series.Arithmetic
 
 /-!
 # Precision of Laurent jets under wall actions
@@ -15,12 +16,6 @@ noncomputable section
 namespace DegreeNine
 
 open FormalNeighborhoods.LaurentDifference
-
-theorem CuspAgree.sum {ι : Type*} (s : Finset ι) {U V : ι → CuspSeries} {B : ℤ}
-    (h : ∀ i ∈ s, CuspAgree B (U i) (V i)) : CuspAgree B (∑ i ∈ s, U i) (∑ i ∈ s, V i) := by
-  intro n hn
-  rw [HahnSeries.coeff_sum,HahnSeries.coeff_sum]
-  exact Finset.sum_congr rfl fun i hi ↦ h i hi n hn
 
 private theorem lower_order_sum {ι : Type*} (s : Finset ι) {U : ι → CuspSeries} {b : ℤ}
     (h : ∀ i ∈ s, (b : WithTop ℤ) ≤ (U i).orderTop) :

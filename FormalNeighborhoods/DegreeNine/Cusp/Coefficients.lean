@@ -1,7 +1,6 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Fourier.Rationality
-public import FormalNeighborhoods.DegreeNine.Cusp.TestBounds
+public import FormalNeighborhoods.DegreeNine.Cusp.Wall.Induction
 
 /-!
 # From ramified wall coefficients to Fourier coefficients
@@ -15,13 +14,16 @@ public section
 noncomputable section
 namespace DegreeNine
 
+open FormalNeighborhoods (rationalLaurent rationalLaurent_coeff laurentQExpansion_eq_cusp_germ)
+
 open Function Filter UpperHalfPlane TauCeti.UpperHalfPlane
-open scoped Topology
+open scoped Manifold Topology
 
 /-- A width-one Fourier coefficient of the untwist equals the ramified wall coefficient at the
 index shifted by the translation phase. -/
 theorem fourier_coeff_eq_wall_series {W m L : ℕ} (hm : 2 ≤ m)
     (hW : 0 < W) (hWL : W = 18*m*(m-1)*L) (k : Fin m)
+    (hol : MDiff (untwist k)) (per : Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1)
     (h : RationalCusp (fun q ↦ g (Periodic.invQParam W q) m k)) (n : ℤ) :
     (fourier k).coeff n = (h.series.coeff ((W : ℤ)*n-(cuspPhaseShift m k.val L : ℤ)) : ℂ) := by
   let F : ℍ → ℂ := fun τ ↦ g τ m k
@@ -44,12 +46,10 @@ theorem fourier_coeff_eq_wall_series {W m L : ℕ} (hm : 2 ≤ m)
   have hP' : laurentQExpansion (cuspWidth m L) F = rationalLaurent h.series := by
     conv_lhs => rw [← cuspWidth_cast hm hWL]
     exact hP
-  have hR := (untwist_root_cusp_of_wall_laurent hm k hL h.series hM hP').2
-  rw [← cuspWidth_cast hm hWL] at hR
-  obtain ⟨hPer,hM',-⟩ := fourier_expansion m k
+  obtain ⟨hRoot, hR⟩ := untwist_root_cusp_of_wall_laurent hm k hL h.series hM hP'
+  rw [← cuspWidth_cast hm hWL] at hRoot hR
   let D : ℕ+ := ⟨W,hW⟩
-  have hExpand := laurentQExpansion_pnat_mul hPer hM' D
-  simp only [mul_one] at hExpand
+  obtain ⟨_, hExpand⟩ := untwist_expansion_root_cusp k hol per D hRoot
   have hCoeff := congrArg (fun P : LaurentSeries ℂ ↦ P.coeff ((W : ℤ)*n)) (hExpand.symm.trans hR)
   change (LaurentSeries.expand ℂ D (fourier k)).coeff ((D : ℕ)*n) = _ at hCoeff
   rw [LaurentSeries.coeff_expand_mul,rationalLaurent_coeff,HahnSeries.coeff_single_mul,one_mul] at hCoeff
@@ -78,6 +78,7 @@ theorem coefficients_of_order_bound {m : ℕ} (k : Fin m) (r : ℚ) (c : Fin 7 �
 ramified wall coefficients and their lower order. -/
 theorem coefficients_of_wall_series {W m L : ℕ} (hm : 2 ≤ m)
     (hW : 0 < W) (hWL : W = 18*m*(m-1)*L) (k : Fin m)
+    (hol : MDiff (untwist k)) (per : Periodic (untwist k ∘ UpperHalfPlane.ofComplex) 1)
     (h : RationalCusp (fun q ↦ g (Periodic.invQParam W q) m k))
     (j : ℤ) (r : ℚ) (c : Fin 7 → ℚ)
     (hPhase : phase m k.val + (j : ℚ) = r) (hc : c 0 ≠ 0)
@@ -90,8 +91,8 @@ theorem coefficients_of_wall_series {W m L : ℕ} (hm : 2 ≤ m)
   · intro i hi
     have hw : (0 : ℤ) < W := by exact_mod_cast hW
     have hi' := sub_lt_sub_right (mul_lt_mul_of_pos_left hi hw) (cuspPhaseShift m k.val L : ℤ)
-    rw [fourier_coeff_eq_wall_series hm hW hWL k h i, hZero _ hi',Rat.cast_zero]
+    rw [fourier_coeff_eq_wall_series hm hW hWL k hol per h i, hZero _ hi',Rat.cast_zero]
   · intro i
-    rw [fourier_coeff_eq_wall_series hm hW hWL k h _, hCoeff i]
+    rw [fourier_coeff_eq_wall_series hm hW hWL k hol per h _, hCoeff i]
 
 end DegreeNine

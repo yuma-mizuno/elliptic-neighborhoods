@@ -14,6 +14,8 @@ equality, arithmetic, and finite sums.
 noncomputable section
 namespace DegreeNine
 
+open FormalNeighborhoods (rationalLaurent rationalLaurent_coeff)
+
 open Filter TauCeti.meromorphicGerms
 open scoped Topology
 

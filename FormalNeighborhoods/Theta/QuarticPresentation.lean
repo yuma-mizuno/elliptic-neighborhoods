@@ -1,6 +1,11 @@
 module
 
+public import FormalNeighborhoods.Theta.Presentation.Defs
+public import FormalNeighborhoods.Theta.Bracket.SmallHeights
+public import FormalNeighborhoods.Theta.Graded
 public import FormalNeighborhoods.Theta.WeightedEvaluation
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import TauCeti.Analysis.Complex.Theta.Vanishing
 
 /-! # The two quadrics presenting the degree-four theta ring -/
@@ -61,7 +66,7 @@ private theorem equations_homogeneous (τ : UpperHalfPlane) (i : Fin 2) :
 private theorem term_evaluate (τ : UpperHalfPlane) (m a b c d : ℕ)
     (ht : a+b+c+d = m) (hbc : 2*(b+2*d)+3*c ≤ 4*m) :
     evaluate τ (term a b c d) = (monomialSection τ (4*m) (b+2*d) c hbc).val := by
-  apply CubicPresentation.evaluate_eq_off τ (differentiable_evaluate τ _)
+  apply EllipticPoleBasis.evaluate_eq_off τ (differentiable_evaluate τ _)
     (TauCeti.mem_thetaSections_iff.mp (monomialSection τ _ _ _ _).property).1
   intro z hz
   rw [evaluate_functions_at, monomialSection_apply _ _ _ _ _ hz]
@@ -90,7 +95,7 @@ private theorem equations_evaluate (τ : UpperHalfPlane) (i : Fin 2) : evaluate 
       term_evaluate τ 2 1 0 0 1 (by decide) (by decide)]
     exact sub_self _
   · change evaluate τ (secondEquation τ) = 0
-    apply CubicPresentation.evaluate_eq_off τ (differentiable_evaluate τ _) (differentiable_const 0)
+    apply EllipticPoleBasis.evaluate_eq_off τ (differentiable_evaluate τ _) (differentiable_const 0)
     intro z hz
     simp only [secondEquation, map_sub, map_mul, eval₂Hom_C]
     rw [term_evaluate τ 2 0 0 2 0 (by decide) (by decide),
@@ -136,7 +141,7 @@ private theorem image_homogeneous (τ : UpperHalfPlane) (m : ℕ) :
       have hbc : 2*(b+2*k)+3*c ≤ 4*m := by have := poleIndex_le i; omega
       refine ⟨term a b c k, hsum ▸ term_homogeneous a b c k, ?_⟩
       rw [term_evaluate τ m a b c k hsum hbc]
-      apply CubicPresentation.evaluate_eq_off τ
+      apply EllipticPoleBasis.evaluate_eq_off τ
         (TauCeti.mem_thetaSections_iff.mp (monomialSection τ _ _ _ _).property).1
         (TauCeti.mem_thetaSections_iff.mp (T i).property).1
       intro z hz
@@ -293,7 +298,7 @@ private theorem evaluation_kernel (τ : UpperHalfPlane) :
   have hs : ∑ m ∈ M, evaluate τ (homogeneousComponent m p) = 0 := by
     rw [← map_sum, he]
     exact hp
-  have hh := CubicPresentation.sum_theta_sections_eq_zero 4 (by decide) τ M
+  have hh := sum_theta_sections_eq_zero 4 (by decide) τ M
     (fun m ↦ evaluate τ (homogeneousComponent m p))
     (fun m _ ↦ evaluate_mem τ (homogeneousComponent_isHomogeneous _ _)) hs
   rw [← he]

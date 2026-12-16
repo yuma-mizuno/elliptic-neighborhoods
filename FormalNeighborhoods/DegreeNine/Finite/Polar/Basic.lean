@@ -1,6 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Polar.Correction
+import FormalNeighborhoods.DegreeNine.Cusp.TestBounds
 
 /-!
 # Precision of finite polar lifts

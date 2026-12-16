@@ -1,5 +1,7 @@
 module
 
+public import FormalNeighborhoods.Analytic.Rees.Defs
+public import FormalNeighborhoods.Theta.Presentation.Defs
 public import FormalNeighborhoods.Theta.LiftableWalls
 public import FormalNeighborhoods.Completion.Polynomial
 

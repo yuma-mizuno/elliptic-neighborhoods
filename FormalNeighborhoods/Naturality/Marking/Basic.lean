@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Naturality.Marking.Defs
 
 /-! The affine base map and inverse of a marking. -/
 

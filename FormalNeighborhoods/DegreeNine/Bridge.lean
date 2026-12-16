@@ -1,7 +1,8 @@
 module
 
+public import FormalNeighborhoods.Algebra.ZMod
+public import FormalNeighborhoods.Polar.Defs
 public import FormalNeighborhoods.DegreeNine.Basic
-public import FormalNeighborhoods.Basic
 
 /-!
 # Degree-nine wall coordinates and the general formal theory
@@ -64,12 +65,6 @@ theorem eq_slopes_of_spec {τ : ℂ} {hτ : 0 < τ.im} {M : ℕ} {ss : List ℚ}
     (fun s ↦ (hs.2 s).trans (ht.2 s).symm)
   exact hp.eq_of_sortedLE hs.1.sortedLT.sortedLE ht.1.sortedLT.sortedLE
 
-theorem finEquiv_symm_val {n : ℕ} [NeZero n] (x : ZMod n) :
-    ((ZMod.finEquiv n).symm x).val = x.val := by
-  cases n with
-  | zero => exact (NeZero.ne 0 rfl).elim
-  | succ n => rfl
-
 theorem atIndex_nat_lt {n p : ℕ} (x : Vec n) (hp : p < n) :
     atIndex x (p : ℤ) = x ⟨p, hp⟩ := by
   have hn : n ≠ 0 := (Nat.zero_lt_of_lt hp).ne'
@@ -77,7 +72,7 @@ theorem atIndex_nat_lt {n p : ℕ} (x : Vec n) (hp : p < n) :
   rw [atIndex, dite_eq_right hn]
   apply congrArg x
   apply Fin.ext
-  rw [finEquiv_symm_val, Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hp]
+  rw [ZMod.finEquiv_symm_val, Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hp]
 
 private theorem atIndex_eq_entry {τ : ℂ} {hτ : 0 < τ.im} (w : Walls) (m : ℕ) (p : ℤ)
     (hm : 0 < m) :
@@ -86,7 +81,7 @@ private theorem atIndex_eq_entry {τ : ℂ} {hτ : 0 < τ.im} (w : Walls) (m : �
   let : NeZero (9 * m) := ⟨hn.ne'⟩
   have he : (((ZMod.finEquiv (9 * m)).symm (p : ZMod (9 * m))).val : ℤ) =
       p % (↑(9 * m) : ℤ) := by
-    rw [finEquiv_symm_val, ZMod.val_intCast]
+    rw [ZMod.finEquiv_symm_val, ZMod.val_intCast]
   have hv : ((ZMod.finEquiv (9 * m)).symm (p : ZMod (9 * m))).val =
       (p % (↑(9 * m) : ℤ)).toNat := by rw [← he, Int.toNat_natCast]
   have hb : (p % (↑(9 * m) : ℤ)).toNat < 9 * m :=

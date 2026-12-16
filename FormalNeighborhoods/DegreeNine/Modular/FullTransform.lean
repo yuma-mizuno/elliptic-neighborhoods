@@ -1,7 +1,7 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Modular.Marking
-public import FormalNeighborhoods.DegreeNine.Consequences
+public import FormalNeighborhoods.DegreeNine.Plane.Reconstruction
 public import FormalNeighborhoods.Naturality.Criterion
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Analysis.Complex.Periodic.Basic

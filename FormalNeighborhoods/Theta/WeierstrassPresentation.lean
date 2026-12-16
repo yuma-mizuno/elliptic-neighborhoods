@@ -1,6 +1,10 @@
 module
 
+public import FormalNeighborhoods.Theta.Presentation.Defs
+public import FormalNeighborhoods.Theta.Bracket.SmallHeights
+public import FormalNeighborhoods.Theta.Graded
 public import FormalNeighborhoods.Theta.WeightedEvaluation
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 import TauCeti.Analysis.Complex.Theta.Vanishing
 
 /-! # Weighted Weierstrass presentations in degrees one and two -/
@@ -97,7 +101,7 @@ private theorem homogeneous_equation (e : Degree) (τ : UpperHalfPlane) :
 private theorem term_evaluate (e : Degree) (τ : UpperHalfPlane) (m a b c : ℕ)
     (ht : a + xWeight e * b + yWeight e * c = m) (hbc : 2*b + 3*c ≤ baseDegree e*m) :
     evaluate e τ (term a b c) = (monomialSection τ (baseDegree e*m) b c hbc).val := by
-  apply CubicPresentation.evaluate_eq_off τ (differentiable_evaluate e τ _)
+  apply EllipticPoleBasis.evaluate_eq_off τ (differentiable_evaluate e τ _)
     (TauCeti.mem_thetaSections_iff.mp (monomialSection τ _ _ _ _).property).1
   intro z hz
   rw [evaluate_functions_at, monomialSection_apply _ _ _ _ _ hz]
@@ -117,7 +121,7 @@ private theorem term_evaluate (e : Degree) (τ : UpperHalfPlane) (m a b c : ℕ)
   ring
 
 private theorem equation_evaluate (e : Degree) (τ : UpperHalfPlane) : evaluate e τ (equation e τ) = 0 := by
-  apply CubicPresentation.evaluate_eq_off τ (differentiable_evaluate e τ _) (differentiable_const 0)
+  apply EllipticPoleBasis.evaluate_eq_off τ (differentiable_evaluate e τ _) (differentiable_const 0)
   intro z hz
   simp only [equation, map_sub, map_mul, eval₂Hom_C]
   rw [term_evaluate e τ (bPower e) 0 0 2 (by cases e <;> decide) (by cases e <;> decide),
@@ -160,7 +164,7 @@ private theorem image_weighted (e : Degree) (τ : UpperHalfPlane) (m : ℕ) :
       have hbc : 2*b+3*c ≤ baseDegree e*m := hr.trans_le (poleIndex_le i)
       refine ⟨term a b c, hsum ▸ term_homogeneous e a b c, ?_⟩
       rw [term_evaluate e τ m a b c hsum hbc]
-      apply CubicPresentation.evaluate_eq_off τ
+      apply EllipticPoleBasis.evaluate_eq_off τ
         (TauCeti.mem_thetaSections_iff.mp (monomialSection τ _ _ _ _).property).1
         (TauCeti.mem_thetaSections_iff.mp (T i).property).1
       intro z hz
@@ -315,7 +319,7 @@ private theorem evaluation_kernel (e : Degree) (τ : UpperHalfPlane) :
   have hs : ∑ m ∈ M, evaluate e τ (weightedHomogeneousComponent (weights e) m p) = 0 := by
     rw [← map_sum, he]
     exact hp
-  have hh := CubicPresentation.sum_theta_sections_eq_zero (baseDegree e) (baseDegree_pos e) τ M
+  have hh := sum_theta_sections_eq_zero (baseDegree e) (baseDegree_pos e) τ M
     (fun m ↦ evaluate e τ (weightedHomogeneousComponent (weights e) m p))
     (fun m _ ↦ evaluate_weighted_homogeneous τ _ _ _ (generators_mem e τ)
       (weightedHomogeneousComponent_isWeightedHomogeneous _ _)) hs

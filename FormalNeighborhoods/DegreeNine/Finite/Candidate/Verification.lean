@@ -1,23 +1,38 @@
 module
 
 public import FormalNeighborhoods.DegreeNine.Finite.Induction
-public import FormalNeighborhoods.DegreeNine.Finite.Candidate.Values
-public import FormalNeighborhoods.DegreeNine.Cusp.Coefficients
+public import FormalNeighborhoods.DegreeNine.Finite.Candidate.Basic
 
 /-!
-# From certified wall rows to the first seven Fourier coefficients
+# Certification of the candidate wall table
 
 A verified table agrees with the true cusp series through the row cutoffs.
-At an independent index its leading exponent and first seven entries give
-the corresponding width-one Fourier data after untwisting.
 -/
 
 @[expose] public section
 noncomputable section
 namespace DegreeNine.Finite
 
-open Function Filter
-open scoped Topology
+/-- The table satisfies the support and symmetry conditions of the reduced wall rows. -/
+theorem candidate_reduced (m : ℕ) :
+    CuspReduced (fun p : Fin (9*m) ↦ (candidate m (p.val : ℤ)).series) := by
+  intro p
+  rcases canonicalIndex_independent p with ⟨k,hk,hp⟩
+  have hm₀ : 0 < m := by have := p.isLt; omega
+  change (candidate m (p.val : ℤ)).series =
+    if 3 ∣ p.val then (candidate m ((canonicalIndex p).val : ℤ)).series else 0
+  by_cases hm : m ≤ 5
+  · have hRep : candidate m ((canonicalIndex p).val : ℤ) = independentCandidate m k := by
+      rw [hp, Int.natCast_mul]
+      exact candidate_independent hm hm₀ hk
+    have hIndex : min ((p.val/3)%m) (m-((p.val/3)%m)) = k := by
+      change 3 * min ((p.val/3)%m) (m-((p.val/3)%m)) = 3*k at hp
+      omega
+    rw [candidate_nat, hRep, hIndex]
+    by_cases h : 3 ∣ p.val
+    · rw [ite_eq_left h, ite_eq_left ⟨hm,h⟩]
+    · simp [h,hm]
+  · simp [candidate,hm]
 
 /-- The finite candidate has been compared with each actual wall row to the
 precision required by the higher rows. -/
@@ -39,39 +54,5 @@ theorem candidate_verified_of_residuals (RHS : (m : ℕ) → Fin (9*m) → Poly)
     fin_cases p <;> rfl
   rw [he]
   exact CuspAgree.refl _ _
-
-/-- A certified table determines the leading Fourier phase and the first seven coefficients of
-the independent reduced component. -/
-theorem coefficients_of_verified_table (hTable : CandidateVerified)
-    {m : ℕ} (hm : 2 ≤ m) (hM : m ≤ 5) (k : Fin m) (hk : k.val ≤ m/2)
-    (j : ℤ) (r : ℚ) (c : Fin 7 → ℚ)
-    (hPhase : phase m k.val + (j : ℚ) = r) (hc : c 0 ≠ 0)
-    (hCut : 1080*(j+6) - cuspPhaseShift m k.val (matrixRamification m) ≤ cutoff m)
-    (hCandidate : CandidateFirstSeven m k.val
-      (1080*j - cuspPhaseShift m k.val (matrixRamification m)) c) :
-    (fourier k).order = j ∧ phase m k.val + ((fourier k).order : ℚ) = r ∧
-      ∀ i : Fin 7, (fourier k).coeff (j + (i.val : ℤ)) = (c i : ℂ) := by
-  let p : Fin (9*m) := ⟨3*k.val, by have := k.isLt; omega⟩
-  obtain ⟨H,hH⟩ := hTable m hM p
-  have hg : (fun q ↦ walls (Periodic.invQParam 1080 q) m p) =ᶠ[𝓝[≠] (0 : ℂ)]
-      (fun q ↦ g (Periodic.invQParam 1080 q) m k) := by
-    exact Eventually.of_forall fun q ↦ (g_eq_wall (Periodic.invQParam 1080 q) k).symm
-  let H' := H.congr hg
-  have hEq : CuspAgree (cutoff m) H'.series (independentCandidate m k.val).series := by
-    rw [← H.series_congr H' hg]
-    have he : candidate m (p.val : ℤ) = independentCandidate m k.val := by
-      change candidate m ((3*k.val : ℕ) : ℤ) = _
-      rw [Int.natCast_mul]
-      exact candidate_independent hM (by omega) hk
-    simpa only [he] using hH
-  apply coefficients_of_wall_series hm (by decide : 0 < (1080 : ℕ)) (matrixRamification_width hm hM)
-    k H' j r c hPhase hc
-  · intro i hi
-    rw [hEq i (by omega),hCandidate.1 i hi]
-  · intro i
-    have hi : (i.val : ℤ) ≤ 6 := by have := i.isLt; omega
-    rw [hEq _ (by omega)]
-    convert hCandidate.2 i using 2
-    ring
 
 end DegreeNine.Finite

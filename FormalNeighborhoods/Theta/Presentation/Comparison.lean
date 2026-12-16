@@ -510,7 +510,7 @@ private theorem degreeOne_component_eval_zero (d : Data) {p : MvPolynomial (Fin 
     rw [← map_sum]
     change degreeOneEval d (∑ j ∈ Finset.range (p.totalDegree+1), homogeneousComponent j p) = 0
     rw [sum_homogeneousComponent,hp]
-  have h := CubicPresentation.sum_theta_sections_eq_zero d.n d.hn τ S
+  have h := sum_theta_sections_eq_zero d.n d.hn τ S
     (fun j ↦ degreeOneEval d (homogeneousComponent j p)) (fun j _ ↦ he j) hs
   by_cases hm : m ∈ S
   · exact h m hm

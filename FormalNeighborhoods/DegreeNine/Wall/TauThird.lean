@@ -155,7 +155,7 @@ private theorem atIndex_secondThirdRows (w : Walls) (m : ℕ) (p : ℤ) :
   · let hn : NeZero (9*m) := ⟨by omega⟩
     have hmod : ((((ZMod.finEquiv (9*m)).symm (p : ZMod (9*m))).val : ℤ) : ZMod (9*m)) =
         (p : ZMod (9*m)) := by
-      rw [finEquiv_symm_val, Int.cast_natCast, ZMod.natCast_zmod_val]
+      rw [ZMod.finEquiv_symm_val, Int.cast_natCast, ZMod.natCast_zmod_val]
     simp only [atIndex, dite_eq_right (NeZero.ne (9*m)), secondThirdRows, Int.cast_sub, Int.cast_mul,
       Int.cast_ofNat, Int.cast_natCast]
     congr 2

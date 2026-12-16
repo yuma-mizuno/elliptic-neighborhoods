@@ -1,6 +1,9 @@
 module
 
-public import FormalNeighborhoods.DegreeNine.Fourier.Expansion
+public import Mathlib.Data.Rat.Cast.Order
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Bounds for finite cusp coefficient windows

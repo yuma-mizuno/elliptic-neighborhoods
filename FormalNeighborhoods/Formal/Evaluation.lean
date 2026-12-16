@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Formal.Series
 import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!

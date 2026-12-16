@@ -1,6 +1,6 @@
 module
 
-public import FormalNeighborhoods.Basic
+public import FormalNeighborhoods.Theta.Coordinates
 
 /-! Wall functionals and the Gaussian-normalized theta basis. -/
 

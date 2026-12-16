@@ -1,5 +1,6 @@
 module
 
+public import FormalNeighborhoods.Completion.Parameters
 public import FormalNeighborhoods.Completion.Walls
 import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
