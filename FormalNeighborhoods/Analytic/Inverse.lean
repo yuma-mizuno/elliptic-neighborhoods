@@ -71,3 +71,18 @@ theorem exists_axisIso (ez : Entire Z) (ev : Entire V) (hz : coeff 0 Z = id)
   exact ⟨⟨f,g,e,by rw [eq,e']⟩,hf⟩
 
 end FormalNeighborhoods.Analytic
+
+namespace FormalNeighborhoods
+open CategoryTheory PowerSeries
+
+/-- A boundary-fixing chart with nowhere-vanishing leading multiplier induces
+an automorphism of the entire tower of thickenings. -/
+theorem ChartMap.exists_axisIso {B : ChartMap} (ez : Entire B.Z) (er : Entire B.R)
+    (hz : coeff 0 B.Z = id) (hc : ∀ z, coeff 0 B.R z ≠ 0) :
+    ∃ L : formalPlane ≅ formalPlane, HasCoordinates L.hom B.Z (X * B.R) := by
+  apply Analytic.exists_axisIso ez (Entire.X.mul er) hz (coeff_zero_X_mul _)
+  intro z
+  rw [show 1 = 0+1 from rfl, coeff_succ_X_mul]
+  exact hc z
+
+end FormalNeighborhoods

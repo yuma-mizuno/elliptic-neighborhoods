@@ -104,4 +104,37 @@ example (z : ℂ) :
   rw [he 0,he 1,he 2,Series.base,add_mul,mul_add,mul_add,← map_mul]
   simp [coeff_C,coeff_X,coeff_mul_C,pow_two,two_mul]
 
+/-- The classification input supplies enough data to construct adapted coordinates
+on its cover, without choosing a density or an automorphism in advance. -/
+example (A : MarkedNeighborhood d) :
+    ∃ (P : Cylinder d A.Y) (c : ℂ → ℂ),
+      P.e = A.e ∧ P.IsMarking c ∧ A.normal = P.normalJet c ∧
+      ∃! L : formalPlane ≅ formalPlane, ∃ u R : Series,
+        P.G.IsVolume u ∧ coeff 0 u = 1 ∧ coeff 0 R = c ∧ PeriodicSeries R ∧
+        euler R = (u - 1) * R ∧ HasCoordinates L.hom Series.base (X * R) := by
+  obtain ⟨P, c, he, hc, hn, hvol⟩ := A.adapted
+  exact ⟨P, c, he, hc, hn, hc.existsUnique_adaptedIso hvol⟩
+
+/-- Unit density needs only the prescribed linear change of normal coordinate. -/
+example (c : ℂ → ℂ) : (adaptedChart 1 c).R = C c := by
+  symm
+  apply adaptedChart_unique (by simp) (coeff_zero_C c)
+  rw [ChartMap.logJac_base_iff]
+  simp [euler]
+
+/-- A nonvanishing leading multiplier forces the density to have residue one. -/
+example {u : Series} {c : ℂ → ℂ} (hc : ∀ z, c z ≠ 0)
+    (h : ∃ B : ChartMap, B.Z = Series.base ∧ coeff 0 B.R = c ∧ B.logJac = u * B.R) :
+    coeff 0 u = 1 := by
+  obtain ⟨⟨Z, R⟩, rfl, hr, hJ⟩ := h
+  have he := (ChartMap.logJac_base_iff u R).mp hJ
+  have hev := congrArg (coeff 0) he
+  change coeff 0 R = c at hr
+  simp only [coeff_euler, coeff_zero_eq_constantCoeff_apply, map_mul, map_sub, map_one] at hev
+  simp only [← coeff_zero_eq_constantCoeff_apply, hr] at hev
+  funext z
+  have e := congrFun hev z
+  simp only [Nat.cast_zero, zero_mul, Pi.zero_apply, Pi.mul_apply, Pi.sub_apply] at e
+  exact sub_eq_zero.mp ((mul_eq_zero.mp e.symm).resolve_right (hc z))
+
 end FormalNeighborhoods.Checks

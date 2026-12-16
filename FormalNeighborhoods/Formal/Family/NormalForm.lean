@@ -127,19 +127,6 @@ private theorem joint_adapted {u : P → Series} {p : P} (hu : JointAnalyticAt u
   simp only [adaptedChart,coeff_mk]
   exact he m m z
 
-private theorem initial_wallStage (d : Data) (G : ChartMap) (μ : ℝ)
-    (hGZ : coeff 0 G.Z = fun z ↦ z + d.τ)
-    (eu : Entire u) (pu : PeriodicSeries u) (h₀ : coeff 0 u = 1) :
-    WallStage (d := d) G u 1 0 μ 1 (adaptedChart u 1) := by
-  have h := adaptedChart_regular eu pu (differentiable_const (1 : ℂ)) (fun _ ↦ rfl)
-  refine ⟨h.1,h.2.1,h.2.2.1,h.2.2.2,(adaptedChart_leading u 1).1,
-    (adaptedChart_leading u 1).2,adaptedChart_logJac u 1 h₀,?_⟩
-  intro j hj
-  rw [Nat.lt_one_iff.mp hj]
-  funext z
-  simp only [ChartMap.act, Series.coeff_zero_pull, (adaptedChart_leading u 1).1,
-    (standardChart_leading (0 : Walls d) μ).1, hGZ, id_eq]
-
 /-- Joint analytic dependence of a normalization with a varying logarithmic volume density. -/
 theorem normal_form_family_of_volume [FiniteDimensional ℂ P] {n : ℕ} (hn : 0 < n)
     {U : Set P} (hu : IsOpen U) {τ : P → ℂ} (τpos : ∀ p, 0 < (τ p).im)
@@ -165,8 +152,8 @@ theorem normal_form_family_of_volume [FiniteDimensional ℂ P] {n : ℕ} (hn : 0
     | zero =>
       refine ⟨fun p ↦ adaptedChart (u p) 1, fun _ ↦ 0, ?_, ?_, ?_⟩
       · intro p hp
-        exact initial_wallStage (d p) (G p) μ (hNorm p hp).leading_one.1
-          (eu p hp).entire (pu p hp) (h₀ p hp)
+        exact adaptedChart_wallStage (d := d p) (hNorm p hp).leading_one.1
+          (eu p hp).entire (pu p hp) (h₀ p hp) (differentiable_const (1 : ℂ)) (fun _ ↦ rfl) μ
       · exact fun p hp ↦ ⟨.base p,joint_adapted (eu p hp)⟩
       · exact fun _ _ _ _ ↦ analyticAt_const
     | succ m ih =>

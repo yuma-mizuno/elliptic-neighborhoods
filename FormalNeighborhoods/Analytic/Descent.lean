@@ -93,10 +93,7 @@ theorem descend_normalization (P : Cylinder d Y) (Q : Cylinder d Y')
       ∃ L : formalPlane ≅ formalPlane, HasCoordinates L.hom B.Z (PowerSeries.X * B.R) ∧
         P.p ≫ f.hom = L.hom ≫ Q.p := by
   have ⟨ez,er,pz,pr,hz,hr,_⟩ := hn
-  have hu (z : ℂ) : coeff 1 ((X : Series) * B.R) z ≠ 0 := by
-    rw [show 1 = 0+1 from rfl, coeff_succ_X_mul, hr]
-    exact hc.2.2.1 z
-  obtain ⟨L,hL⟩ := Analytic.exists_axisIso ez (Entire.X.mul er) hz (coeff_zero_X_mul _) hu
+  obtain ⟨L,hL⟩ := ChartMap.exists_axisIso ez er hz (by rw [hr]; exact hc.2.2.1)
   obtain ⟨f,ef,hf⟩ := P.descend_iso Q L (hL.first_equivariant P Q ez er pz pr)
     (hL.second_equivariant P Q hn hw)
   refine ⟨f,⟨P.boundary_descend Q hL hz ef,L,hL,ef⟩,?_⟩

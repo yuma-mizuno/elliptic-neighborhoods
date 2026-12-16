@@ -5,7 +5,11 @@ public import FormalNeighborhoods.Formal.Volume.Basic
 /-!
 # Volume-adapted formal coordinates
 
-Keeping the base coordinate fixed, a normalized volume and the leading normal multiplier determine all transverse coefficients of the chart.
+Keeping the base fixed, the change of normal variable v ↦ vR has logarithmic
+Jacobian u precisely when R + v ∂ᵥR = uR and R is a unit. For u₀ = 1 and
+R₀ = c, the coefficient of order m > 0 is determined by
+m Rₘ = ∑_{i=1}^m uᵢ Rₘ₋ᵢ. The recursion below corrects one coefficient at
+a time. The undivided equation makes sense even when c vanishes.
 -/
 
 @[expose] public section
@@ -29,6 +33,11 @@ private theorem volumeError_eq_zero_iff (u R : Series) :
   rw [volumeError, logJac_base, sub_eq_zero, sub_mul, one_mul]
   abel_nf
   constructor <;> intro h <;> linear_combination h
+
+/-- In fixed base coordinates the volume equation is a scalar Euler equation. -/
+theorem ChartMap.logJac_base_iff (u R : Series) :
+    (ChartMap.mk Series.base R).logJac = u * R ↔ euler R = (u - 1) * R := by
+  rw [← volumeError_eq_zero_iff, volumeError, sub_eq_zero]
 
 private theorem volumeError_coeff_zero (u R : Series) (h₀ : coeff 0 u = 1) :
     coeff 0 (volumeError u R) = 0 := by
@@ -179,5 +188,14 @@ theorem adaptedChart_unique {u R : Series} {c : ℂ → ℂ} (h₀ : coeff 0 u =
       funext z
       have hz : (j : ℂ) * (coeff j R z - coeff j (adaptedChart u c).R z) = 0 := congrFun h.symm z
       exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left (by exact_mod_cast hj.ne'))
+
+/-- A normalized density and prescribed leading multiplier determine a unique
+fixed-base solution of the undivided volume equation. -/
+theorem existsUnique_adaptedChart {u : Series} (h₀ : coeff 0 u = 1) (c : ℂ → ℂ) :
+    ∃! B : ChartMap, B.Z = Series.base ∧ coeff 0 B.R = c ∧ B.logJac = u * B.R := by
+  refine ⟨adaptedChart u c, ⟨rfl, (adaptedChart_leading u c).2,
+    adaptedChart_logJac u c h₀⟩, ?_⟩
+  rintro ⟨Z, R⟩ ⟨rfl, hR, hJac⟩
+  exact congrArg (ChartMap.mk Series.base) (adaptedChart_unique h₀ hR hJac)
 
 end FormalNeighborhoods

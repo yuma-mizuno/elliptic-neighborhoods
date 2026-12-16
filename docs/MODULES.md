@@ -35,6 +35,21 @@
 | `harmonic_completion` | 壁列の補完は一意で、任意の切断位置で調和座標が存在し、その係数は補完の共役周期での値に等しい | [Harmonic/Coordinates.lean](../FormalNeighborhoods/Harmonic/Coordinates.lean) |
 
 分類の対象は滑らかな解析空間の塔に楕円曲線上の境界同型と一次厚みによる法方向の標識を与えたもので、標識に適合する円筒表示と不変な対数体積形式の存在を課す。
+
+円筒表示と不変な対数体積形式を与えると、[Volume.Basic](../FormalNeighborhoods/Formal/Volume/Basic.lean)
+で密度 u の定数項を 1 に正規化できる。底座標 z を固定して法座標を vR に変えると、
+体積の条件は v∂ᵥR = (u − 1)R になる。先頭係数 R₀ = c を指定すれば、m > 0 では
+mRₘ = u₁Rₘ₋₁ + ⋯ + uₘR₀ によって Rₘ が決まる。
+[Formal.Adapted](../FormalNeighborhoods/Formal/Adapted.lean) の `existsUnique_adaptedChart` が
+この形式解の存在と一意性を示す。u の各係数と c が 1 周期の整関数で c がどこでも消えないとき、
+[Analytic.Adapted](../FormalNeighborhoods/Analytic/Adapted.lean) の `existsUnique_adaptedIso` が
+この座標変換を厚みの塔の自己同型として実現する。
+標識付き円筒では、同じファイルの `Cylinder.IsMarking.existsUnique_adaptedIso` が
+不変な対数体積形式の存在から、密度の正規化と座標変換の一意性を順に適用する。
+自己同型の一意性は円筒表示と標識 c を固定した上での主張である。
+[Normalize.AtCut](../FormalNeighborhoods/Formal/Normalize/AtCut.lean) の `adaptedChart_wallStage` が
+この座標から壁の標準化を始める。
+
 標識を保つ塔の同型を円筒被覆に持ち上げ、一次厚みの標識の保存から法方向の一次係数を読み取る。[Marking](../FormalNeighborhoods/Classification/Marking.lean)、[Lift](../FormalNeighborhoods/Classification/Lift.lean)、[Read](../FormalNeighborhoods/Classification/Read.lean)、[Cancel](../FormalNeighborhoods/Classification/Cancel.lean)、[Transport](../FormalNeighborhoods/Classification/Transport.lean)
 
 この持ち上げを標準形の一意性の定理に適用し、壁係数を正規化テータ基底の双対座標に移す。[MarkedIso](../FormalNeighborhoods/Analytic/MarkedIso.lean)、[Dual](../FormalNeighborhoods/Classification/Dual.lean)

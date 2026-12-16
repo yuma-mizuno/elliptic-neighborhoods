@@ -28,6 +28,22 @@ private theorem standardChart_walls_agree {d : Data} {h k : Walls d} (μ : ℝ) 
   exact (standardChart_agree h hs).1.trans
     ((poleStandardStep_agree hm ss 0 Series.base).trans (standardChart_agree k hs).1.symm)
 
+/-- The volume-adapted coordinates give the first stage of wall normalization.
+At this order only the translation on the boundary enters the conjugacy equation. -/
+theorem adaptedChart_wallStage {d : Data} {G : ChartMap} {u : Series} {c : ℂ → ℂ}
+    (hg₀ : coeff 0 G.Z = fun z ↦ z + d.τ)
+    (eu : Entire u) (pu : PeriodicSeries u) (h₀ : coeff 0 u = 1)
+    (ec : Differentiable ℂ c) (pc : Function.Periodic c 1) (μ : ℝ) :
+    WallStage (d := d) G u c 0 μ 1 (adaptedChart u c) := by
+  obtain ⟨ez, er, pz, pr⟩ := adaptedChart_regular eu pu ec pc
+  obtain ⟨hz, hr⟩ := adaptedChart_leading u c
+  refine ⟨ez, er, pz, pr, hz, hr, adaptedChart_logJac u c h₀, ?_⟩
+  intro j hj
+  rw [Nat.lt_one_iff.mp hj]
+  funext z
+  simp only [ChartMap.act, Series.coeff_zero_pull, hz,
+    (standardChart_leading (0 : Walls d) μ).1, hg₀, id_eq]
+
 /-- The formal recursion only needs the second generator and its marking. -/
 theorem ChartMap.normalizes_at_cut {d : Data} {G : ChartMap} {c : ℂ → ℂ}
     (hg : Entire G.Z ∧ Entire G.R ∧ PeriodicSeries (G.Z - Series.base) ∧ PeriodicSeries G.R)
@@ -38,17 +54,7 @@ theorem ChartMap.normalizes_at_cut {d : Data} {G : ChartMap} {c : ℂ → ℂ}
     ∃ (h : Walls d) (B : ChartMap), Normalizes G u c h μ B := by
   classical
   have hMark := hc.2.2.2
-  let B₀ := adaptedChart u c
-  have hB₀Z : coeff 0 B₀.Z = id := (adaptedChart_leading u c).1
-  have hReg := adaptedChart_regular hu.1 hu.2.1 hc.1 hc.2.1
-  have hB₀ : WallStage G u c (0 : Walls d) μ 1 B₀ := by
-    refine ⟨hReg.1, hReg.2.1, hReg.2.2.1, hReg.2.2.2, (adaptedChart_leading u c).1,
-      (adaptedChart_leading u c).2, adaptedChart_logJac u c h₀, ?_⟩
-    intro j hj
-    rw [Nat.lt_one_iff.mp hj]
-    funext z
-    simp only [ChartMap.act, Series.coeff_zero_pull, hB₀Z,
-      (standardChart_leading (0 : Walls d) μ).1, hg₀, id_eq]
+  have hB₀ := adaptedChart_wallStage (d := d) hg₀ hu.1 hu.2.1 h₀ hc.1 hc.2.1 μ
   let extend (n : ℕ) (s : Approximation (d := d) G u c μ n) :
       {p : (Fin (d.n*(n+1)) → ℂ) × ChartMap //
         WallStage G u c (s.walls + Pi.single (n+1) p.1) μ (n+2) p.2 ∧
@@ -56,7 +62,7 @@ theorem ChartMap.normalizes_at_cut {d : Data} {G : ChartMap} {c : ℂ → ℂ}
     obtain ⟨r, B', hB', hZ, hR⟩ := s.valid.next (Nat.zero_lt_succ n) hg.1 hg.2.1 hg.2.2.1 hg.2.2.2
       hg₀ hMark hc.2.2.1
     exact ⟨⟨⟨r, B'⟩, hB', hZ, hR⟩⟩)
-  let s : ∀ n, Approximation (d := d) G u c μ n := Nat.rec ⟨0, B₀, hB₀⟩ fun n s ↦
+  let s : ∀ n, Approximation (d := d) G u c μ n := Nat.rec ⟨0, adaptedChart u c, hB₀⟩ fun n s ↦
     ⟨s.walls + Pi.single (n+1) (extend n s).val.1, (extend n s).val.2, (extend n s).property.1⟩
   let h : Walls d := fun j ↦ (s j).walls j
   let Z := assemble fun n ↦ (s n).chart.Z
