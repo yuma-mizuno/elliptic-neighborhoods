@@ -1,40 +1,115 @@
-# Harmonic Coordinates and Projections on Formal Neighborhoods of Elliptic Curves
+# Formal neighborhoods of elliptic curves and mock modularity
 
-Let E = ℂ/(ℤ + τℤ), with Im τ > 0, be a smooth divisor in a complex surface X. Fix an identification of its normal bundle N with the degree-n theta line bundle of zero characteristic, where n > 0. Assume that K<sub>X</sub>(E) is trivial near E.
+This Lean 4 project classifies marked formal neighborhoods of elliptic
+curves and studies when meromorphic functions on them can be reconstructed
+from polar parts. It applies the lifting and completion results to the
+mock modularity of q-series associated with smooth plane cubics.
 
-## Completion and harmonic coordinates
+| Topic | Statements | Proofs | Roadmap (Japanese) |
+|---|---|---|---|
+| Formal neighborhoods | [Challenge](Challenge/FormalNeighborhoods.lean) | [Solution](Solution/FormalNeighborhoods.lean) | [Roadmap](Roadmap/FormalNeighborhoods.md) |
+| Mock modularity | [Challenge](Challenge/MockModularity.lean) | [Solution](Solution/MockModularity.lean) | [Roadmap](Roadmap/MockModularity.md) |
 
-There is a unique germ of a logarithmic volume form with residue dz along E. For this form, the formal neighborhood of E admits a unique [harmonic coordinate system](Challenge.lean#L345-L351) (A, φ).
+## Formal neighborhoods
 
-The potential A has positive order and satisfies ∇<sub>z</sub>A = 0. Let ℱ be the completed structure sheaf of X along E. The map φ gives an isomorphism
+Let E = ℂ/(ℤ + τℤ), where Im τ > 0, and let N be the degree-n theta
+line bundle, n > 0. A [marked neighborhood](Challenge/FormalNeighborhoods.lean#L260)
+is a smooth tower of complex analytic thickenings of E with normal line
+identified with N. We require a compatible cylinder presentation admitting
+an invariant logarithmic volume form.
 
-<p align="center">
-φ : ℱ ≅ ker(D + (LA)∇<sub>z</sub>) ⊆ ∏<sub>ℓ ≥ 0</sub> 𝒞<sup>∞</sup>(N<sup>−ℓ</sup>).
-</p>
+1. [Classification](Challenge/FormalNeighborhoods.lean#L293).
+   Marked isomorphism classes are in bijection with ∏_{m > 0} H⁰(E,Nᵐ)∨.
+   Each functional gives a row of nm coefficients in the normalized theta
+   basis. Every sequence has a standard model at every cut. An isomorphism
+   preserving the boundary and the normal marking is unique when it exists.
+   The [marking condition](Challenge/FormalNeighborhoods.lean#L270) tests
+   only the boundary and the first thickening.
+2. [Lifting](Challenge/FormalNeighborhoods.lean#L328).
+   A polar part including its constant term extends to a formal meromorphic
+   function exactly when its obstruction pairing vanishes against all
+   polar parts. There is also a criterion at each finite order.
+3. [Rigidity](Challenge/FormalNeighborhoods.lean#L346).
+   For n ≥ 5, if all leading theta sections lift, the first row determines
+   the entire sequence.
+4. [Harmonic completion](Challenge/FormalNeighborhoods.lean#L459).
+   For fixed τ the holomorphic anomaly equation in the lower half-plane
+   has a unique solution with the given coefficients as Im u → −∞.
+   Its value at u = τ̄ gives the harmonic coordinates.
 
-Here ∇ is the Chern connection of the theta metric, D = −(τ − τ̄)∇<sub>z̄</sub>, and L multiplies each coefficient by its degree. The isomorphism respects the filtration and the marking and satisfies the [logarithmic form identity](Challenge.lean#L319-L343).
+## Mock modularity for plane cubics
 
-The wall coefficients h of the standard form are independent of the cut. Let H(h, u) be the unique solution of the [holomorphic anomaly equation](Challenge.lean#L456-L478) with limit h as Im u → −∞. In the [unitary frame](Challenge.lean#L480-L491), let A<sub>m</sub> be the coefficient of w<sup>m</sup> in A and let η<sub>m,j</sub> denote the dual theta coefficients. For every m ≥ 1,
+A smooth plane cubic has normal bundle of degree 9. The
+[plane cubic construction](Challenge/MockModularity.lean#L360) gives lifts
+of all leading theta sections and the normalized first row
+W₁ = (1,0,0,1,0,0,1,0,0). The [reconstruction equations](Challenge/MockModularity.lean#L364)
+determine all higher rows Wₘ uniquely.
+Their entries depend holomorphically on τ.
 
-<p align="center">
-2πi A<sub>m</sub> = −∑<sub>j = 0</sub><sup>nm − 1</sup> H(h, τ̄)<sub>m,j</sub> η<sub>m,j</sub>.
-</p>
+For m ≥ 1 and 0 ≤ k < m, set gₘ,ₖ(τ) = Wₘ,₃ₖ(τ). We prove that the
+completions of these functions at u = τ̄ satisfy the
+[S and T transformation laws](Challenge/MockModularity.lean#L552) of
+weight 3(m−1)/2. The [antiholomorphic derivative](Challenge/MockModularity.lean#L533)
+is a sum of products of lower-height completions and conjugate unary
+theta series. The resulting differential depth is at most m−1.
 
-[Statement](Challenge.lean#L771-L784) · [Lean proof](Solution.lean#L282)
+The [Fourier series](FormalNeighborhoods/DegreeNine/Fourier/Rationality.lean)
+of each gₘ,ₖ has rational coefficients and converges on the upper half-plane.
+For heights 2 through 5, we compute the leading exponent and the first seven
+coefficients of each of the ten independent components. At height 2, with
+qʳ = exp(2πirτ), the [two expansions](Challenge/MockModularity.lean#L601) are
 
-## Standard and harmonic projections
+~~~text
+g₂,₀(τ) = −1/4 + (3/2)q + 3q² + 4q³ + (9/2)q⁴ + 6q⁵ + 6q⁶ + ⋯
+g₂,₁(τ) = q^(3/4) (1 + 3q + 3q² + 6q³ + 3q⁴ + 9q⁵ + 4q⁶ + ⋯)
+~~~
 
-Let 𝒜<sub>m</sub> be the space of meromorphic function germs with poles of order at most m along E. Write S<sub>k</sub> = H⁰(E, N<sup>⊗k</sup>) and S<sub>≤m</sub> = S<sub>0</sub> ⊕ ⋯ ⊕ S<sub>m</sub>.
+The comparison with log Gromov–Witten series assumes the height-one
+normalization and the pole-lifting property. The enumerative derivation
+of these assumptions is outside the scope of this formalization.
 
-The [standard projection](Challenge.lean#L703) p extracts Laurent coefficients in standard coordinates. The [harmonic projection](Challenge.lean#L734) P projects the polar coefficients orthogonally onto holomorphic sections and takes the mean in degree zero.
+## Lean files
 
-For every m, the two maps from 𝒜<sub>m</sub> to S<sub>≤m</sub> satisfy **P = B ∘ p** for the same filtration-preserving [change of basis](Challenge.lean#L750-L758) B. Let J be the derivative of H(h, τ̄) with respect to h through degree m. For s = (s<sub>0</sub>, …, s<sub>m</sub>), write s<sub>+</sub> for its positive-degree part. Then
+Import `Solution.FormalNeighborhoods` or `Solution.MockModularity` for one
+solution, or `FormalNeighborhoods` for both. The [proof library](FormalNeighborhoods/)
+uses Mathlib and [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 
-<p align="center">
-(Bs)<sub>+</sub> = (Jᵀ)⁻¹ s<sub>+</sub>,<br>
-(Bs)<sub>0</sub> = s<sub>0</sub> + (∑<sub>k = 1</sub><sup>m</sup> k h<sub>k</sub>(s<sub>k</sub>)) / (2πi (τ − τ̄)).
-</p>
+The [theorem index](docs/THEOREMS.md) links each statement to its proof.
+The [module guide](docs/MODULES.md) describes the dependencies and the
+finite Fourier computations in Japanese.
 
-The map P is injective. It is an isomorphism onto S<sub>≤m</sub> if the [leading coefficient map](Challenge.lean#L674) from 𝒜<sub>k</sub> to S<sub>k</sub> is surjective for every 1 ≤ k ≤ m.
+## Verification
 
-[Statement](Challenge.lean#L786-L794) · [Lean proof](Solution.lean#L430)
+Run the following commands at the repository root.
+
+```sh
+lake build Challenge Solution FormalNeighborhoods
+lake env lean Checks/Statements.lean
+lake env lean Checks/Analysis.lean
+lake env lean Checks/DegreeNine.lean
+lake env lean Checks/SmallCases.lean
+lake env lean Checks/WallOrder.lean
+```
+
+The challenge files contain intentional `sorry` placeholders. The solutions
+do not import them. [Checks/Statements.lean](Checks/Statements.lean) compares
+the definitions and theorem types in the compiled modules and checks that
+the 4 general theorems and 32 application theorems depend only on
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The Lean kernel checks the finite Fourier computations using exact rational
+arithmetic. The first build can take several minutes. To regenerate the
+candidate coefficients in memory and compare them with the Lean data, run
+`python -B Checks/generate_degree_nine_candidates.py --check`.
+
+## Palomar
+
+| Result | Comparator | Metadata |
+|---|---|---|
+| Formal neighborhoods | [comparator.json](Palomar/FormalNeighborhoods/comparator.json) | [formalization.yaml](Palomar/FormalNeighborhoods/formalization.yaml) |
+| Mock modularity | [comparator.json](Palomar/MockModularity/comparator.json) | [formalization.yaml](Palomar/MockModularity/formalization.yaml) |
+
+## Authorship and license
+
+Yuma Mizuno supplied the mathematics. AI agents wrote the Lean statements
+and proofs. The project is distributed under the [Apache License 2.0](LICENSE).

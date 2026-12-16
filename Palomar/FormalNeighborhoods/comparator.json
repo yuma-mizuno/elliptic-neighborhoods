@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.FormalNeighborhoods",
+  "solution_module": "Solution.FormalNeighborhoods",
+  "theorem_names": [
+    "FormalNeighborhoods.classification",
+    "FormalNeighborhoods.formal_lift_iff",
+    "FormalNeighborhoods.liftable_rigidity",
+    "FormalNeighborhoods.harmonic_completion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

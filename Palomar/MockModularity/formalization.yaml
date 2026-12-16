@@ -1,0 +1,57 @@
+version: "v0.4"
+project:
+  name: Mock Modularity of q-Series from Plane Cubics
+  description: >-
+    For the degree-nine normal line of a smooth plane cubic, a normalized
+    first row and the lifting of theta sections determine a sequence of
+    holomorphic functions on the upper half-plane. At each height m we
+    construct a real-analytic vector of weight 3(m−1)/2 with those functions
+    as holomorphic parts. We prove its explicit translation and inversion
+    laws and a differential depth bound of m−1. We prove rationality and
+    convergence of the Fourier expansions and compute the first seven
+    coefficients of each independent component at heights two through five.
+  authors: [Yuma Mizuno]
+  responsible_maintainers: [Yuma Mizuno]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: ["11F37", "11F27", "11F30"]
+
+sources:
+  - title: "次数9の法束をもつ楕円曲線とモックモジュラー形式"
+    type: proof roadmap
+    location: Roadmap/MockModularity.md
+    relationship: formalizes
+
+related_formalizations:
+  - id: https://github.com/yuma-mizuno/elliptic-neighborhoods/tree/0bad356cc0e853e96179dd4d3100daf9ba7acb78
+    relationship: other
+    note: >-
+      The earlier project treats harmonic coordinates and projections.
+      The degree-nine proof uses the general formal neighborhood results
+      developed alongside this application.
+
+status:
+  scope: >-
+    The transformation laws are for the generators S and T. The depth
+    bound need not be sharp. The comparison with a proposed sequence of
+    log Gromov–Witten series requires the height-one normalization and
+    pole lifting. Their enumerative derivation is outside the result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Yuma Mizuno supplied the mathematics. AI agents wrote the Lean
+        statements and proofs. Codex prepared the documentation and metadata.
+
+review:
+  status: mechanically checked
+  notes: >-
+    Checks/Statements.lean compared the definitions, constructors and all
+    32 theorem types with the solution and checked their axiom dependencies.
+    These checks do not assess the mathematical fidelity of the statements.

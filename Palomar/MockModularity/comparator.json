@@ -1,0 +1,43 @@
+{
+  "challenge_module": "Challenge.MockModularity",
+  "solution_module": "Solution.MockModularity",
+  "theorem_names": [
+    "FormalNeighborhoods.shadowDepthLE_zero_iff",
+    "DegreeNine.brackets_span",
+    "DegreeNine.lifts_iff",
+    "DegreeNine.plane_cubic",
+    "DegreeNine.unique_next",
+    "DegreeNine.unique_solution",
+    "DegreeNine.reconstruction",
+    "DegreeNine.compare_original",
+    "DegreeNine.reduction",
+    "DegreeNine.holomorphic",
+    "DegreeNine.unary_theta",
+    "DegreeNine.shadow_common_level",
+    "DegreeNine.shadow_entry",
+    "DegreeNine.shadow_translate",
+    "DegreeNine.shadow_invert",
+    "DegreeNine.scalar_unique",
+    "DegreeNine.first_component",
+    "DegreeNine.mock_component",
+    "DegreeNine.vector_transformations",
+    "DegreeNine.shadow_depth",
+    "DegreeNine.second_component_nonholomorphic",
+    "DegreeNine.fourier_expansion",
+    "DegreeNine.fourier_2_0",
+    "DegreeNine.fourier_2_1",
+    "DegreeNine.fourier_3_0",
+    "DegreeNine.fourier_3_1",
+    "DegreeNine.fourier_4_0",
+    "DegreeNine.fourier_4_1",
+    "DegreeNine.fourier_4_2",
+    "DegreeNine.fourier_5_0",
+    "DegreeNine.fourier_5_1",
+    "DegreeNine.fourier_5_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

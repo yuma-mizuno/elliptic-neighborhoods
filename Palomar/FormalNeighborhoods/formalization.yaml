@@ -1,0 +1,58 @@
+version: "v0.4"
+project:
+  name: Formal Neighborhoods of Elliptic Curves
+  description: >-
+    We classify marked formal neighborhoods of elliptic curves by the
+    product of the dual theta section spaces in positive degrees. We give
+    a necessary and sufficient condition for extending a polar part and
+    prove that in normal degree at least five the first row determines
+    all the coefficients when every leading theta section lifts.
+    The unique holomorphic completion recovers the harmonic coordinates
+    at the conjugate period.
+  authors: [Yuma Mizuno]
+  responsible_maintainers: [Yuma Mizuno]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CV, math.AG]
+  msc2020: ["32K07", "32L05"]
+
+sources:
+  - title: "楕円曲線の形式近傍、持ち上げ障害と補完"
+    type: proof roadmap
+    location: Roadmap/FormalNeighborhoods.md
+    relationship: formalizes
+
+related_formalizations:
+  - id: https://github.com/yuma-mizuno/elliptic-neighborhoods/tree/0bad356cc0e853e96179dd4d3100daf9ba7acb78
+    relationship: other
+    note: >-
+      The earlier project treats harmonic coordinates and the comparison of
+      projections. This development also covers normal forms, lifting and
+      completion for families.
+
+status:
+  scope: >-
+    We work with smooth towers of complex analytic thickenings admitting
+    a cylinder presentation compatible with the positive-degree theta
+    normal bundle and an invariant logarithmic volume form. Isomorphisms
+    preserve the boundary and the normal marking on the first thickening.
+    The completion theorem fixes the period and varies a second parameter
+    in the lower half-plane.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Yuma Mizuno supplied the mathematics. AI agents wrote the Lean
+        statements and proofs. Codex prepared the documentation and metadata.
+
+review:
+  status: mechanically checked
+  notes: >-
+    Checks/Statements.lean compared the definitions, constructors and all
+    four theorem types with the solution and checked their axiom dependencies.
+    These checks do not assess the mathematical fidelity of the statements.
