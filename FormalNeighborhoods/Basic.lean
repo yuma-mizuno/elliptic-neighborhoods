@@ -19,6 +19,13 @@ structure Data where
   τ : ℂ
   hτ : 0 < τ.im
 
+namespace Numerals
+-- Give the proof used by real and complex literals a stable name across modules.
+scoped instance two : Nat.AtLeastTwo 2 := ⟨le_rfl⟩
+end Numerals
+
+open scoped Numerals
+
 /-- The factor 2πi in the exponential uniformization. -/
 def kappa : ℂ := 2 * Real.pi * Complex.I
 /-- Translation by the lattice vector indexed by a pair of integers. -/

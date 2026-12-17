@@ -14,6 +14,7 @@ noncomputable section
 namespace FormalNeighborhoods
 
 open PowerSeries
+open scoped Numerals
 
 variable {d : Data}
 

@@ -53,6 +53,14 @@ structure Data where
   hn : 0 < n
   τ : ℂ
   hτ : 0 < τ.im
+
+namespace Numerals
+-- Give the proof used by real and complex literals a stable name across modules.
+scoped instance two : Nat.AtLeastTwo 2 := ⟨le_rfl⟩
+end Numerals
+
+open scoped Numerals
+
 /-- The normalization constant `κ = 2πi` used for derivatives and Fourier modes. -/
 def kappa : ℂ := 2 * Real.pi * Complex.I
 /-- The translate of `z` by the lattice vector `l₁ + l₂τ`. -/
@@ -280,6 +288,10 @@ given by the ordered wall product for `h` at the cut `μ`. -/
 def IsStandardModel (A : MarkedNeighborhood d) (h : Walls d) (μ : ℝ) : Prop :=
   ∃ P : Cylinder d A.Y, P.e = A.e ∧ A.normal = P.normalJet 1 ∧ IsWallAction h μ P.G
 
+/-- The basis section of `Nᵐ` with `j`-th Fourier coefficient `exp(κτj²/(2nm))`. -/
+def sigma (d : Data) (m : ℕ) (j : Fin (d.n*m)) : ThetaPiece d m :=
+  Complex.exp (kappa * d.τ * (j.val : ℂ)^2 / (2 * d.n * m)) •
+    TauCeti.thetaSectionsBasis (Nat.zero_lt_of_lt j.isLt) d.hτ 0 0 j
 /-- The linear functional on `H⁰(E,Nᵐ)` with value `cₘ,ⱼ` on the normalized section `σₘ,ⱼ`. -/
 def wallValue (c : Walls d) (m : ℕ) : Module.Dual ℂ (ThetaPiece d m) :=
   ∑ j : Fin (d.n * m), (c m j /
@@ -352,10 +364,6 @@ end Polar
 
 section Harmonic
 open PowerSeries
-/-- The basis section of `Nᵐ` with `j`-th Fourier coefficient `exp(κτj²/(2nm))`. -/
-def sigma (d : Data) (m : ℕ) (j : Fin (d.n*m)) : ThetaPiece d m :=
-  Complex.exp (kappa * d.τ * (j.val : ℂ)^2 / (2 * d.n * m)) •
-    TauCeti.thetaSectionsBasis (Nat.zero_lt_of_lt j.isLt) d.hτ 0 0 j
 /-- The Gaussian factor `exp(κnmτ s(z)²/2)` relating holomorphic and unitary frames in height `m`. -/
 def frame (d : Data) (m : ℕ) (z : ℂ) : ℂ :=
   Complex.exp (kappa / 2 * d.n * m * d.τ * (d.s z : ℂ)^2)

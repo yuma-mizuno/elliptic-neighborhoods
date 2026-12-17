@@ -11,7 +11,7 @@ noncomputable section
 
 namespace FormalNeighborhoods
 
-open scoped ComplexConjugate
+open scoped ComplexConjugate Numerals
 
 /-- The k-th coordinate of a product of two normalized theta basis sections. -/
 def productCoeff (d : Data) (a b : ℕ) (i : Fin (d.n*a)) (j : Fin (d.n*b))

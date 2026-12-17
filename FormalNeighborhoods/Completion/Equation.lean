@@ -13,7 +13,7 @@ noncomputable section
 namespace FormalNeighborhoods
 
 open Filter
-open scoped Topology ComplexConjugate
+open scoped Topology ComplexConjugate Numerals
 
 variable {d : Data}
 

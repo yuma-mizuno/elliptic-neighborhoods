@@ -12,7 +12,7 @@ noncomputable section
 namespace FormalNeighborhoods
 
 open PowerSeries
-open scoped ContDiff ComplexConjugate
+open scoped ContDiff ComplexConjugate Numerals
 
 variable {d : Data}
 

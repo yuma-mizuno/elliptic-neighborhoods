@@ -11,6 +11,8 @@ noncomputable section
 
 namespace FormalNeighborhoods
 
+open scoped Numerals
+
 variable {d : Data}
 
 /-- Coordinates through height j. The empty fiber at zero contributes no index,
