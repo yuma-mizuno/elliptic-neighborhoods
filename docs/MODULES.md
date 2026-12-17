@@ -132,6 +132,9 @@ $u\mapsto H_{m,k}(\tau,u)$ を一意に決める。`H_eq` が証明内部で同�
 変換則、実解析性、増大度、反正則微分を与える。
 [Modular.Vector](../FormalNeighborhoods/DegreeNine/Modular/Vector.lean) では、高さを固定した対角の
 変換則を二つの行列で書く。任意のベクトルに対する群の関係式は主張に含めない。
+`vector_transformations` の証明は `formal_lift_iff`、`liftable_rigidity`、`harmonic_completion` に依存する。
+分類の証明とは、[平面三次曲線の標準化](../FormalNeighborhoods/DegreeNine/Plane/Unseeded.lean)に使う
+`ChartMap.normalizes_at_cut` を共有する。
 [Shadow.Component](../FormalNeighborhoods/DegreeNine/Shadow/Component.lean) は高さ 2 の第 0 成分の反正則微分が i で非零であることから、対角の非正則性を示す。
 [Theta.HalfIntegral](../FormalNeighborhoods/DegreeNine/Theta/HalfIntegral.lean) では核の各成分を同じレベルの半整数重さの形式と同定する。
 [Shadow.Depth](../FormalNeighborhoods/DegreeNine/Shadow/Depth.lean) は核の分解を使い、対角の各成分の深さが高さから 1 を引いた値以下になることを示す。
@@ -181,12 +184,6 @@ $u\mapsto H_{m,k}(\tau,u)$ を一意に決める。`H_eq` が証明内部で同�
 解答が問題をインポートしていないことを確認する。一般の 4 定理、次数 9 の 32 定理について、
 同名の定理の型を定義的等しさで比較し、依存公理を検査する。定義の型と本体、帰納型と構成子も比較する。
 依存公理は `propext`、`Classical.choice`、`Quot.sound` のみ許す。
-
-[Dependencies](../Checks/Dependencies.lean) は、二つの名前空間にある宣言の本体をたどり、
-有限段と全段の一意性、S・T の変換則の証明が使う主定理と補題を表示する。
-`vector_transformations` からは `formal_lift_iff`、`liftable_rigidity`、`harmonic_completion` に到達する。
-分類の証明とは、[平面三次曲線の標準化](../FormalNeighborhoods/DegreeNine/Plane/Unseeded.lean)に使う
-`ChartMap.normalizes_at_cut` を共有する。
 
 [Analysis](../Checks/Analysis.lean) は両解答から独立に、境界値と微分による補完の一意性、正則部分の深さの上界、Laurent 係数の一致から関数の一致が従うことを確かめる。
 

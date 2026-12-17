@@ -94,7 +94,6 @@ Run the following commands at the repository root.
 ```sh
 lake build Challenge Solution FormalNeighborhoods
 lake env lean Checks/Statements.lean
-lake env lean Checks/Dependencies.lean
 lake env lean Checks/Analysis.lean
 lake env lean Checks/DegreeNine.lean
 lake env lean Checks/SmallCases.lean
@@ -106,10 +105,6 @@ do not import them. [Checks/Statements.lean](Checks/Statements.lean) compares
 the definitions and theorem types in the compiled modules and checks that
 the 4 general theorems and 32 application theorems depend only on
 `propext`, `Classical.choice` and `Quot.sound`.
-
-[Checks/Dependencies.lean](Checks/Dependencies.lean) lists the general results
-used in the proofs of uniqueness and the S and T transformation laws. It follows
-references in the compiled proofs, including private lemmas.
 
 The Lean kernel checks the finite Fourier computations using exact rational
 arithmetic. The first build can take several minutes. To regenerate the
